@@ -81,7 +81,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showOverlay(String compId, String title) {
-        if (compId == null || !compId.matches("comp_19_[0-9]+_[0-9]+_pbe")) return;
+        if (compId == null || !compId.matches("comp_19_[0-9]+_[0-9]+_(pbe|ranked)")) return;
         if (!Settings.canDrawOverlays(this)) {
             pendingComp = compId;
             pendingTitle = title;

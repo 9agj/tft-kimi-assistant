@@ -38,7 +38,7 @@ export function transformComps(raw, stats, lookups) {
     if (!rates) return []
     const traits = (d.traits_string ?? '').split(',').map(s => s.trim()).filter(s => knownTraits.has(s.replace(/_\d+$/, '')))
     return [{
-      compId: `comp_19_${clusterId}_${id}_pbe`, clusterId, id: Number(id),
+      compId: `comp_19_${clusterId}_${id}_ranked`, clusterId, id: Number(id),
       units, traits, name: d.name ?? [], ...rates,
       builds: (d.builds ?? []).filter(b => valid.has(b.unit)),
       stars: (d.stars ?? []).filter(u => valid.has(u)),
@@ -118,7 +118,7 @@ export function deriveUnitItems(details) {
     units[row.unit].items.push({ itemName: row.itemName })
     perItem.set(row.itemName, [...(perItem.get(row.itemName) ?? []), { unit: row.unit }])
   }
-  return { tft_set: SET, queue_id: 'pbe', units,
+  return { tft_set: SET, queue_id: 'ranked', units,
     itemNames: Object.fromEntries([...perItem].map(([id, units]) => [id, { itemName: id, units }])),
     provenance: 'S19 comp_details itemNames; recommendation ordering, not independent match statistics',
   }

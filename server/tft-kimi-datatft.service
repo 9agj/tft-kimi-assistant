@@ -4,15 +4,15 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-Environment=KIMI_ROOT=/opt/tft-kimi
-EnvironmentFile=-/opt/tft-kimi/config/datatft.env
+Environment=KIMI_ROOT=/root/tft-kimi
+EnvironmentFile=-/root/tft-kimi/config/datatft.env
 Type=oneshot
-WorkingDirectory=/opt/tft-kimi
-ExecStart=/usr/bin/flock -n /opt/tft-kimi/data/datatft/fetch.lock /usr/bin/node /opt/tft-kimi/server/datatft.mjs
+WorkingDirectory=/root/tft-kimi
+ExecStart=/usr/bin/flock -n /root/tft-kimi/data/datatft/fetch.lock /usr/bin/node /root/tft-kimi/server/datatft.mjs
 TimeoutStartSec=45min
 Nice=10
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
-ReadOnlyPaths=/opt/tft-kimi
-ReadWritePaths=/opt/tft-kimi/data/datatft
+ReadOnlyPaths=/root/tft-kimi
+ReadWritePaths=/root/tft-kimi/data/datatft

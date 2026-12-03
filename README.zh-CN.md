@@ -28,7 +28,7 @@ Android 原生外壳 + React 界面：查当前赛季的阵容、弈子、装备
 
 | | |
 |---|---|
-| **阵容榜** | 60 套阵容，S/A/B/C/D 评级；主榜与悬浮窗共用同一套算法 |
+| **阵容榜** | 75 套阵容（60 套 MetaTFT + 15 套 dataTFT 独有），S/A/B/C/D 评级；主榜与悬浮窗共用同一套算法 |
 | **阵容详情** | 站位、出装、过渡、变阵、弈子与羁绊统计 |
 | **弈子** | 可购买单位与特殊单位，含费用、技能、推荐出装 |
 | **装备** | 含光明装备专用边框 |
@@ -41,7 +41,7 @@ Android 原生外壳 + React 界面：查当前赛季的阵容、弈子、装备
 安装包统一发布在 **[Releases](https://github.com/9agj/tft-kimi-assistant/releases)**，版本说明见 [CHANGELOG.md](CHANGELOG.md)——本项目所有版本更新与更新日志都在 GitHub 维护。
 
 - 包名：`com.kimi.tft`
-- 当前版本：**v1.2.5**（versionCode 8），minSdk 26 / targetSdk 34
+- 当前版本：**v1.2.11**（versionCode 14），minSdk 26 / targetSdk 34
 - 各版本使用同一把签名密钥，可直接覆盖安装升级
 
 ## 架构

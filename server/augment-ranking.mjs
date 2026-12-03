@@ -19,7 +19,7 @@ export function transformAugmentRanking(doc, lookup, fetchedAt = new Date().toIS
     }
   }
   if (!seen.size) throw new Error('Ranking contains no current-catalog augments')
-  // The tier-list set is authoritative; the outer PBE set can differ.
+  // The tier-list set is authoritative; the outer queue's set can differ.
   const rankingSet = typeof doc.tier_list_set === 'string' ? doc.tier_list_set : 'Unknown'
   const updated = Number(doc.updated)
   const contentUpdated = Date.parse(doc.content?.updated_at ?? '')

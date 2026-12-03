@@ -11,6 +11,13 @@
  *   node server/datatft.mjs --limit=5       # 只抓前 5 个阵容的攻略（调试）
  *   node server/datatft.mjs --dry-run       # 只打印计划，不发请求
  *
+ * 赛季口径（2026-12-03 正式服更新后实测确认）：
+ *   dataTFT 的 S19 已转正，正式服统计口径 = 19.1。
+ *   /data/explore 传 version="19.1" 返回 code=1（units 95 / equips 146 / traits 116，
+ *   样本 312.8 万场）；传裸 "19" 仍返回 42000「该版本数据暂无」。
+ *   /team/rank 服务端自报 version="19.1"，且忽略请求里的 version 参数。
+ *   阵容池 /team/comps {season:"19"} 已由 40 套收敛到 33 套（S18 为 36 套）。
+ *
  * 环境变量：
  *   KIMI_ROOT               项目根，默认 /opt/tft-kimi
  *   KIMI_DATATFT_PROXIES    逗号分隔的代理列表，优先级最高，如 http://u:p@1.2.3.4:3129,socks5://5.6.7.8:1080
@@ -34,9 +41,12 @@ const SALT = 'koTefnFEdaYDuLFmXyzt'
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 const SEASON = process.env.KIMI_DATATFT_SEASON || '19'
+// /team/list 的 version/season/tier/time 对结果无区分力（19.1 / 19 / 18.7 返回同一批 33 套），
+// 保留只为兼容站点签名校验；真正的赛季口径由下面的 EXPLORE_VERSION 决定。
 const LIST_BODY = { version: SEASON, season: SEASON, tier: 'all', time: '7' }
 const SUFFIX = SEASON === '19' ? '' : `-s${SEASON}`
-const EXPLORE_VERSION = process.env.KIMI_DATATFT_VERSION || '18.7'
+// 聚合统计口径：正式服 S19 = 19.1（PBE 期用的是 S18 的 18.7，已失效口径）
+const EXPLORE_VERSION = process.env.KIMI_DATATFT_VERSION || '19.1'
 
 const argv = process.argv.slice(2)
 const has = (f) => argv.includes(f)

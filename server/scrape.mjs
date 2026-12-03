@@ -71,14 +71,14 @@ async function main() {
   await fs.mkdir(DATA, { recursive: true })
   await atomic(stateFile, { running: true, startedAt: new Date(started).toISOString(), set: 'TFTSet19' })
   const lk = requireSet(await get('https://data.metatft.com/lookups/TFTSet19_latest_zh_cn.json'))
-  const rawComps = requireSet(await get(`${BASE}/tft-comps-api/comps_data?queue=PBE`))
+  const rawComps = requireSet(await get(`${BASE}/tft-comps-api/comps_data?queue=RANKED_TFT`))
   await sleep(1000)
-  const stats = requireSet(await get(`${BASE}/tft-comps-api/comps_stats?queue=PBE&patch=current&days=1&permit_filter_adjustment=true`))
+  const stats = requireSet(await get(`${BASE}/tft-comps-api/comps_stats?queue=RANKED_TFT&patch=current&days=1&permit_filter_adjustment=true`))
   const comps = transformComps(rawComps, stats, lk)
   if (comps.length < 5) throw new Error('Insufficient valid S19 comps')
   const [unitsRaw, itemsRaw] = await Promise.all([
-    get(`${BASE}/tft-stat-api/units?queue=PBE&patch=current&days=1&permit_filter_adjustment=true`),
-    get(`${BASE}/tft-stat-api/items?queue=PBE&patch=current&days=1&permit_filter_adjustment=true`),
+    get(`${BASE}/tft-stat-api/units?queue=RANKED_TFT&patch=current&days=1&permit_filter_adjustment=true`),
+    get(`${BASE}/tft-stat-api/items?queue=RANKED_TFT&patch=current&days=1&permit_filter_adjustment=true`),
   ])
   const units = transformCatalog(unitsRaw, lk, 'units')
   const items = transformCatalog(itemsRaw, lk, 'items')
@@ -99,7 +99,7 @@ async function main() {
   for (let i = 0; i < comps.length; i++) {
     const c = comps[i]
     try {
-      const raw = await get(`${BASE}/tft-comps-api/comp_details?queue=PBE&cluster_id=${c.clusterId}&comp=${c.id}`)
+      const raw = await get(`${BASE}/tft-comps-api/comp_details?queue=RANKED_TFT&cluster_id=${c.clusterId}&comp=${c.id}`)
       details.set(c.compId, transformDetail(raw, c, lk))
       console.log(`Detail ${i + 1}/${comps.length}: ${c.compId}`)
     } catch (e) {
@@ -136,10 +136,10 @@ async function main() {
   const api = path.join(snapshot, 'api')
   await fs.mkdir(path.join(api, 'comps'), { recursive: true })
   const docs = new Map([
-    ['seasons.json', wrap([{ season: 'S19', queue: 'PBE' }])], ['lookups.json', wrap(lk)],
+    ['seasons.json', wrap([{ season: 'S19', queue: 'RANKED_TFT' }])], ['lookups.json', wrap(lk)],
     ['comps.json', wrap(comps)], ['units.json', wrap(units)], ['items.json', wrap(items)],
     ['augments.json', wrap(groups)], ['augmentRanking.json', wrap(augmentRanking)], ['unitItems.json', wrap(unitItems)],
-    ['meta.json', { set: 'TFTSet19', season: 'S19', queue: 'PBE', patch: lk._metadata.patch, source: 'MetaTFT', fetchedAt: new Date().toISOString(), refreshHours: 4, augmentRankingAvailable: augmentRanking.isCurrentSet, augmentRankingReferenceAvailable: augmentRanking.ratedIds > 0, augmentRankingSet: augmentRanking.rankingSet }],
+    ['meta.json', { set: 'TFTSet19', season: 'S19', queue: 'RANKED_TFT', patch: stats.resolved_patch?.patch ?? lk._metadata.patch, source: 'MetaTFT', fetchedAt: new Date().toISOString(), refreshHours: 4, augmentRankingAvailable: augmentRanking.isCurrentSet, augmentRankingReferenceAvailable: augmentRanking.ratedIds > 0, augmentRankingSet: augmentRanking.rankingSet }],
   ])
   if (datatft) docs.set('datatft.json', datatft)
   for (const [id, d] of details) docs.set(`comps/${id}.json`, wrap(d))
@@ -152,7 +152,7 @@ async function main() {
   execFileSync('zip', ['-q', '-r', '-9', 'data.zip', 'api'], { cwd: snapshot })
   const zip = await fs.readFile(path.join(snapshot, 'data.zip'))
   const manifest = {
-    version, set: 'TFTSet19', season: 'S19', queue: 'PBE', patch: lk._metadata.patch,
+    version, set: 'TFTSet19', season: 'S19', queue: 'RANKED_TFT', patch: stats.resolved_patch?.patch ?? lk._metadata.patch,
     source: 'MetaTFT', fetchedAt: new Date().toISOString(),
     sourceUpdatedAt: new Date(rawComps.updated).toISOString(),
     refreshHours: 4, schedule: '00:05,04:05,08:05,12:05,16:05,20:05 Asia/Shanghai',

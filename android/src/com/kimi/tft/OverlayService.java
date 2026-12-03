@@ -48,7 +48,7 @@ public final class OverlayService extends Service {
         try {
             runtime = AppRuntime.get(this);
             String comp = intent == null ? prefs.getString("comp", "") : intent.getStringExtra("compId");
-            if (comp == null || !comp.matches("comp_19_[0-9]+_[0-9]+_pbe")) { stopSelf(); return START_NOT_STICKY; }
+            if (comp == null || !comp.matches("comp_19_[0-9]+_[0-9]+_(pbe|ranked)")) { stopSelf(); return START_NOT_STICKY; }
             prefs.edit().putString("comp", comp).apply();
             if (panel == null) buildPanel();
             if (collapsed) expand();
