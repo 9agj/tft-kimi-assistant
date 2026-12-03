@@ -203,6 +203,20 @@ function writeJsonAtomic(file, obj) {
 
 const log = (m) => console.log(`[datatft] ${m}`)
 
+/** /team/strategy 在 S19 不内嵌 tips（恒为 []），用 /team/findTips 的池子按英雄/装备标签补上 */
+function withTips(data, team, pool) {
+  if (!data || !Array.isArray(pool) || pool.length === 0) return data
+  if (Array.isArray(data.tips) ? data.tips.length > 0 : !!data.tips) return data
+  const keys = new Set((team.heros || []).map((h) => String(h.key || '').toUpperCase()).filter(Boolean))
+  const ids = new Set((team.heros || []).map((h) => String(h.id)))
+  if (team.heroId) ids.add(String(team.heroId))
+  for (const e of data.equips || []) for (const g of e.equips || []) for (const id of g || []) ids.add(String(id))
+  const hit = pool.filter((tip) =>
+    (tip.labels || []).some((l) => (l && l.key && keys.has(String(l.key).toUpperCase())) || (l && l.id != null && ids.has(String(l.id))))
+  )
+  return hit.length ? { ...data, tips: hit } : data
+}
+
 async function main() {
   const pool = await buildProxyPool(log)
   if (!pool.length) {
@@ -287,6 +301,18 @@ async function main() {
     list: teams,
   })
 
+  // 1.5) 小贴士池：tips 的真实来源是 /team/findTips（/team/strategy 内嵌的 tips 在 S19 恒为空）
+  const tipsRes = await requestWithRotation(pool, state, '/team/findTips', { gamePlatform: 1, season: SEASON }, log)
+  const tipPool = Array.isArray(tipsRes && tipsRes.data && tipsRes.data.list) ? tipsRes.data.list : []
+  if (tipPool.length) {
+    writeJsonAtomic(path.join(OUT_DIR, `tips${SUFFIX}.json`), {
+      fetchedAt: new Date().toISOString(), season: SEASON, count: tipPool.length, list: tipPool,
+    })
+    log(`小贴士 OK：${tipPool.length} 条`)
+  } else {
+    log(`小贴士失败：code=${tipsRes && tipsRes.code}（不影响阵容抓取）`)
+  }
+
   if (LIST_ONLY) {
     log('仅列表模式，结束')
     writeJsonAtomic(path.join(OUT_DIR, `status${SUFFIX}.json`), {
@@ -309,7 +335,7 @@ async function main() {
   for (const t of targets) {
     const r = await requestWithRotation(pool, state, '/team/strategy', { id: t.id }, log)
     if (r && !isBlocked(r) && r.data) {
-      writeJsonAtomic(path.join(dir, `${t.id}.json`), { id: t.id, fetchedAt: new Date().toISOString(), data: r.data })
+      writeJsonAtomic(path.join(dir, `${t.id}.json`), { id: t.id, fetchedAt: new Date().toISOString(), data: withTips(r.data, t, tipPool) })
       ok++
       log(`  ✓ ${t.id} ${t.title} ${r.bytes}B`)
     } else {

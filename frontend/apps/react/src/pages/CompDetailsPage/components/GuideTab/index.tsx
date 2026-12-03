@@ -1,4 +1,4 @@
-import type { DatatftGuide } from 'api-client'
+import type { DatatftGuide, DatatftTip } from 'api-client'
 import { getDatatft } from 'api-client'
 import { useRequest } from 'react-helper'
 import { EmptyState, SkeletonBase } from '@/components'
@@ -50,7 +50,6 @@ const SECTIONS: { key: keyof DatatftGuide, label: string }[] = [
   { key: 'mid', label: '中期节奏' },
   { key: 'final', label: '成型后期' },
   { key: 'conditions', label: '克制与注意' },
-  { key: 'tips', label: '补充提示' },
 ]
 
 export default function GuideTab({ compId }: GuideTabProps) {
@@ -109,6 +108,36 @@ export default function GuideTab({ compId }: GuideTabProps) {
           ))}
         </div>
       )}
+
+      {/* tips 数组来自 /team/findTips；旧数据可能是字符串，两者都兼容 */}
+      {(() => {
+        const raw = guide.tips
+        if (typeof raw === 'string') {
+          const text = raw.trim()
+          if (!text) return null
+          return (
+            <section className="kimi-guide-section">
+              <h4>补充提示</h4>
+              <p className="whitespace-pre-line">{text}</p>
+            </section>
+          )
+        }
+        if (!Array.isArray(raw) || raw.length === 0) return null
+        const items = raw as DatatftTip[]
+        return (
+          <section className="kimi-guide-section">
+            <h4>补充提示</h4>
+            <ul className="space-y-1.5">
+              {items.map((tip, i) => (
+                <li key={tip.id != null ? String(tip.id) : i} className="whitespace-pre-line">
+                  {tip.description || ''}
+                  {tip.author ? <span className="ml-1 text-xs text-[#7A889C]">— {tip.author}</span> : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      })()}
 
       {SECTIONS.map((s) => {
         const raw = guide[s.key]

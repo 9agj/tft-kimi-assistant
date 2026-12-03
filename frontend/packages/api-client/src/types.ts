@@ -19,6 +19,17 @@ export type CompDetailResponse = ApiResponse<CompDetail>
 export type SeasonsResponse = ApiResponse<SeasonMapping[]>
 export type LookupsResponse = ApiResponse<Lookups>
 
+/** dataTFT 小贴士（来源 /team/findTips，按英雄/装备标签匹配到阵容） */
+export interface DatatftTip {
+  id?: number | string
+  description?: string
+  type?: string
+  author?: string
+  updateTime?: string
+  vipStatus?: boolean
+  labels?: { type?: string, key?: string, id?: string | number, level?: number, levelStyle?: string }[]
+}
+
 export interface DatatftGuide {
   datatftId: number
   title: string
@@ -36,7 +47,7 @@ export interface DatatftGuide {
   early?: string
   mid?: string
   final?: string
-  tips?: string
+  tips?: string | DatatftTip[]
   conditions?: string
   equips?: { heroId: string, equips: string[][] }[]
   updateTime?: string | null
