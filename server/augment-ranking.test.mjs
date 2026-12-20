@@ -17,7 +17,7 @@ test('actual ranking set overrides outer PBE set', () => {
 })
 test('official selected-set endpoint and actual list update time are retained', () => {
   const result = transformAugmentRanking({ ...document, content: { ...document.content, updated_at: '2026-11-06T12:16:08.107Z' } }, lookup)
-  assert.equal(result.sourceUrl, 'https://api-hc.metatft.com/tft-stat-api/augments_tiers?tft_set=TFTSet19')
+  assert.equal(result.sourceUrl, 'https://api-hc.metatft.com/tft-stat-api/augments_tiers')
   assert.equal(result.sourceUrl, AUGMENT_RANKING_URL)
   assert.equal(result.sourceUpdatedAt, '2026-11-06T12:16:08.107Z')
 })

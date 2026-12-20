@@ -1,0 +1,33 @@
+:root {
+  color-scheme: dark;
+  --km-bg: #0F1724;
+  --km-surface: #182435;
+  --km-surface-raised: #223149;
+  --km-surface-selected: #263F58;
+  --km-text: #EDF4FC;
+  --km-text-secondary: #B8C8DA;
+  --km-text-muted: #96ABC2;
+  --km-border: #40546D;
+  --km-border-control: #7891AD;
+  --km-accent: #91D5FF;
+  --km-on-accent: #102436;
+  --km-brand: #C8D9EE;
+  --km-focus: #C2EAFF;
+  --km-success: #A8DFB6;
+  --km-warning: #F0CD8D;
+  --km-error: #F2ABA4;
+  --km-info: #B7D8EE;
+  --km-scrim: rgba(3,8,16,0.72);
+  --km-grade-s: #F5B5AA; --km-grade-s-bg: #49302F;
+  --km-grade-a: #EFD08D; --km-grade-a-bg: #443B26;
+  --km-grade-b: #B0DDBB; --km-grade-b-bg: #294335;
+  --km-grade-c: #BAD7F2; --km-grade-c-bg: #293B49;
+  --km-grade-d: #C8D0C9; --km-grade-d-bg: #303B35;
+  --km-rarity-silver: #D6E3EE; --km-rarity-silver-bg: #2A3540;
+  --km-rarity-gold: #F2D590; --km-rarity-gold-bg: #443C27;
+  --km-rarity-prismatic: #E1D5F7; --km-rarity-prismatic-bg: #3B3249;
+  --km-radius-control: 8px;
+  --km-radius-card: 12px;
+  --km-shadow: 0 8px 24px rgba(0,0,0,0.30);
+  --km-font: -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; --km-portrait-scrim: rgba(15,23,36,0.79); --km-star-scrim: rgba(15,23,36,0.87); --km-disabled-opacity: 0.55;
+}

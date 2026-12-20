@@ -32,6 +32,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { execFile } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
 const ROOT = process.env.KIMI_ROOT || '/opt/tft-kimi'
 const OUT_DIR = path.join(ROOT, 'data/datatft')
@@ -62,7 +63,52 @@ const LIMIT = num('--limit', 0)
 const MAX_TRIES = num('--tries', Number(process.env.KIMI_DATATFT_MAX_TRIES || 8))
 
 const md5 = (s) => crypto.createHash('md5').update(s).digest('hex')
+const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex')
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+// 每次成功/失败响应都留一份可审计的来源证据（摘要+身份，不落全量正文），
+// 供构建阶段在合并 dataTFT 之前做来源资格判断。
+const EVIDENCE = []
+const OBSERVED_KEYS = ['season', 'version', 'patch', 'queue', 'channel', 'id', 'revision']
+// observed 只投影响应里真实出现的根级身份字段；请求里的 season/version 不能冒充响应事实。
+function observedFrom(data) {
+  const out = {}
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return out
+  for (const k of OBSERVED_KEYS) if (Object.hasOwn(data, k)) out[`/${k}`] = data[k]
+  return out
+}
+function recordEvidence(pathname, body, r, data) {
+  const status = Number(r?.http)
+  // 只有真实 HTTP 响应才是“来源原件”；curl 网络失败(http=0)留在 state.log/status，
+  // 不能写成 ELIGIBILITY_INVALID 的证据，否则会把普通请求失败误判成来源造假。
+  if (!Number.isInteger(status) || status < 100 || status > 599) return
+  const text = typeof r?.text === 'string' ? r.text : ''
+  const url = API + pathname
+  const observedPointers = observedFrom(data)
+  EVIDENCE.push({
+    id: `datatft-${pathname.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}-${EVIDENCE.length}`,
+    sha256: sha256(text),
+    bytes: r?.bytes ?? Buffer.byteLength(text),
+    capturedAt: new Date().toISOString(),
+    httpStatus: status,
+    request: { method: 'POST', url, identity: Object.fromEntries(new URL(url).searchParams) },
+    response: {
+      status,
+      contentType: 'application/json',
+      bodyText: JSON.stringify({ http: status, code: r?.code ?? null, message: String(r?.message || '').slice(0, 200), bytes: r?.bytes ?? Buffer.byteLength(text) }),
+    },
+    observed: observedPointers,
+  })
+}
+function writeEvidence() {
+  if (!EVIDENCE.length) return
+  writeJsonAtomic(path.join(OUT_DIR, 'source-evidence.json'), {
+    schemaVersion: 1,
+    fetchedAt: new Date().toISOString(),
+    season: SEASON,
+    captures: EVIDENCE,
+  })
+}
 
 /** 每次请求都新生成签名头：signature = md5(t + nonce + did + SALT) */
 function signedHeaders(did) {
@@ -112,6 +158,7 @@ function curlPost(url, body, headers, proxy, timeout = 25) {
         message: json?.message ?? (json ? '' : text.slice(0, 120)),
         data: json?.data ?? null,
         bytes: Buffer.byteLength(text),
+        text,
         ms,
       })
     })
@@ -218,10 +265,15 @@ function withTips(data, team, pool) {
 }
 
 async function main() {
+  const finish = (code) => { writeEvidence(); process.exit(code) }
+  if (DRY) {
+    log(`dry-run：计划 1 次 /data/explore(${EXPLORE_VERSION}) + 1 次 /team/list + 每阵容 1 次 /team/strategy，不发送请求`)
+    return
+  }
   const pool = await buildProxyPool(log)
   if (!pool.length) {
     log('没有可用代理，终止（dataTFT 对裸 IP 直接返回 42000）')
-    process.exit(2)
+    finish(2)
   }
   const state = {
     did: 'did_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now(),
@@ -231,10 +283,6 @@ async function main() {
     blocked: [],
   }
   log(`代理池 ${pool.length} 个，did=${state.did}`)
-  if (DRY) {
-    log(`dry-run：计划 1 次 /data/explore(${EXPLORE_VERSION}) + 1 次 /team/list + 每阵容 1 次 /team/strategy，不发送请求`)
-    return
-  }
 
   // 0) 聚合统计（单位/装备/羁绊的胜率、前四率、均排、场次）
   const exploreRes = await requestWithRotation(pool, state, '/data/explore', { version: EXPLORE_VERSION }, log)
@@ -251,6 +299,7 @@ async function main() {
       },
       data: d,
     })
+    recordEvidence('/data/explore', { version: EXPLORE_VERSION }, exploreRes, exploreRes?.data)
     log(`聚合统计 OK（${EXPLORE_VERSION}）：单位 ${(d.units || []).length} / 装备 ${(d.equips || []).length} / 羁绊 ${(d.traits || []).length}`)
   } else {
     log(`聚合统计失败：code=${exploreRes?.code} http=${exploreRes?.http}（不影响阵容抓取）`)
@@ -263,6 +312,7 @@ async function main() {
       blocked: state.blocked,
       log: state.log,
     })
+    writeEvidence()
     return
   }
 
@@ -271,17 +321,20 @@ async function main() {
     const out = {}
     for (const season of ['19', '18']) {
       const r = await requestWithRotation(pool, state, '/team/comps', { season }, log)
+      recordEvidence('/team/comps', { season }, r, r?.data)
       const list = r?.data?.list || []
       out[season] = { count: list.length, sample: list.slice(0, 2) }
       log(`/team/comps season=${season} → ${list.length} 套`)
       writeJsonAtomic(path.join(OUT_DIR, `comps-s${season}.json`), { fetchedAt: new Date().toISOString(), season, count: list.length, list })
     }
     writeJsonAtomic(path.join(OUT_DIR, `status${SUFFIX}.json`), { ok: true, at: new Date().toISOString(), stage: 'comps', counts: { s19: out['19']?.count, s18: out['18']?.count }, blocked: state.blocked, log: state.log })
+    writeEvidence()
     return
   }
 
   // 1) 列表
   const listRes = await requestWithRotation(pool, state, '/team/list', LIST_BODY, log)
+  recordEvidence('/team/list', LIST_BODY, listRes, listRes?.data)
   const teams = listRes?.data?.list
   if (!Array.isArray(teams)) {
     log(`列表失败：code=${listRes?.code} http=${listRes?.http} msg=${String(listRes?.message || '').slice(0, 100)}`)
@@ -292,7 +345,7 @@ async function main() {
       blocked: state.blocked,
       log: state.log,
     })
-    process.exit(1)
+    finish(1)
   }
   log(`列表 OK：${teams.length} 套阵容`)
   writeJsonAtomic(path.join(OUT_DIR, `teams${SUFFIX}.json`), {
@@ -303,6 +356,7 @@ async function main() {
 
   // 1.5) 小贴士池：tips 的真实来源是 /team/findTips（/team/strategy 内嵌的 tips 在 S19 恒为空）
   const tipsRes = await requestWithRotation(pool, state, '/team/findTips', { gamePlatform: 1, season: SEASON }, log)
+  recordEvidence('/team/findTips', { gamePlatform: 1, season: SEASON }, tipsRes, tipsRes?.data)
   const tipPool = Array.isArray(tipsRes && tipsRes.data && tipsRes.data.list) ? tipsRes.data.list : []
   if (tipPool.length) {
     writeJsonAtomic(path.join(OUT_DIR, `tips${SUFFIX}.json`), {
@@ -323,6 +377,7 @@ async function main() {
       blocked: state.blocked,
       log: state.log,
     })
+    writeEvidence()
     return
   }
 
@@ -334,6 +389,7 @@ async function main() {
   const failed = []
   for (const t of targets) {
     const r = await requestWithRotation(pool, state, '/team/strategy', { id: t.id }, log)
+    recordEvidence('/team/strategy', { id: t.id }, r, r?.data)
     if (r && !isBlocked(r) && r.data) {
       writeJsonAtomic(path.join(dir, `${t.id}.json`), { id: t.id, fetchedAt: new Date().toISOString(), data: withTips(r.data, t, tipPool) })
       ok++
@@ -355,10 +411,12 @@ async function main() {
     log: state.log,
   })
   log(`完成：阵容 ${teams.length}，攻略 ${ok}/${targets.length}，换 IP ${state.blocked.length} 次`)
-  process.exit(failed.length === targets.length && targets.length > 0 ? 2 : 0)
+  finish(failed.length === targets.length && targets.length > 0 ? 2 : 0)
 }
 
-main().catch((e) => {
-  log('异常：' + e.message)
-  process.exit(2)
-})
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => {
+    log('异常：' + e.message)
+    process.exit(2)
+  })
+}

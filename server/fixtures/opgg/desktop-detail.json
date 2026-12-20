@@ -1,0 +1,3770 @@
+{
+  "data": {
+    "id": "d8bcacc3fa4a650eefa155b38ee562b4",
+    "name": {
+      "ar_AE": "مهاجم رشيق رينيكتون",
+      "cs_CZ": "Swiftstriker Renekton",
+      "de_DE": "Schnellschläger Renekton",
+      "el_GR": "Swiftstriker Renekton",
+      "en_AU": "Swiftstriker Renekton",
+      "en_GB": "Swiftstriker Renekton",
+      "en_PH": "Swiftstriker Renekton",
+      "en_SG": "Swiftstriker Renekton",
+      "en_US": "Swiftstriker Renekton",
+      "es_AR": "Golpeveloz Renekton",
+      "es_ES": "Golpeveloz Renekton",
+      "es_MX": "Golpeveloz Renekton",
+      "fr_FR": "Attaquant Renekton",
+      "hu_HU": "Villámtámadó Renekton",
+      "it_IT": "Colpocelere Renekton",
+      "ja_JP": "早業 レネクトン",
+      "ko_KR": "신속타격대 레넥톤",
+      "pl_PL": "Napastnik Renekton",
+      "pt_BR": "Percussionista Veloz Renekton",
+      "ro_RO": "Atacant rapid Renekton",
+      "ru_RU": "Стремительный боец Ренектон",
+      "th_TH": "จู่โจมรวดเร็ว Renekton",
+      "tr_TR": "Atik Vurucu Renekton",
+      "vi_VN": "Tốc Kích Renekton",
+      "zh_CN": "迅击鼓手 雷克顿",
+      "zh_MY": "迅击鼓手 雷克顿",
+      "zh_TW": "迅捷先鋒 雷尼克頓"
+    },
+    "cost": 98,
+    "displayCost": 108,
+    "teamCode": "024243f24074003f4411442438000000TFTSet19",
+    "units": [
+      {
+        "key": "DA_Renekton19",
+        "items": [
+          "DA_InfinityEdge",
+          "DA_HandOfJustice",
+          "DA_SteraksGage"
+        ],
+        "tier": 3,
+        "cell": null,
+        "isCore": true,
+        "priority": 1,
+        "role": "carry",
+        "flex": false
+      },
+      {
+        "key": "DA_Ashe19",
+        "items": [
+          "DA_GuinsoosRageblade",
+          "DA_LastWhisper",
+          "DA_RedBuff"
+        ],
+        "tier": 3,
+        "cell": null,
+        "isCore": true,
+        "priority": 2,
+        "role": "other",
+        "flex": false
+      },
+      {
+        "key": "DA_Jax19",
+        "items": [
+          "DA_Bloodthirster",
+          "DA_SpearOfShojin",
+          "DA_TitansResolve"
+        ],
+        "tier": 3,
+        "cell": null,
+        "isCore": true,
+        "priority": 3,
+        "role": "other",
+        "flex": false
+      },
+      {
+        "key": "DA_Zac19",
+        "items": [
+          "DA_GargoyleStoneplate",
+          "DA_Crownguard",
+          "DA_WarmogsArmor"
+        ],
+        "tier": 2,
+        "cell": null,
+        "isCore": true,
+        "priority": 4,
+        "role": "tank",
+        "flex": false
+      },
+      {
+        "key": "DA_Galio19",
+        "items": [],
+        "tier": 2,
+        "cell": null,
+        "isCore": false,
+        "priority": null,
+        "role": "other",
+        "flex": false
+      },
+      {
+        "key": "DA_Bard19",
+        "items": [],
+        "tier": 2,
+        "cell": null,
+        "isCore": false,
+        "priority": null,
+        "role": "other",
+        "flex": false
+      },
+      {
+        "key": "DA_KSante19",
+        "items": [],
+        "tier": 2,
+        "cell": null,
+        "isCore": false,
+        "priority": null,
+        "role": "other",
+        "flex": false
+      },
+      {
+        "key": "DA_Vi19",
+        "items": [],
+        "tier": 1,
+        "cell": null,
+        "isCore": false,
+        "priority": null,
+        "role": "other",
+        "flex": true
+      }
+    ],
+    "flexUnits": [],
+    "traits": [
+      {
+        "key": "DA_Bodyguard19",
+        "style": 2,
+        "numUnits": 2
+      },
+      {
+        "key": "DA_EDM19",
+        "style": 5,
+        "numUnits": 2
+      },
+      {
+        "key": "DA_Frontman19",
+        "style": 2,
+        "numUnits": 2
+      },
+      {
+        "key": "DA_Heartsteel19",
+        "style": 2,
+        "numUnits": 1
+      },
+      {
+        "key": "DA_Jazz19",
+        "style": 2,
+        "numUnits": 2
+      },
+      {
+        "key": "DA_Juggernaut19",
+        "style": 2,
+        "numUnits": 2
+      },
+      {
+        "key": "DA_OceanSong19",
+        "style": 2,
+        "numUnits": 3
+      },
+      {
+        "key": "DA_Swiftstriker19",
+        "style": 3,
+        "numUnits": 3
+      }
+    ],
+    "badge": [
+      {
+        "key": "difficulty",
+        "value": 1
+      },
+      {
+        "key": "reroll",
+        "value": 6
+      }
+    ],
+    "early": {
+      "units": [],
+      "traits": []
+    },
+    "middle": {
+      "units": [],
+      "traits": []
+    },
+    "cluster": {
+      "deckKey": "DA_Swiftstriker19||레넥톤|DA_Ashe19,DA_Bard19,DA_Galio19,DA_Jax19,DA_KSante19,DA_Renekton19,DA_Zac19|rr|as",
+      "memberDeckCount": 1,
+      "servedRank": 28,
+      "displayOrder": 1,
+      "tier": {
+        "number": 1,
+        "label": "1",
+        "name": "OP Tier 1 · 조건부 경합취약",
+        "color": "#ff4655",
+        "score": 79.73143273787637,
+        "flags": [
+          "조건부",
+          "경합취약"
+        ],
+        "flagCodes": [
+          "conditional",
+          "contestFragile"
+        ],
+        "smallSample": false
+      },
+      "identity": "신속타격대",
+      "identityId": "DA_Swiftstriker19",
+      "displayCarry": "레넥톤",
+      "displayCarryUnitIds": [
+        "DA_Renekton19"
+      ],
+      "playstyle": "1-2코 리롤/8렙",
+      "playstyleCode": {
+        "kind": "reroll",
+        "costBand": "1-2",
+        "maxLevel": 8,
+        "minLevel": 8
+      },
+      "modalLevel": 8,
+      "isReroll": true,
+      "rerollType": "1-2코 리롤/8렙",
+      "rerollTypeCode": {
+        "kind": "reroll",
+        "costBand": "1-2",
+        "maxLevel": 8,
+        "minLevel": 8
+      },
+      "tempoLevel": null,
+      "rerollPeakLevel": 6,
+      "rerollFallbackLevel": 6,
+      "finalBoardAvailable": true,
+      "emblemRequired": false,
+      "requiredEmblem": null,
+      "heroAugment": {
+        "augmentId": "DA_Renekton19_HeroAugment",
+        "anchorUnitIds": [
+          "DA_Renekton19"
+        ]
+      },
+      "productDeckId": "da_swiftstriker19-da_ashe19-da_bard19-da_galio19-da_jax19-da_ksante19--0be3a993b3"
+    },
+    "buildUp": [],
+    "similarDecks": [
+      {
+        "id": "ac2db870f8153ccee2c1a33328eb8a32",
+        "name": {
+          "ar_AE": "ساحر الأسرار بارد",
+          "cs_CZ": "Arcanist Bard",
+          "de_DE": "Arkanist Bard",
+          "el_GR": "Arcanist Bard",
+          "en_AU": "Arcanist Bard",
+          "en_GB": "Arcanist Bard",
+          "en_PH": "Arcanist Bard",
+          "en_SG": "Arcanist Bard",
+          "en_US": "Arcanist Bard",
+          "es_AR": "Arcanólogo Bardo",
+          "es_ES": "Arcanólogo Bardo",
+          "es_MX": "Arcanólogo Bardo",
+          "fr_FR": "Arcaniste Bard",
+          "hu_HU": "Főmágus Bard",
+          "it_IT": "Arcanista Bard",
+          "ja_JP": "アルカニスト バード",
+          "ko_KR": "비전 마법사 바드",
+          "pl_PL": "Adept Arkanów Bard",
+          "pt_BR": "Arcanista Bardo",
+          "ro_RO": "Arcanist Bard",
+          "ru_RU": "Адепт магии Бард",
+          "th_TH": "นักเวทอาคม Bard",
+          "tr_TR": "Sihir Üstadı Bard",
+          "vi_VN": "Pháp Sư Bard",
+          "zh_CN": "法师 巴德",
+          "zh_MY": "法师 巴德",
+          "zh_TW": "奧術大師 巴德"
+        },
+        "cost": 99,
+        "displayCost": 99,
+        "teamCode": "024073f43ef40042d411419000000000TFTSet19",
+        "units": [
+          {
+            "key": "DA_Bard19",
+            "items": [
+              "DA_JeweledGauntlet",
+              "DA_StrikersFlail",
+              "DA_GuinsoosRageblade"
+            ],
+            "tier": 3,
+            "cell": null,
+            "isCore": true,
+            "priority": 1,
+            "role": "carry",
+            "flex": false
+          },
+          {
+            "key": "DA_Amumu19",
+            "items": [
+              "DA_GargoyleStoneplate",
+              "DA_SpiritVisage",
+              "DA_Crownguard"
+            ],
+            "tier": 3,
+            "cell": null,
+            "isCore": true,
+            "priority": 2,
+            "role": "tank",
+            "flex": false
+          },
+          {
+            "key": "DA_Mel19",
+            "items": [
+              "DA_VoidStaff",
+              "DA_SpearOfShojin",
+              "DA_Morellonomicon"
+            ],
+            "tier": 2,
+            "cell": null,
+            "isCore": false,
+            "priority": null,
+            "role": "other",
+            "flex": false
+          },
+          {
+            "key": "DA_Galio19",
+            "items": [],
+            "tier": 2,
+            "cell": null,
+            "isCore": false,
+            "priority": null,
+            "role": "other",
+            "flex": false
+          },
+          {
+            "key": "DA_Swain19",
+            "items": [],
+            "tier": 2,
+            "cell": null,
+            "isCore": false,
+            "priority": null,
+            "role": "other",
+            "flex": false
+          },
+          {
+            "key": "DA_KSante19",
+            "items": [],
+            "tier": 2,
+            "cell": null,
+            "isCore": false,
+            "priority": null,
+            "role": "other",
+            "flex": false
+          },
+          {
+            "key": "DA_Jax19",
+            "items": [],
+            "tier": 2,
+            "cell": null,
+            "isCore": false,
+            "priority": null,
+            "role": "other",
+            "flex": false
+          }
+        ],
+        "flexUnits": [],
+        "traits": [
+          {
+            "key": "DA_Amumu19_UniqueTrait",
+            "style": 4,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Arcanist19",
+            "style": 2,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 2,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 2,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 2,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 2,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_RnB19",
+            "style": 2,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 2,
+            "numUnits": 2
+          }
+        ],
+        "badge": [
+          {
+            "key": "difficulty",
+            "value": 2
+          },
+          {
+            "key": "reroll",
+            "value": 7
+          }
+        ],
+        "early": {
+          "units": [],
+          "traits": []
+        },
+        "middle": {
+          "units": [],
+          "traits": []
+        },
+        "cluster": {
+          "deckKey": "DA_Arcanist19||바드|DA_Amumu19,DA_Bard19,DA_Galio19,DA_Jax19,DA_KSante19,DA_Mel19,DA_Swain19|rr",
+          "memberDeckCount": 1,
+          "servedRank": 40,
+          "displayOrder": 23,
+          "tier": {
+            "number": 3,
+            "label": "3",
+            "name": "OP Tier 3 · 경합취약",
+            "color": "#ffd23c",
+            "score": 61.80893456787246,
+            "flags": [
+              "경합취약"
+            ],
+            "flagCodes": [
+              "contestFragile"
+            ],
+            "smallSample": false
+          },
+          "identity": "비전 마법사",
+          "identityId": "DA_Arcanist19",
+          "displayCarry": "바드",
+          "displayCarryUnitIds": [
+            "DA_Bard19"
+          ],
+          "playstyle": "3코 리롤/8렙",
+          "playstyleCode": {
+            "kind": "reroll",
+            "costBand": "3",
+            "maxLevel": 8,
+            "minLevel": 8
+          },
+          "modalLevel": 7,
+          "isReroll": true,
+          "rerollType": "3코 리롤/8렙",
+          "rerollTypeCode": {
+            "kind": "reroll",
+            "costBand": "3",
+            "maxLevel": 8,
+            "minLevel": 8
+          },
+          "tempoLevel": null,
+          "rerollPeakLevel": 7,
+          "rerollFallbackLevel": 7,
+          "finalBoardAvailable": true,
+          "emblemRequired": false,
+          "requiredEmblem": null,
+          "heroAugment": null,
+          "productDeckId": "da_arcanist19-da_amumu19-da_bard19-da_galio19-da_jax19-da_ksante19-da_-6f76a97d13"
+        },
+        "stat": {
+          "originHash": "ac2db870f8153ccee2c1a33328eb8a32",
+          "labelNumber": 23,
+          "opTier": "B",
+          "opScore": 3.55,
+          "representative": true,
+          "smallSample": false,
+          "deck": {
+            "totalCount": 3006821,
+            "compsCount": 9119,
+            "avgPlacement": 4.45,
+            "winCount": 1112,
+            "top4Count": 4717,
+            "winRate": 0.1219,
+            "top4Rate": 0.5173,
+            "pickRate": 0.003032771155981683
+          },
+          "label": {
+            "totalCount": 3006821,
+            "compsCount": 9119,
+            "avgPlacement": 4.45,
+            "winCount": 1112,
+            "top4Count": 4717,
+            "winRate": 0.1219,
+            "top4Rate": 0.5173,
+            "pickRate": 0.003032771155981683
+          }
+        }
+      },
+      {
+        "id": "c0e3fd4359dc96648625b737ea1467db",
+        "name": {
+          "ar_AE": "مقدام رينيكتون",
+          "cs_CZ": "Frontman Renekton",
+          "de_DE": "Frontmann Renekton",
+          "el_GR": "Frontman Renekton",
+          "en_AU": "Frontman Renekton",
+          "en_GB": "Frontman Renekton",
+          "en_PH": "Frontman Renekton",
+          "en_SG": "Frontman Renekton",
+          "en_US": "Frontman Renekton",
+          "es_AR": "Líder Renekton",
+          "es_ES": "Líder Renekton",
+          "es_MX": "Líder Renekton",
+          "fr_FR": "Tête d'affiche Renekton",
+          "hu_HU": "Frontember Renekton",
+          "it_IT": "Frontman Renekton",
+          "ja_JP": "フロントマン レネクトン",
+          "ko_KR": "프론트맨 레넥톤",
+          "pl_PL": "Frontman Renekton",
+          "pt_BR": "Líder de Banda Renekton",
+          "ro_RO": "Solist Renekton",
+          "ru_RU": "Лидер группы Ренектон",
+          "th_TH": "ผู้นำวง Renekton",
+          "tr_TR": "Solist Renekton",
+          "vi_VN": "Hát Chính Renekton",
+          "zh_CN": "主唱 雷克顿",
+          "zh_MY": "主唱 雷克顿",
+          "zh_TW": "主唱 雷尼克頓"
+        },
+        "cost": 70,
+        "displayCost": 78,
+        "teamCode": "024454304243f240542d400442000000TFTSet19",
+        "units": [
+          {
+            "key": "DA_Renekton19",
+            "items": [
+              "DA_InfinityEdge",
+              "DA_HandOfJustice",
+              "DA_SteraksGage"
+            ],
+            "tier": 3,
+            "cell": null,
+            "isCore": true,
+            "priority": 1,
+            "role": "carry",
+            "flex": false
+          },
+          {
+            "key": "DA_Ashe19",
+            "items": [
+              "DA_GuinsoosRageblade",
+              "DA_KrakensFury",
+              "DA_LastWhisper"
+            ],
+            "tier": 3,
+            "cell": null,
+            "isCore": true,
+            "priority": 2,
+            "role": "other",
+            "flex": false
+          },
+          {
+            "key": "DA_Zac19",
+            "items": [
+              "DA_GargoyleStoneplate",
+              "DA_SpiritVisage",
+              "DA_WarmogsArmor"
+            ],
+            "tier": 1,
+            "cell": null,
+            "isCore": true,
+            "priority": 3,
+            "role": "tank",
+            "flex": false
+          },
+          {
+            "key": "DA_Swain19",
+            "items": [
+              "DA_GargoyleStoneplate",
+              "DA_SpiritVisage",
+              "DA_WarmogsArmor"
+            ],
+            "tier": 2,
+            "cell": null,
+            "isCore": false,
+            "priority": null,
+            "role": "other",
+            "flex": false
+          },
+          {
+            "key": "DA_Galio19",
+            "items": [],
+            "tier": 2,
+            "cell": null,
+            "isCore": false,
+            "priority": null,
+            "role": "other",
+            "flex": false
+          },
+          {
+            "key": "DA_Illaoi19",
+            "items": [],
+            "tier": 2,
+            "cell": null,
+            "isCore": false,
+            "priority": null,
+            "role": "other",
+            "flex": false
+          },
+          {
+            "key": "DA_Zoe19",
+            "items": [],
+            "tier": 2,
+            "cell": null,
+            "isCore": false,
+            "priority": null,
+            "role": "other",
+            "flex": false
+          },
+          {
+            "key": "DA_Taric19",
+            "items": [],
+            "tier": 2,
+            "cell": null,
+            "isCore": false,
+            "priority": null,
+            "role": "other",
+            "flex": false
+          }
+        ],
+        "flexUnits": [],
+        "traits": [
+          {
+            "key": "DA_Arcanist19",
+            "style": 2,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 3,
+            "numUnits": 4
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 2,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 3,
+            "numUnits": 5
+          }
+        ],
+        "badge": [
+          {
+            "key": "difficulty",
+            "value": 1
+          },
+          {
+            "key": "reroll",
+            "value": 6
+          }
+        ],
+        "early": {
+          "units": [],
+          "traits": []
+        },
+        "middle": {
+          "units": [],
+          "traits": []
+        },
+        "cluster": {
+          "deckKey": "DA_Frontman19||레넥톤|DA_Ashe19,DA_Galio19,DA_Illaoi19,DA_Renekton19,DA_Swain19,DA_Taric19,DA_Zac19,DA_Zoe19|rr|as",
+          "memberDeckCount": 1,
+          "servedRank": 44,
+          "displayOrder": 34,
+          "tier": {
+            "number": 3,
+            "label": "3",
+            "name": "OP Tier 3 · 조건부 경합취약",
+            "color": "#ffd23c",
+            "score": 48.976021112878726,
+            "flags": [
+              "조건부",
+              "경합취약"
+            ],
+            "flagCodes": [
+              "conditional",
+              "contestFragile"
+            ],
+            "smallSample": false
+          },
+          "identity": "프론트맨",
+          "identityId": "DA_Frontman19",
+          "displayCarry": "레넥톤",
+          "displayCarryUnitIds": [
+            "DA_Renekton19"
+          ],
+          "playstyle": "1-2코 리롤/8렙",
+          "playstyleCode": {
+            "kind": "reroll",
+            "costBand": "1-2",
+            "maxLevel": 8,
+            "minLevel": 8
+          },
+          "modalLevel": 8,
+          "isReroll": true,
+          "rerollType": "1-2코 리롤/8렙",
+          "rerollTypeCode": {
+            "kind": "reroll",
+            "costBand": "1-2",
+            "maxLevel": 8,
+            "minLevel": 8
+          },
+          "tempoLevel": null,
+          "rerollPeakLevel": null,
+          "rerollFallbackLevel": 6,
+          "finalBoardAvailable": true,
+          "emblemRequired": false,
+          "requiredEmblem": null,
+          "heroAugment": {
+            "augmentId": "DA_Renekton19_HeroAugment",
+            "anchorUnitIds": [
+              "DA_Renekton19"
+            ]
+          },
+          "productDeckId": "da_frontman19-da_ashe19-da_galio19-da_illaoi19-da_renekton19-da_swain1-fc9f0bdf1a"
+        },
+        "stat": {
+          "originHash": "c0e3fd4359dc96648625b737ea1467db",
+          "labelNumber": 34,
+          "opTier": "D",
+          "opScore": 3.16,
+          "representative": true,
+          "smallSample": false,
+          "deck": {
+            "totalCount": 3006821,
+            "compsCount": 6330,
+            "avgPlacement": 4.84,
+            "winCount": 119,
+            "top4Count": 2886,
+            "winRate": 0.0188,
+            "top4Rate": 0.4559,
+            "pickRate": 0.002105213446360791
+          },
+          "label": {
+            "totalCount": 3006821,
+            "compsCount": 6330,
+            "avgPlacement": 4.84,
+            "winCount": 119,
+            "top4Count": 2886,
+            "winRate": 0.0188,
+            "top4Rate": 0.4559,
+            "pickRate": 0.002105213446360791
+          }
+        }
+      }
+    ],
+    "guide": {
+      "buildup": {
+        "timeline": {
+          "levels": [
+            {
+              "level": 4,
+              "units": [
+                {
+                  "star": 1,
+                  "unitId": "DA_Renekton19",
+                  "appearanceRate": 0.944
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Taric19",
+                  "appearanceRate": 0.631
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Ashe19",
+                  "appearanceRate": 0.548
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Zoe19",
+                  "appearanceRate": 0.286
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Jax19",
+                  "appearanceRate": 0.246
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Sett19",
+                  "appearanceRate": 0.186
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Galio19",
+                  "appearanceRate": 0.143
+                }
+              ],
+              "sampleN": 301,
+              "averageRolls": 2.3,
+              "levelUpStage": "2-2",
+              "roundWinRate": null
+            },
+            {
+              "level": 5,
+              "units": [
+                {
+                  "star": 1,
+                  "unitId": "DA_Renekton19",
+                  "appearanceRate": 0.966
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Ashe19",
+                  "appearanceRate": 0.869
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Taric19",
+                  "appearanceRate": 0.707
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Jax19",
+                  "appearanceRate": 0.522
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Galio19",
+                  "appearanceRate": 0.3
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Bard19",
+                  "appearanceRate": 0.259
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_KSante19",
+                  "appearanceRate": 0.242
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Zoe19",
+                  "appearanceRate": 0.212
+                }
+              ],
+              "sampleN": 297,
+              "averageRolls": 2.7,
+              "levelUpStage": "3-1",
+              "roundWinRate": null
+            },
+            {
+              "level": 6,
+              "units": [
+                {
+                  "star": 3,
+                  "unitId": "DA_Renekton19",
+                  "appearanceRate": 0.993
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Ashe19",
+                  "appearanceRate": 0.99
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Jax19",
+                  "appearanceRate": 0.924
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Galio19",
+                  "appearanceRate": 0.865
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_KSante19",
+                  "appearanceRate": 0.684
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Bard19",
+                  "appearanceRate": 0.668
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Taric19",
+                  "appearanceRate": 0.576
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Zoe19",
+                  "appearanceRate": 0.089
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Syndra19",
+                  "appearanceRate": 0.036
+                }
+              ],
+              "sampleN": 304,
+              "averageRolls": 40.5,
+              "levelUpStage": "3-2",
+              "roundWinRate": null
+            },
+            {
+              "level": 7,
+              "units": [
+                {
+                  "star": 3,
+                  "unitId": "DA_Ashe19",
+                  "appearanceRate": 1
+                },
+                {
+                  "star": 3,
+                  "unitId": "DA_Renekton19",
+                  "appearanceRate": 1
+                },
+                {
+                  "star": 3,
+                  "unitId": "DA_Jax19",
+                  "appearanceRate": 0.967
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Galio19",
+                  "appearanceRate": 0.967
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_KSante19",
+                  "appearanceRate": 0.911
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Bard19",
+                  "appearanceRate": 0.898
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Zac19",
+                  "appearanceRate": 0.855
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Taric19",
+                  "appearanceRate": 0.158
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Vi19",
+                  "appearanceRate": 0.059
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Zoe19",
+                  "appearanceRate": 0.043
+                }
+              ],
+              "sampleN": 304,
+              "averageRolls": 14,
+              "levelUpStage": "4-7",
+              "roundWinRate": null
+            },
+            {
+              "level": 8,
+              "units": [
+                {
+                  "star": 3,
+                  "unitId": "DA_Ashe19",
+                  "appearanceRate": 1
+                },
+                {
+                  "star": 3,
+                  "unitId": "DA_Renekton19",
+                  "appearanceRate": 1
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Galio19",
+                  "appearanceRate": 1
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Zac19",
+                  "appearanceRate": 1
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_KSante19",
+                  "appearanceRate": 0.996
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Bard19",
+                  "appearanceRate": 0.991
+                },
+                {
+                  "star": 3,
+                  "unitId": "DA_Jax19",
+                  "appearanceRate": 0.991
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Vi19",
+                  "appearanceRate": 0.453
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Yorick19",
+                  "appearanceRate": 0.111
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Taric19",
+                  "appearanceRate": 0.098
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Zeri19",
+                  "appearanceRate": 0.077
+                }
+              ],
+              "sampleN": 234,
+              "averageRolls": 17.3,
+              "levelUpStage": "5-5",
+              "roundWinRate": null
+            },
+            {
+              "level": 9,
+              "units": [
+                {
+                  "star": 3,
+                  "unitId": "DA_Ashe19",
+                  "appearanceRate": 1
+                },
+                {
+                  "star": 3,
+                  "unitId": "DA_Jax19",
+                  "appearanceRate": 1
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Bard19",
+                  "appearanceRate": 1
+                },
+                {
+                  "star": 3,
+                  "unitId": "DA_Renekton19",
+                  "appearanceRate": 1
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_KSante19",
+                  "appearanceRate": 1
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Galio19",
+                  "appearanceRate": 1
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Zac19",
+                  "appearanceRate": 1
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Vi19",
+                  "appearanceRate": 0.762
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Zeri19",
+                  "appearanceRate": 0.333
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_DrMundo19",
+                  "appearanceRate": 0.111
+                },
+                {
+                  "star": 2,
+                  "unitId": "DA_Taric19",
+                  "appearanceRate": 0.095
+                },
+                {
+                  "star": 1,
+                  "unitId": "DA_Rell19",
+                  "appearanceRate": 0.063
+                }
+              ],
+              "sampleN": 63,
+              "averageRolls": 11,
+              "levelUpStage": "6-1",
+              "roundWinRate": null
+            }
+          ],
+          "reason": null,
+          "available": true,
+          "matchCount": 304
+        },
+        "finishBoards": {
+          "levels": [
+            {
+              "level": 6,
+              "boards": [
+                {
+                  "label": "3 신속타격대, 2 경호대, 2 비치 팝, 2 재즈",
+                  "unitIds": [
+                    "DA_Ashe19",
+                    "DA_Bard19",
+                    "DA_Galio19",
+                    "DA_Jax19",
+                    "DA_KSante19",
+                    "DA_Renekton19"
+                  ],
+                  "gameCount": 135,
+                  "labelTraits": [
+                    {
+                      "count": 3,
+                      "traitId": "DA_Swiftstriker19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Bodyguard19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_OceanSong19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Jazz19"
+                    }
+                  ],
+                  "shareAtLevel": 0.2916,
+                  "averagePlacement": 6.7926,
+                  "threeStarUnitIds": [
+                    "DA_Ashe19",
+                    "DA_Jax19",
+                    "DA_Renekton19"
+                  ]
+                },
+                {
+                  "label": "3 비치 팝, 2 경호대, 2 신속타격대, 2 프론트맨",
+                  "unitIds": [
+                    "DA_Ashe19",
+                    "DA_Jax19",
+                    "DA_KSante19",
+                    "DA_Renekton19",
+                    "DA_Galio19",
+                    "DA_Taric19"
+                  ],
+                  "gameCount": 128,
+                  "labelTraits": [
+                    {
+                      "count": 3,
+                      "traitId": "DA_OceanSong19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Bodyguard19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Swiftstriker19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Frontman19"
+                    }
+                  ],
+                  "shareAtLevel": 0.2765,
+                  "averagePlacement": 6.6641,
+                  "threeStarUnitIds": [
+                    "DA_Ashe19",
+                    "DA_Renekton19"
+                  ]
+                },
+                {
+                  "label": "3 비치 팝, 3 신속타격대, 2 재즈, 2 프론트맨",
+                  "unitIds": [
+                    "DA_Ashe19",
+                    "DA_Bard19",
+                    "DA_Galio19",
+                    "DA_Jax19",
+                    "DA_Renekton19",
+                    "DA_Taric19"
+                  ],
+                  "gameCount": 65,
+                  "labelTraits": [
+                    {
+                      "count": 3,
+                      "traitId": "DA_OceanSong19"
+                    },
+                    {
+                      "count": 3,
+                      "traitId": "DA_Swiftstriker19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Jazz19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Frontman19"
+                    }
+                  ],
+                  "shareAtLevel": 0.1404,
+                  "averagePlacement": 6.9077,
+                  "threeStarUnitIds": [
+                    "DA_Ashe19",
+                    "DA_Jax19",
+                    "DA_Renekton19"
+                  ]
+                }
+              ],
+              "gameCount": 463,
+              "endAtLevelRate": 0.0302
+            },
+            {
+              "level": 7,
+              "boards": [
+                {
+                  "label": "3 비치 팝, 3 신속타격대, 2 경호대, 2 재즈",
+                  "unitIds": [
+                    "DA_Jax19",
+                    "DA_Bard19",
+                    "DA_Galio19",
+                    "DA_KSante19",
+                    "DA_Ashe19",
+                    "DA_Renekton19",
+                    "DA_Zac19"
+                  ],
+                  "gameCount": 3086,
+                  "labelTraits": [
+                    {
+                      "count": 3,
+                      "traitId": "DA_OceanSong19"
+                    },
+                    {
+                      "count": 3,
+                      "traitId": "DA_Swiftstriker19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Bodyguard19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Jazz19"
+                    }
+                  ],
+                  "shareAtLevel": 0.6364,
+                  "averagePlacement": 5.1286,
+                  "threeStarUnitIds": [
+                    "DA_Jax19",
+                    "DA_Ashe19",
+                    "DA_Renekton19"
+                  ]
+                },
+                {
+                  "label": "3 비치 팝, 2 EDM, 2 경호대, 2 신속타격대",
+                  "unitIds": [
+                    "DA_Ashe19",
+                    "DA_Jax19",
+                    "DA_KSante19",
+                    "DA_Renekton19",
+                    "DA_Vi19",
+                    "DA_Galio19",
+                    "DA_Zac19"
+                  ],
+                  "gameCount": 266,
+                  "labelTraits": [
+                    {
+                      "count": 3,
+                      "traitId": "DA_OceanSong19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_EDM19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Bodyguard19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Swiftstriker19"
+                    }
+                  ],
+                  "shareAtLevel": 0.0549,
+                  "averagePlacement": 4.7632,
+                  "threeStarUnitIds": [
+                    "DA_Ashe19",
+                    "DA_Jax19",
+                    "DA_Renekton19"
+                  ]
+                },
+                {
+                  "label": "3 비치 팝, 3 신속타격대, 2 EDM, 2 재즈",
+                  "unitIds": [
+                    "DA_Ashe19",
+                    "DA_Bard19",
+                    "DA_Galio19",
+                    "DA_Jax19",
+                    "DA_Renekton19",
+                    "DA_Vi19",
+                    "DA_Zac19"
+                  ],
+                  "gameCount": 132,
+                  "labelTraits": [
+                    {
+                      "count": 3,
+                      "traitId": "DA_OceanSong19"
+                    },
+                    {
+                      "count": 3,
+                      "traitId": "DA_Swiftstriker19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_EDM19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Jazz19"
+                    }
+                  ],
+                  "shareAtLevel": 0.0272,
+                  "averagePlacement": 4.9773,
+                  "threeStarUnitIds": [
+                    "DA_Ashe19",
+                    "DA_Jax19",
+                    "DA_Renekton19"
+                  ]
+                }
+              ],
+              "gameCount": 4849,
+              "endAtLevelRate": 0.3168
+            },
+            {
+              "level": 8,
+              "boards": [
+                {
+                  "label": "3 비치 팝, 3 신속타격대, 2 EDM, 2 경호대",
+                  "unitIds": [
+                    "DA_Galio19",
+                    "DA_Jax19",
+                    "DA_Vi19",
+                    "DA_Ashe19",
+                    "DA_Bard19",
+                    "DA_KSante19",
+                    "DA_Renekton19",
+                    "DA_Zac19"
+                  ],
+                  "gameCount": 3408,
+                  "labelTraits": [
+                    {
+                      "count": 3,
+                      "traitId": "DA_OceanSong19"
+                    },
+                    {
+                      "count": 3,
+                      "traitId": "DA_Swiftstriker19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_EDM19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Bodyguard19"
+                    }
+                  ],
+                  "shareAtLevel": 0.4546,
+                  "averagePlacement": 2.8366,
+                  "threeStarUnitIds": [
+                    "DA_Jax19",
+                    "DA_Ashe19",
+                    "DA_Renekton19"
+                  ]
+                },
+                {
+                  "label": "3 비치 팝, 3 신속타격대, 2 경호대, 2 재즈",
+                  "unitIds": [
+                    "DA_Ashe19",
+                    "DA_KSante19",
+                    "DA_Bard19",
+                    "DA_Jax19",
+                    "DA_Galio19",
+                    "DA_Renekton19",
+                    "DA_Zac19",
+                    "DA_Yorick19"
+                  ],
+                  "gameCount": 2119,
+                  "labelTraits": [
+                    {
+                      "count": 3,
+                      "traitId": "DA_OceanSong19"
+                    },
+                    {
+                      "count": 3,
+                      "traitId": "DA_Swiftstriker19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Bodyguard19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Jazz19"
+                    }
+                  ],
+                  "shareAtLevel": 0.2827,
+                  "averagePlacement": 3.5588,
+                  "threeStarUnitIds": [
+                    "DA_Ashe19",
+                    "DA_Jax19",
+                    "DA_Renekton19"
+                  ]
+                },
+                {
+                  "label": "4 비치 팝, 3 신속타격대, 2 경호대, 2 재즈",
+                  "unitIds": [
+                    "DA_Jax19",
+                    "DA_Galio19",
+                    "DA_KSante19",
+                    "DA_Ashe19",
+                    "DA_Bard19",
+                    "DA_Renekton19",
+                    "DA_Zac19",
+                    "DA_Taric19"
+                  ],
+                  "gameCount": 480,
+                  "labelTraits": [
+                    {
+                      "count": 4,
+                      "traitId": "DA_OceanSong19"
+                    },
+                    {
+                      "count": 3,
+                      "traitId": "DA_Swiftstriker19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Bodyguard19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Jazz19"
+                    }
+                  ],
+                  "shareAtLevel": 0.064,
+                  "averagePlacement": 3.8188,
+                  "threeStarUnitIds": [
+                    "DA_Jax19",
+                    "DA_Ashe19",
+                    "DA_Renekton19"
+                  ]
+                }
+              ],
+              "gameCount": 7496,
+              "endAtLevelRate": 0.4897
+            },
+            {
+              "level": 9,
+              "boards": [
+                {
+                  "label": "4 신속타격대, 3 비치 팝, 2 EDM, 2 경호대",
+                  "unitIds": [
+                    "DA_Ashe19",
+                    "DA_Bard19",
+                    "DA_Galio19",
+                    "DA_Jax19",
+                    "DA_KSante19",
+                    "DA_Renekton19",
+                    "DA_Vi19",
+                    "DA_Zac19",
+                    "DA_Zeri19"
+                  ],
+                  "gameCount": 553,
+                  "labelTraits": [
+                    {
+                      "count": 4,
+                      "traitId": "DA_Swiftstriker19"
+                    },
+                    {
+                      "count": 3,
+                      "traitId": "DA_OceanSong19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_EDM19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Bodyguard19"
+                    }
+                  ],
+                  "shareAtLevel": 0.2386,
+                  "averagePlacement": 1.9765,
+                  "threeStarUnitIds": [
+                    "DA_Ashe19",
+                    "DA_Jax19",
+                    "DA_Renekton19"
+                  ]
+                },
+                {
+                  "label": "3 비치 팝, 3 신속타격대, 2 EDM, 2 경호대",
+                  "unitIds": [
+                    "DA_Ashe19",
+                    "DA_Galio19",
+                    "DA_Jax19",
+                    "DA_KSante19",
+                    "DA_Renekton19",
+                    "DA_Vi19",
+                    "DA_Bard19",
+                    "DA_Zac19",
+                    "DA_Rell19"
+                  ],
+                  "gameCount": 355,
+                  "labelTraits": [
+                    {
+                      "count": 3,
+                      "traitId": "DA_OceanSong19"
+                    },
+                    {
+                      "count": 3,
+                      "traitId": "DA_Swiftstriker19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_EDM19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_Bodyguard19"
+                    }
+                  ],
+                  "shareAtLevel": 0.1531,
+                  "averagePlacement": 2.0479,
+                  "threeStarUnitIds": [
+                    "DA_Ashe19",
+                    "DA_Jax19",
+                    "DA_Renekton19"
+                  ]
+                },
+                {
+                  "label": "3 비치 팝, 3 신속타격대, 3 재즈, 2 EDM",
+                  "unitIds": [
+                    "DA_Vi19",
+                    "DA_Ashe19",
+                    "DA_Bard19",
+                    "DA_Galio19",
+                    "DA_Jax19",
+                    "DA_KSante19",
+                    "DA_Renekton19",
+                    "DA_Zac19",
+                    "DA_Smeech19"
+                  ],
+                  "gameCount": 302,
+                  "labelTraits": [
+                    {
+                      "count": 3,
+                      "traitId": "DA_OceanSong19"
+                    },
+                    {
+                      "count": 3,
+                      "traitId": "DA_Swiftstriker19"
+                    },
+                    {
+                      "count": 3,
+                      "traitId": "DA_Jazz19"
+                    },
+                    {
+                      "count": 2,
+                      "traitId": "DA_EDM19"
+                    }
+                  ],
+                  "shareAtLevel": 0.1303,
+                  "averagePlacement": 1.7649,
+                  "threeStarUnitIds": [
+                    "DA_Ashe19",
+                    "DA_Jax19",
+                    "DA_Renekton19"
+                  ]
+                }
+              ],
+              "gameCount": 2318,
+              "endAtLevelRate": 0.1514
+            }
+          ],
+          "reason": null,
+          "available": true
+        }
+      },
+      "deckKey": "DA_Swiftstriker19||레넥톤|DA_Ashe19,DA_Bard19,DA_Galio19,DA_Jax19,DA_KSante19,DA_Renekton19,DA_Zac19|rr|as",
+      "metrics": {
+        "itemDependencyUnits": [
+          {
+            "role": "carry",
+            "unitId": "DA_Renekton19",
+            "dependency": 0.951,
+            "effectiveSampleN": 216
+          },
+          {
+            "role": "sub",
+            "unitId": "DA_Ashe19",
+            "dependency": 0.655,
+            "effectiveSampleN": 5110
+          },
+          {
+            "role": "sub",
+            "unitId": "DA_Jax19",
+            "dependency": 0.543,
+            "effectiveSampleN": 5881
+          },
+          {
+            "role": "tank",
+            "unitId": "DA_Zac19",
+            "dependency": 0.262,
+            "effectiveSampleN": 4066
+          },
+          {
+            "role": "tank",
+            "unitId": "DA_KSante19",
+            "dependency": 0.168,
+            "effectiveSampleN": 2506
+          },
+          {
+            "role": "tank",
+            "unitId": "DA_Galio19",
+            "dependency": 0.153,
+            "effectiveSampleN": 3128
+          }
+        ],
+        "starDependencyUnits": [
+          {
+            "role": "carry",
+            "unitId": "DA_Renekton19",
+            "dependency": 1.195,
+            "targetStar": 3,
+            "effectiveSampleN": 117
+          },
+          {
+            "role": "sub",
+            "unitId": "DA_Ashe19",
+            "dependency": 0.732,
+            "targetStar": 3,
+            "effectiveSampleN": 2574
+          },
+          {
+            "role": "tank",
+            "unitId": "DA_Galio19",
+            "dependency": 0.656,
+            "targetStar": 2,
+            "effectiveSampleN": 915
+          },
+          {
+            "role": "tank",
+            "unitId": "DA_KSante19",
+            "dependency": 0.652,
+            "targetStar": 2,
+            "effectiveSampleN": 1158
+          },
+          {
+            "role": "sub",
+            "unitId": "DA_Jax19",
+            "dependency": 0.548,
+            "targetStar": 3,
+            "effectiveSampleN": 5791
+          }
+        ]
+      },
+      "summary": {
+        "units": [
+          {
+            "key": true,
+            "role": "carry",
+            "star": 3,
+            "items": [
+              "DA_InfinityEdge",
+              "DA_HandOfJustice",
+              "DA_SteraksGage"
+            ],
+            "unitId": "DA_Renekton19"
+          },
+          {
+            "key": true,
+            "role": "other",
+            "star": 3,
+            "items": [
+              "DA_GuinsoosRageblade",
+              "DA_LastWhisper",
+              "DA_RedBuff"
+            ],
+            "unitId": "DA_Ashe19"
+          },
+          {
+            "key": true,
+            "role": "other",
+            "star": 3,
+            "items": [
+              "DA_Bloodthirster",
+              "DA_SpearOfShojin",
+              "DA_TitansResolve"
+            ],
+            "unitId": "DA_Jax19"
+          },
+          {
+            "key": false,
+            "role": "other",
+            "star": 2,
+            "items": [],
+            "unitId": "DA_Galio19"
+          },
+          {
+            "key": false,
+            "role": "other",
+            "star": 2,
+            "items": [],
+            "unitId": "DA_KSante19"
+          },
+          {
+            "key": false,
+            "role": "other",
+            "star": 2,
+            "items": [],
+            "unitId": "DA_Bard19"
+          },
+          {
+            "key": true,
+            "role": "tank",
+            "star": 2,
+            "items": [
+              "DA_GargoyleStoneplate",
+              "DA_Crownguard",
+              "DA_WarmogsArmor"
+            ],
+            "unitId": "DA_Zac19"
+          },
+          {
+            "key": false,
+            "role": "other",
+            "star": 1,
+            "items": [],
+            "unitId": "DA_Vi19"
+          }
+        ],
+        "traits": [
+          {
+            "tier": 1,
+            "count": 2,
+            "traitId": "DA_Bodyguard19"
+          },
+          {
+            "tier": 1,
+            "count": 2,
+            "traitId": "DA_EDM19"
+          },
+          {
+            "tier": 1,
+            "count": 2,
+            "traitId": "DA_Frontman19"
+          },
+          {
+            "tier": 1,
+            "count": 1,
+            "traitId": "DA_Heartsteel19"
+          },
+          {
+            "tier": 1,
+            "count": 2,
+            "traitId": "DA_Jazz19"
+          },
+          {
+            "tier": 1,
+            "count": 2,
+            "traitId": "DA_Juggernaut19"
+          },
+          {
+            "tier": 1,
+            "count": 3,
+            "traitId": "DA_OceanSong19"
+          },
+          {
+            "tier": 2,
+            "count": 3,
+            "traitId": "DA_Swiftstriker19"
+          }
+        ],
+        "playstyle": "1-2코 리롤/8렙",
+        "modalLevel": 8,
+        "playstyleCode": {
+          "kind": "reroll",
+          "costBand": "1-2",
+          "maxLevel": 8,
+          "minLevel": 8
+        },
+        "boardAvailable": true,
+        "coreComponents": [
+          {
+            "displayOrder": 1,
+            "requiredCopies": 3,
+            "componentItemId": "DA_Component_BFSword"
+          },
+          {
+            "displayOrder": 2,
+            "requiredCopies": 3,
+            "componentItemId": "DA_Component_GiantsBelt"
+          },
+          {
+            "displayOrder": 3,
+            "requiredCopies": 2,
+            "componentItemId": "DA_Component_SparringGloves"
+          },
+          {
+            "displayOrder": 4,
+            "requiredCopies": 2,
+            "componentItemId": "DA_Component_RecurveBow"
+          },
+          {
+            "displayOrder": 5,
+            "requiredCopies": 2,
+            "componentItemId": "DA_Component_ChainVest"
+          },
+          {
+            "displayOrder": 6,
+            "requiredCopies": 1,
+            "componentItemId": "DA_Component_NegatronCloak"
+          },
+          {
+            "displayOrder": 7,
+            "requiredCopies": 1,
+            "componentItemId": "DA_Component_TearOfTheGoddess"
+          }
+        ],
+        "headlineMetrics": {
+          "avg": 3.8,
+          "win": 0.1046,
+          "pick": 0.04136,
+          "top4": 0.6552,
+          "sample": 15308,
+          "regionAll": {
+            "avg": 3.8,
+            "win": 0.1046,
+            "pick": 0.04136,
+            "top4": 0.6552,
+            "sample": 15308
+          }
+        }
+      },
+      "cardBoard": {
+        "slots": [
+          {
+            "key": true,
+            "flex": false,
+            "role": "carry",
+            "items": [
+              "DA_InfinityEdge",
+              "DA_HandOfJustice",
+              "DA_SteraksGage"
+            ],
+            "slotId": "DA_Renekton19:0",
+            "unitId": "DA_Renekton19",
+            "copyIndex": 0,
+            "modalStar": 3,
+            "displayOrder": 0,
+            "displayTargetStar": 3,
+            "threeStarReachRate": 0.999
+          },
+          {
+            "key": true,
+            "flex": false,
+            "role": "other",
+            "items": [
+              "DA_GuinsoosRageblade",
+              "DA_LastWhisper",
+              "DA_RedBuff"
+            ],
+            "slotId": "DA_Ashe19:0",
+            "unitId": "DA_Ashe19",
+            "copyIndex": 0,
+            "modalStar": 3,
+            "displayOrder": 1,
+            "displayTargetStar": 3,
+            "threeStarReachRate": 0.836
+          },
+          {
+            "key": true,
+            "flex": false,
+            "role": "other",
+            "items": [
+              "DA_Bloodthirster",
+              "DA_SpearOfShojin",
+              "DA_TitansResolve"
+            ],
+            "slotId": "DA_Jax19:0",
+            "unitId": "DA_Jax19",
+            "copyIndex": 0,
+            "modalStar": 3,
+            "displayOrder": 2,
+            "displayTargetStar": 3,
+            "threeStarReachRate": 0.618
+          },
+          {
+            "key": true,
+            "flex": false,
+            "role": "tank",
+            "items": [
+              "DA_GargoyleStoneplate",
+              "DA_Crownguard",
+              "DA_WarmogsArmor"
+            ],
+            "slotId": "DA_Zac19:0",
+            "unitId": "DA_Zac19",
+            "copyIndex": 0,
+            "modalStar": 2,
+            "displayOrder": 3,
+            "displayTargetStar": null,
+            "threeStarReachRate": 0
+          },
+          {
+            "key": false,
+            "flex": false,
+            "role": "other",
+            "items": [],
+            "slotId": "DA_Galio19:0",
+            "unitId": "DA_Galio19",
+            "copyIndex": 0,
+            "modalStar": 2,
+            "displayOrder": 4,
+            "displayTargetStar": null,
+            "threeStarReachRate": 0.049
+          },
+          {
+            "key": false,
+            "flex": false,
+            "role": "other",
+            "items": [],
+            "slotId": "DA_Bard19:0",
+            "unitId": "DA_Bard19",
+            "copyIndex": 0,
+            "modalStar": 2,
+            "displayOrder": 5,
+            "displayTargetStar": null,
+            "threeStarReachRate": 0.036
+          },
+          {
+            "key": false,
+            "flex": false,
+            "role": "other",
+            "items": [],
+            "slotId": "DA_KSante19:0",
+            "unitId": "DA_KSante19",
+            "copyIndex": 0,
+            "modalStar": 2,
+            "displayOrder": 6,
+            "displayTargetStar": null,
+            "threeStarReachRate": 0.045
+          },
+          {
+            "key": false,
+            "flex": true,
+            "role": "other",
+            "items": [],
+            "slotId": "DA_Vi19:0",
+            "unitId": "DA_Vi19",
+            "copyIndex": 0,
+            "modalStar": 1,
+            "displayOrder": 7,
+            "displayTargetStar": null,
+            "threeStarReachRate": 0
+          }
+        ],
+        "reason": null,
+        "source": "lab_representative_board_v1",
+        "traits": [
+          {
+            "count": 2,
+            "style": 0,
+            "traitId": "DA_Bodyguard19",
+            "displayOrder": 0
+          },
+          {
+            "count": 2,
+            "style": 0,
+            "traitId": "DA_EDM19",
+            "displayOrder": 1
+          },
+          {
+            "count": 2,
+            "style": 0,
+            "traitId": "DA_Frontman19",
+            "displayOrder": 2
+          },
+          {
+            "count": 1,
+            "style": 0,
+            "traitId": "DA_Heartsteel19",
+            "displayOrder": 3
+          },
+          {
+            "count": 2,
+            "style": 0,
+            "traitId": "DA_Jazz19",
+            "displayOrder": 4
+          },
+          {
+            "count": 2,
+            "style": 0,
+            "traitId": "DA_Juggernaut19",
+            "displayOrder": 5
+          },
+          {
+            "count": 3,
+            "style": 0,
+            "traitId": "DA_OceanSong19",
+            "displayOrder": 6
+          },
+          {
+            "count": 3,
+            "style": 0,
+            "traitId": "DA_Swiftstriker19",
+            "displayOrder": 7
+          }
+        ],
+        "sampleN": 14486,
+        "teamCode": null,
+        "available": true,
+        "candidates": [],
+        "displayLevel": 6,
+        "displayLevelKind": "reroll"
+      },
+      "stargazer": {
+        "rows": [],
+        "reason": "source_unavailable",
+        "traitId": null,
+        "available": false
+      },
+      "conditions": {
+        "emblem": {
+          "itemId": "DA_Swiftstriker19_Emblem",
+          "status": "none",
+          "observedRate": 0.05324
+        },
+        "isReroll": true,
+        "twoTanky": {
+          "active": false,
+          "duplicateUnitIds": [],
+          "duplicateBoardRate": null
+        },
+        "rerollType": "1-2코 리롤/8렙",
+        "heroAugment": {
+          "build": "AD",
+          "augmentId": "DA_Renekton19_HeroAugment",
+          "confidence": "high",
+          "anchorUnitIds": [
+            "DA_Renekton19"
+          ]
+        },
+        "rewardTraits": [],
+        "rerollTypeCode": {
+          "kind": "reroll",
+          "costBand": "1-2",
+          "maxLevel": 8,
+          "minLevel": 8
+        }
+      },
+      "finalBoard": {
+        "reason": null,
+        "sampleN": 14486,
+        "residual": {
+          "share": 0.4121,
+          "sampleN": 5970,
+          "distinctGroupN": 662,
+          "averagePlacement": 3.6743
+        },
+        "variants": [
+          {
+            "share": 0.3859,
+            "sampleN": 5590,
+            "unitIds": [
+              "DA_Renekton19",
+              "DA_Ashe19",
+              "DA_Jax19",
+              "DA_Galio19",
+              "DA_KSante19",
+              "DA_Bard19",
+              "DA_Zac19",
+              "DA_Vi19"
+            ],
+            "displayRole": "base",
+            "addedUnitIds": [],
+            "displayOrder": 1,
+            "removedUnitIds": [],
+            "variationIndex": null,
+            "displayTraitIds": [],
+            "averagePlacement": 3.724,
+            "displayTraitLabel": null
+          },
+          {
+            "share": 0.1185,
+            "sampleN": 1717,
+            "unitIds": [
+              "DA_Renekton19",
+              "DA_Ashe19",
+              "DA_Jax19",
+              "DA_Galio19",
+              "DA_KSante19",
+              "DA_Bard19",
+              "DA_Taric19"
+            ],
+            "displayRole": "variation",
+            "addedUnitIds": [
+              "DA_Taric19"
+            ],
+            "displayOrder": 2,
+            "removedUnitIds": [
+              "DA_Zac19",
+              "DA_Vi19"
+            ],
+            "variationIndex": 1,
+            "displayTraitIds": [
+              "DA_OceanSong19"
+            ],
+            "averagePlacement": 4.8125,
+            "displayTraitLabel": "비치 팝"
+          },
+          {
+            "share": 0.0433,
+            "sampleN": 627,
+            "unitIds": [
+              "DA_Renekton19",
+              "DA_Ashe19",
+              "DA_Jax19",
+              "DA_Galio19",
+              "DA_KSante19",
+              "DA_Bard19",
+              "DA_Zac19",
+              "DA_Vi19",
+              "DA_Zeri19"
+            ],
+            "displayRole": "variation",
+            "addedUnitIds": [
+              "DA_Zeri19"
+            ],
+            "displayOrder": 3,
+            "removedUnitIds": [],
+            "variationIndex": 2,
+            "displayTraitIds": [],
+            "averagePlacement": 2.4226,
+            "displayTraitLabel": null
+          },
+          {
+            "share": 0.0402,
+            "sampleN": 582,
+            "unitIds": [
+              "DA_Renekton19",
+              "DA_Ashe19",
+              "DA_Jax19",
+              "DA_Galio19",
+              "DA_KSante19",
+              "DA_Bard19",
+              "DA_Zac19",
+              "DA_Yorick19"
+            ],
+            "displayRole": "variation",
+            "addedUnitIds": [
+              "DA_Yorick19"
+            ],
+            "displayOrder": 4,
+            "removedUnitIds": [
+              "DA_Vi19"
+            ],
+            "variationIndex": 3,
+            "displayTraitIds": [
+              "DA_Juggernaut19"
+            ],
+            "averagePlacement": 3.3746,
+            "displayTraitLabel": "전쟁기계"
+          }
+        ],
+        "available": true,
+        "modalLevel": 8,
+        "averagePlacement": 3.7622,
+        "situationalUnits": [
+          {
+            "share": 0.0414,
+            "unitId": "DA_Braum19",
+            "sampleN": 599,
+            "displayOrder": 1,
+            "averagePlacement": 3.9015
+          },
+          {
+            "share": 0.0366,
+            "unitId": "DA_Syndra19",
+            "sampleN": 530,
+            "displayOrder": 2,
+            "averagePlacement": 4.917
+          },
+          {
+            "share": 0.0324,
+            "unitId": "DA_Graves19",
+            "sampleN": 470,
+            "displayOrder": 3,
+            "averagePlacement": 3.9723
+          },
+          {
+            "share": 0.0289,
+            "unitId": "DA_Zoe19",
+            "sampleN": 418,
+            "displayOrder": 4,
+            "averagePlacement": 5.2201
+          },
+          {
+            "share": 0.0275,
+            "unitId": "DA_Ekko19",
+            "sampleN": 398,
+            "displayOrder": 5,
+            "averagePlacement": 3.8643
+          },
+          {
+            "share": 0.0269,
+            "unitId": "DA_Smeech19",
+            "sampleN": 390,
+            "displayOrder": 6,
+            "averagePlacement": 1.6846
+          },
+          {
+            "share": 0.0261,
+            "unitId": "DA_Rell19",
+            "sampleN": 378,
+            "displayOrder": 7,
+            "averagePlacement": 2.7116
+          },
+          {
+            "share": 0.0205,
+            "unitId": "DA_Gragas19",
+            "sampleN": 297,
+            "displayOrder": 8,
+            "averagePlacement": 4.0943
+          }
+        ]
+      },
+      "servedRank": 28,
+      "performance": {
+        "value": {
+          "rank": 2,
+          "costAxis": 0.444,
+          "quadrant": "expensive_strong",
+          "rankedDeckN": 46,
+          "performanceAxis": 1
+        },
+        "reason": null,
+        "timeline": {
+          "reason": null,
+          "available": true,
+          "matchedGameN": 531,
+          "augmentDependence": {
+            "kind": "hero_required",
+            "pickRate": null,
+            "augmentId": "DA_Renekton19_HeroAugment",
+            "placementLift": null
+          },
+          "stabilizationRounds": 2.95,
+          "finalAveragePlacement": 4.388
+        },
+        "available": true,
+        "benchmark": {
+          "population": "served_decks",
+          "servedDeckN": 50
+        },
+        "metaShare": {
+          "winShare": 0.0047,
+          "top4Share": 0.0073
+        },
+        "completion": {
+          "rank": 3,
+          "rollGold": 196,
+          "levelGold": 0,
+          "reachRate": 0.9767,
+          "percentile": 0.044,
+          "targetStar": 3,
+          "rankedDeckN": 46,
+          "effectiveGold": 201,
+          "completionLevel": 6,
+          "bottleneckUnitId": "DA_Renekton19",
+          "completionCriterion": "line_star3_and_full_items",
+          "completionMechanism": "line_star3"
+        },
+        "dependencies": {
+          "modalFinishLevel": 8,
+          "itemPlacementDelta": 0.487,
+          "starPlacementDelta": 0.784,
+          "contestPlacementDelta": 0.709
+        },
+        "distribution": {
+          "capRate": 0.2981,
+          "bottomRate": 0.1028,
+          "expectedLp": 8.5,
+          "placementStdDev": 1.889,
+          "lowPlacementRate": 0.3428
+        },
+        "survivorship": {
+          "commitFold": null,
+          "buildupFail": null,
+          "completionAxis": {
+            "reached": {
+              "sampleN": 14951,
+              "top4Rate": 0.667,
+              "averagePlacement": 3.744
+            },
+            "stalled": {
+              "sampleN": 357,
+              "top4Rate": 0.2465,
+              "averagePlacement": 5.754
+            },
+            "criterion": "star3",
+            "reachRate": 0.9767,
+            "reachLevel": null
+          }
+        },
+        "deckMetricSampleN": 15308
+      },
+      "positioning": {
+        "rows": 4,
+        "scope": "global_unit_positions_deck_independent",
+        "units": [
+          {
+            "cell": 18,
+            "unitId": "DA_Renekton19",
+            "sampleN": 6322,
+            "dispersed": false,
+            "sourceCell": 18,
+            "displayOrder": 0,
+            "concentration": 0.20104397342613098
+          },
+          {
+            "cell": 21,
+            "unitId": "DA_Ashe19",
+            "sampleN": 2660,
+            "dispersed": false,
+            "sourceCell": 21,
+            "displayOrder": 1,
+            "concentration": 0.4477443609022556
+          },
+          {
+            "cell": 7,
+            "unitId": "DA_Jax19",
+            "sampleN": 7556,
+            "dispersed": false,
+            "sourceCell": 7,
+            "displayOrder": 2,
+            "concentration": 0.17403388035997883
+          },
+          {
+            "cell": 1,
+            "unitId": "DA_Galio19",
+            "sampleN": 24262,
+            "dispersed": false,
+            "sourceCell": 1,
+            "displayOrder": 3,
+            "concentration": 0.16387766878245816
+          },
+          {
+            "cell": 2,
+            "unitId": "DA_KSante19",
+            "sampleN": 23997,
+            "dispersed": false,
+            "sourceCell": 2,
+            "displayOrder": 4,
+            "concentration": 0.17235487769304497
+          },
+          {
+            "cell": 22,
+            "unitId": "DA_Bard19",
+            "sampleN": 8019,
+            "dispersed": false,
+            "sourceCell": 21,
+            "displayOrder": 5,
+            "concentration": 0.46190298042149897
+          },
+          {
+            "cell": 3,
+            "unitId": "DA_Zac19",
+            "sampleN": 13736,
+            "dispersed": false,
+            "sourceCell": 3,
+            "displayOrder": 6,
+            "concentration": 0.4120559114735003
+          },
+          {
+            "cell": 4,
+            "unitId": "DA_Vi19",
+            "sampleN": 6273,
+            "dispersed": false,
+            "sourceCell": 4,
+            "displayOrder": 7,
+            "concentration": 0.21265742069185398
+          }
+        ],
+        "reason": null,
+        "columns": 7,
+        "available": true,
+        "sampleSource": {
+          "games": 81721,
+          "method": "timeline_final_board",
+          "observedTo": "2026-12-04T21:46:00+09:00",
+          "observedFrom": "2026-12-03T09:43:36+09:00"
+        },
+        "displayRowOrder": "front_to_back"
+      },
+      "displayOrder": 1,
+      "itemPriority": {
+        "units": [
+          {
+            "core": [
+              {
+                "hold": {
+                  "rate": 0.8203,
+                  "sampleN": 12575,
+                  "displayText": "82%"
+                },
+                "itemId": "DA_InfinityEdge",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.2285,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.2"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.791,
+                  "sampleN": 12125,
+                  "displayText": "79%"
+                },
+                "itemId": "DA_SteraksGage",
+                "displayOrder": 2,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.1161,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              }
+            ],
+            "unitId": "DA_Renekton19",
+            "radiant": [
+              {
+                "hold": {
+                  "rate": 0.0011,
+                  "sampleN": 239
+                },
+                "score": {
+                  "kind": "necessity_raw",
+                  "value": 0.9936
+                },
+                "itemId": "DA_DeathbladeRadiant",
+                "displayOrder": 0,
+                "itemCategory": "radiant",
+                "averagePlacement": 3.6653
+              }
+            ],
+            "artifact": [
+              {
+                "hold": {
+                  "rate": 0.0008,
+                  "sampleN": 176
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": 1.4196
+                },
+                "itemId": "DA_Artifact_SilvermereDawn",
+                "displayOrder": 0,
+                "itemCategory": "artifact",
+                "averagePlacement": 4.0455
+              },
+              {
+                "hold": {
+                  "rate": 0.0015,
+                  "sampleN": 325
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": 1.353
+                },
+                "itemId": "DA_Artifact_GoldCollector",
+                "displayOrder": 1,
+                "itemCategory": "artifact",
+                "averagePlacement": 3.8123
+              },
+              {
+                "hold": {
+                  "rate": 0.0009,
+                  "sampleN": 187
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": 1.1133
+                },
+                "itemId": "DA_Artifact_Mittens",
+                "displayOrder": 2,
+                "itemCategory": "artifact",
+                "averagePlacement": 4.2941
+              },
+              {
+                "hold": {
+                  "rate": 0.0013,
+                  "sampleN": 282
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": 1.1029
+                },
+                "itemId": "DA_Item_Artifact_TalismanOfAscension",
+                "displayOrder": 3,
+                "itemCategory": "artifact",
+                "averagePlacement": 4.1879
+              }
+            ],
+            "optional": [
+              {
+                "hold": {
+                  "rate": 0.0274,
+                  "sampleN": 420,
+                  "displayText": "3%"
+                },
+                "itemId": "DA_Swiftstriker19_Emblem",
+                "displayOrder": 1,
+                "itemCategory": "emblem",
+                "absencePlacementDelta": {
+                  "value": -0.1343,
+                  "estimate": "level_controlled",
+                  "displayText": "-0.1"
+                }
+              }
+            ],
+            "priority": {
+              "value": 100,
+              "displayText": "100"
+            },
+            "important": [
+              {
+                "hold": {
+                  "rate": 0.7954,
+                  "sampleN": 12192,
+                  "displayText": "80%"
+                },
+                "itemId": "DA_HandOfJustice",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.0902,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              }
+            ],
+            "displayOrder": 1,
+            "eligibleUnitOccurrenceN": 15329
+          },
+          {
+            "core": [
+              {
+                "hold": {
+                  "rate": 0.4632,
+                  "sampleN": 7077,
+                  "displayText": "46%"
+                },
+                "itemId": "DA_LastWhisper",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.3242,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.3"
+                }
+              }
+            ],
+            "unitId": "DA_Ashe19",
+            "radiant": [
+              {
+                "hold": {
+                  "rate": 0.002,
+                  "sampleN": 198
+                },
+                "score": {
+                  "kind": "necessity_raw",
+                  "value": 0.8141
+                },
+                "itemId": "DA_GiantSlayer_Radiant",
+                "displayOrder": 0,
+                "itemCategory": "radiant",
+                "averagePlacement": 3.7727
+              }
+            ],
+            "artifact": [
+              {
+                "hold": {
+                  "rate": 0.009,
+                  "sampleN": 890
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": 0.717
+                },
+                "itemId": "DA_Artifact_NavoriFlickerblade",
+                "displayOrder": 0,
+                "itemCategory": "artifact",
+                "averagePlacement": 4.1438
+              },
+              {
+                "hold": {
+                  "rate": 0.004,
+                  "sampleN": 397
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": 0.6837
+                },
+                "itemId": "DA_Artifact_Fishbones",
+                "displayOrder": 1,
+                "itemCategory": "artifact",
+                "averagePlacement": 4.1612
+              },
+              {
+                "hold": {
+                  "rate": 0.0088,
+                  "sampleN": 867
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": 0.5878
+                },
+                "itemId": "DA_Artifact_GoldCollector",
+                "displayOrder": 2,
+                "itemCategory": "artifact",
+                "averagePlacement": 4.0531
+              },
+              {
+                "hold": {
+                  "rate": 0.0025,
+                  "sampleN": 249
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": 0.2929
+                },
+                "itemId": "DA_Artifact_StatikkShiv",
+                "displayOrder": 3,
+                "itemCategory": "artifact",
+                "averagePlacement": 4.6225
+              }
+            ],
+            "optional": [],
+            "priority": {
+              "value": 75.9,
+              "displayText": "76"
+            },
+            "important": [
+              {
+                "hold": {
+                  "rate": 0.192,
+                  "sampleN": 2934,
+                  "displayText": "19%"
+                },
+                "itemId": "DA_KrakensFury",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.3245,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.3"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.1306,
+                  "sampleN": 1996,
+                  "displayText": "13%"
+                },
+                "itemId": "DA_InfinityEdge",
+                "displayOrder": 2,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.2467,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.2"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.3785,
+                  "sampleN": 5784,
+                  "displayText": "38%"
+                },
+                "itemId": "DA_RedBuff",
+                "displayOrder": 3,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.2321,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.2"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.6625,
+                  "sampleN": 10123,
+                  "displayText": "66%"
+                },
+                "itemId": "DA_GuinsoosRageblade",
+                "displayOrder": 4,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.0715,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              }
+            ],
+            "displayOrder": 2,
+            "eligibleUnitOccurrenceN": 15280
+          },
+          {
+            "core": [
+              {
+                "hold": {
+                  "rate": 0.3013,
+                  "sampleN": 3616,
+                  "displayText": "30%"
+                },
+                "itemId": "DA_WarmogsArmor",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.1136,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.575,
+                  "sampleN": 6900,
+                  "displayText": "57%"
+                },
+                "itemId": "DA_GargoyleStoneplate",
+                "displayOrder": 2,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.0941,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              }
+            ],
+            "unitId": "DA_Zac19",
+            "radiant": [
+              {
+                "hold": {
+                  "rate": 0.0007,
+                  "sampleN": 253
+                },
+                "score": {
+                  "kind": "necessity_raw",
+                  "value": 0.2065
+                },
+                "itemId": "DA_BrambleVestRadiant",
+                "displayOrder": 0,
+                "itemCategory": "radiant",
+                "averagePlacement": 4.0079
+              },
+              {
+                "hold": {
+                  "rate": 0.0004,
+                  "sampleN": 156
+                },
+                "score": {
+                  "kind": "necessity_raw",
+                  "value": 0.1887
+                },
+                "itemId": "DA_EvenshroudRadiant",
+                "displayOrder": 1,
+                "itemCategory": "radiant",
+                "averagePlacement": 4.0256
+              },
+              {
+                "hold": {
+                  "rate": 0.0047,
+                  "sampleN": 1740
+                },
+                "score": {
+                  "kind": "necessity_raw",
+                  "value": 0.1685
+                },
+                "itemId": "DA_WarmogsArmorRadiant",
+                "displayOrder": 2,
+                "itemCategory": "radiant",
+                "averagePlacement": 4.0466
+              }
+            ],
+            "artifact": [
+              {
+                "hold": {
+                  "rate": 0.0141,
+                  "sampleN": 5247
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": -0.1076
+                },
+                "itemId": "DA_Artifact_MogulsMail",
+                "displayOrder": 0,
+                "itemCategory": "artifact",
+                "averagePlacement": 3.8858
+              }
+            ],
+            "optional": [],
+            "priority": {
+              "value": 60.3,
+              "displayText": "60"
+            },
+            "important": [
+              {
+                "hold": {
+                  "rate": 0.352,
+                  "sampleN": 4224,
+                  "displayText": "35%"
+                },
+                "itemId": "DA_Crownguard",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.0557,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.2234,
+                  "sampleN": 2681,
+                  "displayText": "22%"
+                },
+                "itemId": "DA_SpiritVisage",
+                "displayOrder": 2,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.042,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.0"
+                }
+              }
+            ],
+            "displayOrder": 3,
+            "eligibleUnitOccurrenceN": 12000
+          },
+          {
+            "core": [
+              {
+                "hold": {
+                  "rate": 0.235,
+                  "sampleN": 3537,
+                  "displayText": "24%"
+                },
+                "itemId": "DA_SpearOfShojin",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.3751,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.4"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.2273,
+                  "sampleN": 3421,
+                  "displayText": "23%"
+                },
+                "itemId": "DA_TitansResolve",
+                "displayOrder": 2,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.3579,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.4"
+                }
+              }
+            ],
+            "unitId": "DA_Jax19",
+            "radiant": [
+              {
+                "hold": {
+                  "rate": 0.001,
+                  "sampleN": 297
+                },
+                "score": {
+                  "kind": "necessity_raw",
+                  "value": 0.8504
+                },
+                "itemId": "DA_SpearOfShojinRadiant",
+                "displayOrder": 0,
+                "itemCategory": "radiant",
+                "averagePlacement": 3.8552
+              }
+            ],
+            "artifact": [
+              {
+                "hold": {
+                  "rate": 0.0014,
+                  "sampleN": 418
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": 1.4536
+                },
+                "itemId": "DA_Artifact_LichBane",
+                "displayOrder": 0,
+                "itemCategory": "artifact",
+                "averagePlacement": 3.933
+              },
+              {
+                "hold": {
+                  "rate": 0.0019,
+                  "sampleN": 575
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": 1.1553
+                },
+                "itemId": "DA_Artifact_WitsEnd",
+                "displayOrder": 1,
+                "itemCategory": "artifact",
+                "averagePlacement": 4.2748
+              },
+              {
+                "hold": {
+                  "rate": 0.0008,
+                  "sampleN": 258
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": 0.8736
+                },
+                "itemId": "DA_Artifact_NavoriFlickerblade",
+                "displayOrder": 2,
+                "itemCategory": "artifact",
+                "averagePlacement": 4.6589
+              },
+              {
+                "hold": {
+                  "rate": 0.0016,
+                  "sampleN": 487
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": 0.8676
+                },
+                "itemId": "DA_Artifact_SeekersArmguard",
+                "displayOrder": 3,
+                "itemCategory": "artifact",
+                "averagePlacement": 4.6324
+              }
+            ],
+            "optional": [],
+            "priority": {
+              "value": 29.4,
+              "displayText": "29"
+            },
+            "important": [
+              {
+                "hold": {
+                  "rate": 0.2464,
+                  "sampleN": 3709,
+                  "displayText": "25%"
+                },
+                "itemId": "DA_Bloodthirster",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.305,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.3"
+                }
+              }
+            ],
+            "displayOrder": 4,
+            "eligibleUnitOccurrenceN": 15050
+          },
+          {
+            "core": [],
+            "unitId": "DA_KSante19",
+            "radiant": [],
+            "artifact": [],
+            "optional": [],
+            "priority": {
+              "value": 19.4,
+              "displayText": "19"
+            },
+            "important": [
+              {
+                "hold": {
+                  "rate": 0.0505,
+                  "sampleN": 723,
+                  "displayText": "5%"
+                },
+                "itemId": "DA_SunfireCape",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.2972,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.3"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0321,
+                  "sampleN": 460,
+                  "displayText": "3%"
+                },
+                "itemId": "DA_ProtectorsVow",
+                "displayOrder": 2,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.1896,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.2"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0529,
+                  "sampleN": 758,
+                  "displayText": "5%"
+                },
+                "itemId": "DA_Evenshroud",
+                "displayOrder": 3,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.1397,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0693,
+                  "sampleN": 993,
+                  "displayText": "7%"
+                },
+                "itemId": "DA_WarmogsArmor",
+                "displayOrder": 4,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.0994,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0633,
+                  "sampleN": 906,
+                  "displayText": "6%"
+                },
+                "itemId": "DA_SpiritVisage",
+                "displayOrder": 5,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.0927,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              }
+            ],
+            "displayOrder": 5,
+            "eligibleUnitOccurrenceN": 14323
+          },
+          {
+            "core": [],
+            "unitId": "DA_Galio19",
+            "radiant": [],
+            "artifact": [],
+            "optional": [
+              {
+                "hold": {
+                  "rate": 0.0882,
+                  "sampleN": 1312,
+                  "displayText": "9%"
+                },
+                "itemId": "DA_WarmogsArmor",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": -0.0358,
+                  "estimate": "level_controlled",
+                  "displayText": "-0.0"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.165,
+                  "sampleN": 2456,
+                  "displayText": "16%"
+                },
+                "itemId": "DA_GargoyleStoneplate",
+                "displayOrder": 2,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": -0.0469,
+                  "estimate": "level_controlled",
+                  "displayText": "-0.0"
+                }
+              }
+            ],
+            "priority": {
+              "value": 13.5,
+              "displayText": "14"
+            },
+            "important": [
+              {
+                "hold": {
+                  "rate": 0.0573,
+                  "sampleN": 852,
+                  "displayText": "6%"
+                },
+                "itemId": "DA_SunfireCape",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.306,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.3"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0596,
+                  "sampleN": 887,
+                  "displayText": "6%"
+                },
+                "itemId": "DA_Evenshroud",
+                "displayOrder": 2,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.2388,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.2"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0777,
+                  "sampleN": 1156,
+                  "displayText": "8%"
+                },
+                "itemId": "DA_SpiritVisage",
+                "displayOrder": 3,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.124,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0397,
+                  "sampleN": 591,
+                  "displayText": "4%"
+                },
+                "itemId": "DA_ProtectorsVow",
+                "displayOrder": 4,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.1034,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0903,
+                  "sampleN": 1344,
+                  "displayText": "9%"
+                },
+                "itemId": "DA_Crownguard",
+                "displayOrder": 5,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.0462,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.0"
+                }
+              }
+            ],
+            "displayOrder": 6,
+            "eligibleUnitOccurrenceN": 14881
+          },
+          {
+            "core": [
+              {
+                "hold": {
+                  "rate": 0.0776,
+                  "sampleN": 511,
+                  "displayText": "8%"
+                },
+                "itemId": "DA_ThiefsGloves",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.1865,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.2"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0626,
+                  "sampleN": 412,
+                  "displayText": "6%"
+                },
+                "itemId": "DA_SteraksGage",
+                "displayOrder": 2,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.1243,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              }
+            ],
+            "unitId": "DA_Vi19",
+            "radiant": [
+              {
+                "hold": {
+                  "rate": 0.0034,
+                  "sampleN": 1022
+                },
+                "score": {
+                  "kind": "necessity_raw",
+                  "value": 0.2692
+                },
+                "itemId": "DA_ThiefsGlovesRadiant",
+                "displayOrder": 0,
+                "itemCategory": "radiant",
+                "averagePlacement": 3.8386
+              }
+            ],
+            "artifact": [
+              {
+                "hold": {
+                  "rate": 0.001,
+                  "sampleN": 301
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": 0.0245
+                },
+                "itemId": "DA_Artifact_MogulsMail",
+                "displayOrder": 0,
+                "itemCategory": "artifact",
+                "averagePlacement": 3.9435
+              },
+              {
+                "hold": {
+                  "rate": 0.0009,
+                  "sampleN": 278
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": -0.0213
+                },
+                "itemId": "DA_Artifact_GamblersBlade",
+                "displayOrder": 1,
+                "itemCategory": "artifact",
+                "averagePlacement": 3.759
+              }
+            ],
+            "optional": [
+              {
+                "hold": {
+                  "rate": 0.0214,
+                  "sampleN": 141,
+                  "displayText": "2%"
+                },
+                "itemId": "DA_Swiftstriker19_Emblem",
+                "displayOrder": 1,
+                "itemCategory": "emblem",
+                "absencePlacementDelta": {
+                  "value": -0.013,
+                  "estimate": "level_controlled",
+                  "displayText": "-0.0"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.065,
+                  "sampleN": 428,
+                  "displayText": "6%"
+                },
+                "itemId": "DA_Bloodthirster",
+                "displayOrder": 2,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": -0.0665,
+                  "estimate": "level_controlled",
+                  "displayText": "-0.1"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0287,
+                  "sampleN": 189,
+                  "displayText": "3%"
+                },
+                "itemId": "DA_Quicksilver",
+                "displayOrder": 3,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": -0.0703,
+                  "estimate": "level_controlled",
+                  "displayText": "-0.1"
+                }
+              }
+            ],
+            "priority": {
+              "value": 11.4,
+              "displayText": "11"
+            },
+            "important": [
+              {
+                "hold": {
+                  "rate": 0.0399,
+                  "sampleN": 263,
+                  "displayText": "4%"
+                },
+                "itemId": "DA_HandOfJustice",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.1076,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0396,
+                  "sampleN": 261,
+                  "displayText": "4%"
+                },
+                "itemId": "DA_EdgeOfNight",
+                "displayOrder": 2,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.0439,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.0"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0541,
+                  "sampleN": 356,
+                  "displayText": "5%"
+                },
+                "itemId": "DA_TitansResolve",
+                "displayOrder": 3,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.0195,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.0"
+                }
+              }
+            ],
+            "displayOrder": 7,
+            "eligibleUnitOccurrenceN": 6584
+          },
+          {
+            "core": [
+              {
+                "hold": {
+                  "rate": 0.0305,
+                  "sampleN": 425,
+                  "displayText": "3%"
+                },
+                "itemId": "DA_RedBuff",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.4055,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.4"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0485,
+                  "sampleN": 676,
+                  "displayText": "5%"
+                },
+                "itemId": "DA_Morellonomicon",
+                "displayOrder": 2,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.293,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.3"
+                }
+              }
+            ],
+            "unitId": "DA_Bard19",
+            "radiant": [
+              {
+                "hold": {
+                  "rate": 0.0008,
+                  "sampleN": 280
+                },
+                "score": {
+                  "kind": "necessity_raw",
+                  "value": 0.2276
+                },
+                "itemId": "DA_JeweledGauntletRadiant",
+                "displayOrder": 0,
+                "itemCategory": "radiant",
+                "averagePlacement": 4.6893
+              }
+            ],
+            "artifact": [
+              {
+                "hold": {
+                  "rate": 0.0008,
+                  "sampleN": 292
+                },
+                "score": {
+                  "kind": "absence_placement_delta",
+                  "value": 0.4619
+                },
+                "itemId": "DA_Artifact_StatikkShiv",
+                "displayOrder": 0,
+                "itemCategory": "artifact",
+                "averagePlacement": 5.137
+              }
+            ],
+            "optional": [
+              {
+                "hold": {
+                  "rate": 0.0201,
+                  "sampleN": 280,
+                  "displayText": "2%"
+                },
+                "itemId": "DA_ArchangelsStaff",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": -0.0966,
+                  "estimate": "level_controlled",
+                  "displayText": "-0.1"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0189,
+                  "sampleN": 263,
+                  "displayText": "2%"
+                },
+                "itemId": "DA_RabadonsDeathcap",
+                "displayOrder": 2,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": -0.1599,
+                  "estimate": "level_controlled",
+                  "displayText": "-0.2"
+                }
+              }
+            ],
+            "priority": {
+              "value": 7.5,
+              "displayText": "8"
+            },
+            "important": [
+              {
+                "hold": {
+                  "rate": 0.0194,
+                  "sampleN": 270,
+                  "displayText": "2%"
+                },
+                "itemId": "DA_BlueBuff",
+                "displayOrder": 1,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.1408,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0324,
+                  "sampleN": 451,
+                  "displayText": "3%"
+                },
+                "itemId": "DA_SpearOfShojin",
+                "displayOrder": 2,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.0517,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.1"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0265,
+                  "sampleN": 369,
+                  "displayText": "3%"
+                },
+                "itemId": "DA_JeweledGauntlet",
+                "displayOrder": 3,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.0228,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.0"
+                }
+              },
+              {
+                "hold": {
+                  "rate": 0.0223,
+                  "sampleN": 311,
+                  "displayText": "2%"
+                },
+                "itemId": "DA_GuinsoosRageblade",
+                "displayOrder": 4,
+                "itemCategory": "standard",
+                "absencePlacementDelta": {
+                  "value": 0.0187,
+                  "estimate": "level_controlled",
+                  "displayText": "+0.0"
+                }
+              }
+            ],
+            "displayOrder": 8,
+            "eligibleUnitOccurrenceN": 13924
+          }
+        ],
+        "coreComponents": [
+          {
+            "displayOrder": 1,
+            "requiredCopies": 3,
+            "componentItemId": "DA_Component_BFSword"
+          },
+          {
+            "displayOrder": 2,
+            "requiredCopies": 3,
+            "componentItemId": "DA_Component_GiantsBelt"
+          },
+          {
+            "displayOrder": 3,
+            "requiredCopies": 2,
+            "componentItemId": "DA_Component_SparringGloves"
+          },
+          {
+            "displayOrder": 4,
+            "requiredCopies": 2,
+            "componentItemId": "DA_Component_RecurveBow"
+          },
+          {
+            "displayOrder": 5,
+            "requiredCopies": 2,
+            "componentItemId": "DA_Component_ChainVest"
+          },
+          {
+            "displayOrder": 6,
+            "requiredCopies": 1,
+            "componentItemId": "DA_Component_NegatronCloak"
+          },
+          {
+            "displayOrder": 7,
+            "requiredCopies": 1,
+            "componentItemId": "DA_Component_TearOfTheGoddess"
+          }
+        ]
+      },
+      "productDeckId": "da_swiftstriker19-da_ashe19-da_bard19-da_galio19-da_jax19-da_ksante19--0be3a993b3",
+      "overviewSpecials": {
+        "unitChoices": [],
+        "emblemOptions": [],
+        "strongArtifacts": [
+          {
+            "hold": {
+              "rate": 0.0088,
+              "sampleN": 867
+            },
+            "itemId": "DA_Artifact_GoldCollector",
+            "unitId": "DA_Ashe19",
+            "necessity": 0.5368,
+            "deckSampleN": null,
+            "displayOrder": 0,
+            "averagePlacement": 4.0531,
+            "deckAbsencePlacementDelta": null
+          }
+        ]
+      }
+    },
+    "stat": {
+      "originHash": "d8bcacc3fa4a650eefa155b38ee562b4",
+      "labelNumber": 1,
+      "opTier": "OP",
+      "opScore": 4.21,
+      "representative": true,
+      "smallSample": false,
+      "deck": {
+        "totalCount": 3006821,
+        "compsCount": 15308,
+        "avgPlacement": 3.79,
+        "winCount": 1596,
+        "top4Count": 10061,
+        "winRate": 0.1043,
+        "top4Rate": 0.6572,
+        "pickRate": 0.00509109122225766
+      },
+      "label": {
+        "totalCount": 3006821,
+        "compsCount": 15308,
+        "avgPlacement": 3.79,
+        "winCount": 1596,
+        "top4Count": 10061,
+        "winRate": 0.1043,
+        "top4Rate": 0.6572,
+        "pickRate": 0.00509109122225766
+      }
+    }
+  },
+  "metadata": {
+    "gameStatCounts": 3006821,
+    "gameStatDateTime": "2026-12-04T16:39:11.029Z",
+    "sources": {
+      "tier1": {
+        "windowFrom": "2026-12-03T00:43:33.000Z",
+        "windowTo": "2026-12-04T13:00:00.000Z",
+        "boards": 3006821,
+        "assigned": 2725929
+      },
+      "tail": null,
+      "computedAt": "2026-12-04T16:39:11.029Z"
+    },
+    "generation": {
+      "artifactVersion": "set19-v27",
+      "runId": "20261204T134327Z",
+      "set": 19,
+      "patch": "19.1b",
+      "productSnapshotId": "product.ad29256f97d6ad8f6942a51ba1b7e558b7ab1c607008c2d0b11043b4c636ab69",
+      "productGuideSnapshotId": "productguide.27a5528b37dc410c17470a44df904da3b910f2e605a425192c4c699e54201062",
+      "servedN": 50,
+      "generatedAt": "2026-12-04T13:43:29.115Z",
+      "importedAt": "2026-12-04T14:24:37.101Z",
+      "population": {
+        "scope": "ranked-all",
+        "tiers": null,
+        "phase": "set-start"
+      },
+      "archived": false
+    },
+    "patchStatus": {
+      "current": "19.1b",
+      "newPatchAnalyzing": false
+    },
+    "tierPolicy": "avg_placement",
+    "archives": [
+      {
+        "set": 18,
+        "patch": "18.7",
+        "artifactVersion": "set18-v98",
+        "runId": "20261201T231545Z"
+      }
+    ],
+    "active": {
+      "set": 19,
+      "patch": "19.1b",
+      "artifactVersion": "set19-v27",
+      "runId": "20261204T134327Z"
+    },
+    "statsSource": "tier1",
+    "slice": {
+      "applied": true,
+      "reason": null,
+      "requested": {
+        "region": "global",
+        "tier": null,
+        "window": 72
+      },
+      "used": {
+        "region": null,
+        "tiers": null,
+        "mode": "hours",
+        "windowHours": 72,
+        "from": "2026-12-01T13:00:00.000Z",
+        "to": "2026-12-04T13:00:00.000Z",
+        "dates": [
+          "2026-12-04",
+          "2026-12-03"
+        ],
+        "totalCount": 3006821
+      },
+      "droppedTiers": []
+    },
+    "availableFilters": {
+      "regions": [
+        "global",
+        "br",
+        "eune",
+        "euw",
+        "jp",
+        "kr",
+        "lan",
+        "las",
+        "me",
+        "na",
+        "oce",
+        "ru",
+        "sg",
+        "tr",
+        "tw",
+        "vn"
+      ],
+      "tiers": [
+        "MASTER",
+        "DIAMOND",
+        "EMERALD",
+        "PLATINUM",
+        "GOLD",
+        "SILVER",
+        "UNRANKED"
+      ],
+      "dates": [
+        "2026-12-04",
+        "2026-12-03"
+      ]
+    }
+  }
+}

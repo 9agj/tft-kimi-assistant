@@ -1,5 +1,5 @@
 export const AUGMENT_GRADES = ['S', 'A', 'B', 'C', 'D']
-export const AUGMENT_RANKING_URL = 'https://api-hc.metatft.com/tft-stat-api/augments_tiers?tft_set=TFTSet19'
+export const AUGMENT_RANKING_URL = 'https://api-hc.metatft.com/tft-stat-api/augments_tiers'
 
 export function transformAugmentRanking(doc, lookup, fetchedAt = new Date().toISOString()) {
   const sourceGroups = doc?.content?.content?.tierList
@@ -30,6 +30,7 @@ export function transformAugmentRanking(doc, lookup, fetchedAt = new Date().toIS
       : Number.isFinite(updated) && updated > 0 ? new Date(updated).toISOString() : null,
     ratedIds: seen.size, unrankedIds: [...known].filter(id => !seen.has(id)).length,
     groups,
+    sourceMeta: { patchRef: ['metatft-ranking', 'lookup'] },
   }
 }
 

@@ -1,14 +1,15 @@
 import { memo } from 'react'
+import { CatalogFilter } from '@/pages/ChampionsPage/components/CatalogControls'
 import { AUGMENT_LABELS, AUGMENT_RARITIES } from '@/utils/augmentAppearance'
+
 export type AugmentLevelFilter = 'all' | 'Silver' | 'Gold' | 'Prismatic'
 interface AugmentFilterProps {
   levelFilter: AugmentLevelFilter
   onLevelFilterChange: (level: AugmentLevelFilter) => void
   counts?: Record<string, number>
 }
-export const AugmentFilter = memo(({ levelFilter, onLevelFilterChange, counts }: AugmentFilterProps) => <div className="augment-tier-filter" role="tablist" aria-label="强化阶位">
-  {(['all', ...AUGMENT_RARITIES] as AugmentLevelFilter[]).map(rarity => <button type="button" role="tab" key={rarity} data-rarity={rarity} aria-selected={levelFilter === rarity} onClick={() => onLevelFilterChange(rarity)}>
-    <span className="rarity-dot" aria-hidden="true" />{rarity === 'all' ? '全部' : AUGMENT_LABELS[rarity]}<span className="rarity-count">{counts?.[rarity] ?? ''}</span>
-  </button>)}
-</div>)
+export const AugmentFilter = memo(({ levelFilter, onLevelFilterChange, counts }: AugmentFilterProps) => <CatalogFilter label="强化稀有度" value={levelFilter} onChange={onLevelFilterChange} options={[
+  { value: 'all', label: '全部稀有度', count: counts?.all },
+  ...AUGMENT_RARITIES.map(value => ({ value, label: AUGMENT_LABELS[value], count: counts?.[value] })),
+]} />)
 AugmentFilter.displayName = 'AugmentFilter'

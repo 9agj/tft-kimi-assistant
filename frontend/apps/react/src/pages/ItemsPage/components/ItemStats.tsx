@@ -1,53 +1,17 @@
 import { memo } from 'react'
+import MetricValue from '@/components/common/MetricValue'
 
 interface ItemStatsProps {
-  avgPlace?: number
-  top4Rate?: number
-  firstPlaceRate?: number
-  matches?: number
+  avgPlace?: number | null
+  top4Rate?: number | null
+  firstPlaceRate?: number | null
+  matches?: number | null
 }
 
-/**
- * 装备数据指标组件
- */
-export const ItemStats = memo(({ avgPlace, top4Rate, firstPlaceRate, matches }: ItemStatsProps) => {
-  return (
-    <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[9px]">
-      {avgPlace !== undefined && (
-        <div className="flex items-center justify-between">
-          <span className="text-gray-400">排名</span>
-          <span className="font-semibold text-blue-300">{avgPlace.toFixed(1)}</span>
-        </div>
-      )}
-      {top4Rate !== undefined && (
-        <div className="flex items-center justify-between">
-          <span className="text-gray-400">前四</span>
-          <span className="font-semibold text-green-300">
-            {top4Rate.toFixed(0)}
-            %
-          </span>
-        </div>
-      )}
-      {firstPlaceRate !== undefined && (
-        <div className="flex items-center justify-between">
-          <span className="text-gray-400">吃鸡</span>
-          <span className="font-semibold text-amber-300">
-            {firstPlaceRate.toFixed(0)}
-            %
-          </span>
-        </div>
-      )}
-      {matches !== undefined && (
-        <div className="flex items-center justify-between">
-          <span className="text-gray-400">登场</span>
-          <span className="font-medium text-gray-300">
-            {matches.toFixed(0)}
-            %
-          </span>
-        </div>
-      )}
-    </div>
-  )
-})
-
+export const ItemStats = memo(({ avgPlace, top4Rate, firstPlaceRate, matches }: ItemStatsProps) => <dl className="catalog-metrics">
+  <div><dt>平均排名</dt><dd><MetricValue value={avgPlace} format="rank" /></dd></div>
+  <div><dt>前四率</dt><dd><MetricValue value={top4Rate} format="percent" /></dd></div>
+  <div><dt>吃鸡率</dt><dd><MetricValue value={firstPlaceRate} format="percent" /></dd></div>
+  <div><dt>登场率</dt><dd><MetricValue value={matches} format="percent" /></dd></div>
+</dl>)
 ItemStats.displayName = 'ItemStats'

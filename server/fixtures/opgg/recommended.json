@@ -1,0 +1,2548 @@
+{
+  "sourceLocale": "ko",
+  "locale": "zh-cn",
+  "patch": "19.1",
+  "comps": [
+    {
+      "id": 10,
+      "title": "电子舞曲泽丽高费阵容",
+      "tierLabel": "S",
+      "damage_type": "Mixed",
+      "is_reroll": false,
+      "core_items": [
+        "TFT_Item_InfinityEdge",
+        "TFT_Item_SpearOfShojin",
+        "TFT_Item_GargoyleStoneplate",
+        "TFT_Item_Redemption"
+      ],
+      "op_mark": false,
+      "thumbnailChampion": {
+        "apiName": "DA_Zeri19",
+        "name": "泽丽",
+        "sourceName": "제리",
+        "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/zeri.jpg",
+        "cost": 5,
+        "traits": [
+          {
+            "apiName": "DA_Zeri19_UniqueTrait",
+            "name": "哥特",
+            "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/goth.svg"
+          },
+          {
+            "apiName": "DA_Swiftstriker19",
+            "name": "迅击鼓手",
+            "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/swiftstriker.svg"
+          }
+        ]
+      },
+      "thumbnailBadges": []
+    },
+    {
+      "id": 42,
+      "title": "爵士乐烬",
+      "tierLabel": "S",
+      "damage_type": "Mixed",
+      "is_reroll": false,
+      "core_items": [
+        "TFT_Item_InfinityEdge",
+        "TFT_Item_LastWhisper",
+        "TFT_Item_GargoyleStoneplate",
+        "TFT_Item_Morellonomicon",
+        "TFT_Item_JeweledGauntlet"
+      ],
+      "op_mark": false,
+      "thumbnailChampion": {
+        "apiName": "DA_Jhin19",
+        "name": "烬",
+        "sourceName": "진",
+        "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/jhin.jpg",
+        "cost": 4,
+        "traits": [
+          {
+            "apiName": "DA_Virtuosos19",
+            "name": "古典乐",
+            "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/classical.svg"
+          },
+          {
+            "apiName": "DA_Encore19",
+            "name": "安可",
+            "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/encore.svg"
+          }
+        ]
+      },
+      "thumbnailBadges": [
+        {
+          "type": "champion",
+          "key": "Smeech",
+          "champion": {
+            "apiName": "DA_Smeech19",
+            "name": "史密奇",
+            "sourceName": "스미치",
+            "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/smeech.jpg",
+            "cost": 7,
+            "traits": [
+              {
+                "apiName": "DA_Jazz19",
+                "name": "爵士乐",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+              },
+              {
+                "apiName": "DA_Mosher19",
+                "name": "舞者",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/slayer.svg"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "initialCompDetail": {
+    "sourceLocale": "ko",
+    "locale": "zh-cn",
+    "patch": "19.1",
+    "comp": {
+      "id": 10,
+      "slug": "edm-jerry",
+      "tier": "S",
+      "damage_type": "Mixed",
+      "title": "电子舞曲泽丽高费阵容",
+      "summary": "强力的5费核心阵容之一",
+      "augments": [
+        [
+          {
+            "key": "S19_LategameSpecialist_1653546811"
+          },
+          {
+            "key": "S19_QuickStreaks"
+          }
+        ],
+        [
+          {
+            "key": "S19_BirthdayReunion"
+          },
+          {
+            "key": "S19_LateGameScaling"
+          },
+          {
+            "key": "S19_ForgeSword"
+          }
+        ],
+        [
+          {
+            "key": "S19_levelup3.tft_set6"
+          },
+          {
+            "key": "S19_BirthdayPresent"
+          }
+        ]
+      ],
+      "augment_guide": "需要充足金币才能采用此运营路线。",
+      "item_priority": [
+        [
+          {
+            "type": "item",
+            "key": "TFT_Item_BFSword"
+          },
+          {
+            "type": "op",
+            "value": ">"
+          },
+          {
+            "type": "item",
+            "key": "TFT_Item_SparringGloves"
+          },
+          {
+            "type": "op",
+            "value": ">"
+          },
+          {
+            "type": "item",
+            "key": "TFT_Item_RecurveBow"
+          }
+        ],
+        [
+          {
+            "type": "item",
+            "key": "ornn-the-collector"
+          }
+        ],
+        [
+          {
+            "type": "item",
+            "key": "emblem-jazz"
+          }
+        ],
+        [
+          {
+            "type": "item",
+            "key": "radiant-infinity-edge"
+          },
+          {
+            "type": "op",
+            "value": ">"
+          },
+          {
+            "type": "item",
+            "key": "radiant-stridebreaker"
+          }
+        ]
+      ],
+      "positioning": {
+        "snapshots": []
+      },
+      "is_reroll": false,
+      "cost_focus": [
+        5
+      ],
+      "carry_item_options": [
+        {
+          "id": "nuvuhrc1",
+          "championKey": "Zeri",
+          "items": [
+            "TFT_Item_InfinityEdge",
+            "TFT_Item_SpearOfShojin",
+            "TFT_Item_LastWhisper"
+          ],
+          "note": ""
+        },
+        {
+          "id": "ilrrngcx",
+          "championKey": "Zeri",
+          "items": [
+            "TFT_Item_InfinityEdge",
+            "TFT_Item_SpearOfShojin",
+            "ornn-the-collector"
+          ],
+          "note": ""
+        }
+      ],
+      "augment_priority": [
+        "金币",
+        "装备",
+        "战斗"
+      ],
+      "core_items": [
+        "TFT_Item_InfinityEdge",
+        "TFT_Item_SpearOfShojin",
+        "TFT_Item_GargoyleStoneplate",
+        "TFT_Item_Redemption"
+      ],
+      "thumbnail_badges": [],
+      "notable_wisps": [],
+      "elderwood_spirits": [],
+      "deck_detail_sections": {
+        "key": "此阵容需要充足生命值与金币，适合在取得强力经济型强化符文，且生命值维持良好时选择。若生命值已低到输一场就会出局，仍试图完成阵容，可能意外输给突破前排更快的阵容。",
+        "early": "规划AD装备，同时以强势阵容过渡。",
+        "mid": "2阶段连胜时，可取得经济型强化符文，为升9级打好基础。若有提供5费英雄的强化符文，也可积极考虑。",
+        "late": "泽丽会通过哥特效果，在首次大招吸收敌方英雄的攻击力，第二次大招便会非常强。因此应组成能让前排撑住的阵容。蒙多医生升至2星前，先让2星蕾欧娜携带装备扛伤。"
+      },
+      "operation": {
+        "start": {
+          "encounterNames": [],
+          "startItems": []
+        },
+        "round2": {
+          "board": null
+        },
+        "round3": {
+          "board": null
+        },
+        "round4": {
+          "board": null
+        },
+        "round5": {
+          "board": null
+        },
+        "round6": {
+          "board": null
+        }
+      },
+      "op_mark": false,
+      "sort_order": 0,
+      "updated_at": "2026-12-01 13:56:20",
+      "tierLabel": "S",
+      "board": [
+        {
+          "championKey": "Zeri",
+          "hex": {
+            "row": 0,
+            "col": 6
+          },
+          "items": [
+            "TFT_Item_InfinityEdge",
+            "TFT_Item_PowerGauntlet",
+            "TFT_Item_SpearOfShojin"
+          ],
+          "carry": true,
+          "stars": 2,
+          "champion": {
+            "apiName": "DA_Zeri19",
+            "name": "泽丽",
+            "sourceName": "제리",
+            "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/zeri.jpg",
+            "cost": 5,
+            "traits": [
+              {
+                "apiName": "DA_Zeri19_UniqueTrait",
+                "name": "哥特",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/goth.svg"
+              },
+              {
+                "apiName": "DA_Swiftstriker19",
+                "name": "迅击鼓手",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/swiftstriker.svg"
+              }
+            ]
+          },
+          "resolvedItems": [
+            {
+              "key": "TFT_Item_InfinityEdge",
+              "apiName": "DA_InfinityEdge",
+              "name": "无尽之刃",
+              "nameKo": "무한의 대검",
+              "nameEn": "Infinity Edge",
+              "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-infinityedge.webp",
+              "composition": [
+                "TFT_Item_BFSword",
+                "TFT_Item_SparringGloves"
+              ],
+              "tier": "A"
+            },
+            {
+              "key": "TFT_Item_PowerGauntlet",
+              "apiName": "DA_StrikersFlail",
+              "name": "强袭者的链枷",
+              "nameKo": "타격대의 철퇴",
+              "nameEn": "Striker's Flail",
+              "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-powergauntlet.webp",
+              "composition": [
+                "TFT_Item_GiantsBelt",
+                "TFT_Item_SparringGloves"
+              ],
+              "tier": "A"
+            },
+            {
+              "key": "TFT_Item_SpearOfShojin",
+              "apiName": "DA_SpearOfShojin",
+              "name": "朔极之矛",
+              "nameKo": "쇼진의 창",
+              "nameEn": "Spear of Shojin",
+              "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-spearofshojin.webp",
+              "composition": [
+                "TFT_Item_BFSword",
+                "TFT_Item_TearOfTheGoddess"
+              ],
+              "tier": "A"
+            }
+          ]
+        },
+        {
+          "championKey": "Bard",
+          "hex": {
+            "row": 0,
+            "col": 0
+          },
+          "items": [],
+          "carry": false,
+          "stars": 2,
+          "champion": {
+            "apiName": "DA_Bard19",
+            "name": "巴德",
+            "sourceName": "바드",
+            "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/bard.jpg",
+            "cost": 3,
+            "traits": [
+              {
+                "apiName": "DA_Jazz19",
+                "name": "爵士乐",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+              },
+              {
+                "apiName": "DA_Swiftstriker19",
+                "name": "迅击鼓手",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/swiftstriker.svg"
+              }
+            ]
+          },
+          "resolvedItems": []
+        },
+        {
+          "championKey": "Galio",
+          "hex": {
+            "row": 3,
+            "col": 1
+          },
+          "items": [],
+          "carry": false,
+          "stars": 2,
+          "champion": {
+            "apiName": "DA_Galio19",
+            "name": "加里奥",
+            "sourceName": "갈리오",
+            "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/galio.jpg",
+            "cost": 3,
+            "traits": [
+              {
+                "apiName": "DA_Jazz19",
+                "name": "爵士乐",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+              },
+              {
+                "apiName": "DA_Frontman19",
+                "name": "主唱",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg"
+              }
+            ]
+          },
+          "resolvedItems": []
+        },
+        {
+          "championKey": "DrMundo",
+          "hex": {
+            "row": 3,
+            "col": 5
+          },
+          "items": [
+            "TFT_Item_WarmogsArmor",
+            "TFT_Item_Redemption"
+          ],
+          "carry": false,
+          "stars": 2,
+          "champion": {
+            "apiName": "DA_DrMundo19",
+            "name": "蒙多医生",
+            "sourceName": "문도 박사",
+            "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/dr-mundo.jpg",
+            "cost": 5,
+            "traits": [
+              {
+                "apiName": "DA_DrMundo19_UniqueTrait",
+                "name": "唱片大亨",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/record-mogul.svg"
+              },
+              {
+                "apiName": "DA_Manager19",
+                "name": "经纪人",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/manager.svg"
+              }
+            ]
+          },
+          "resolvedItems": [
+            {
+              "key": "TFT_Item_WarmogsArmor",
+              "apiName": "DA_WarmogsArmor",
+              "name": "狂徒铠甲",
+              "nameKo": "워모그의 갑옷",
+              "nameEn": "Warmog's Armor",
+              "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-warmogsarmor.webp",
+              "composition": [
+                "TFT_Item_GiantsBelt",
+                "TFT_Item_GiantsBelt"
+              ],
+              "tier": "S"
+            },
+            {
+              "key": "TFT_Item_Redemption",
+              "apiName": "DA_SpiritVisage",
+              "name": "振奋盔甲",
+              "nameKo": "정령의 형상",
+              "nameEn": "Spirit Visage",
+              "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-redemption.webp",
+              "composition": [
+                "TFT_Item_TearOfTheGoddess",
+                "TFT_Item_GiantsBelt"
+              ],
+              "tier": "S"
+            }
+          ]
+        },
+        {
+          "championKey": "Leona",
+          "hex": {
+            "row": 3,
+            "col": 3
+          },
+          "items": [],
+          "carry": false,
+          "stars": 2,
+          "champion": {
+            "apiName": "DA_Leona19",
+            "name": "蕾欧娜",
+            "sourceName": "레오나",
+            "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/leona.jpg",
+            "cost": 4,
+            "traits": [
+              {
+                "apiName": "DA_KDA19",
+                "name": "K/DA",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/k-da.svg"
+              },
+              {
+                "apiName": "DA_Bodyguard19",
+                "name": "护卫",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg"
+              },
+              {
+                "apiName": "DA_Manager19",
+                "name": "经纪人",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/manager.svg"
+              }
+            ]
+          },
+          "resolvedItems": []
+        },
+        {
+          "championKey": "Gragas",
+          "hex": {
+            "row": 3,
+            "col": 2
+          },
+          "items": [],
+          "carry": false,
+          "stars": 2,
+          "champion": {
+            "apiName": "DA_Gragas19",
+            "name": "古拉加斯",
+            "sourceName": "그라가스",
+            "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/gragas.jpg",
+            "cost": 2,
+            "traits": [
+              {
+                "apiName": "DA_KDA19",
+                "name": "K/DA",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/k-da.svg"
+              },
+              {
+                "apiName": "DA_Juggernaut19",
+                "name": "主宰",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/juggernaut.svg"
+              }
+            ]
+          },
+          "resolvedItems": []
+        },
+        {
+          "championKey": "Jax",
+          "hex": {
+            "row": 3,
+            "col": 0
+          },
+          "items": [],
+          "carry": false,
+          "stars": 2,
+          "champion": {
+            "apiName": "DA_Jax19",
+            "name": "贾克斯",
+            "sourceName": "잭스",
+            "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/jax.jpg",
+            "cost": 2,
+            "traits": [
+              {
+                "apiName": "DA_EDM19",
+                "name": "电子舞曲",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/edm.svg"
+              },
+              {
+                "apiName": "DA_Bodyguard19",
+                "name": "护卫",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg"
+              },
+              {
+                "apiName": "DA_Swiftstriker19",
+                "name": "迅击鼓手",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/swiftstriker.svg"
+              }
+            ]
+          },
+          "resolvedItems": []
+        },
+        {
+          "championKey": "NunuWillump",
+          "hex": {
+            "row": 3,
+            "col": 6
+          },
+          "items": [
+            "TFT_Item_Morellonomicon",
+            "TFT_Item_AdaptiveHelm"
+          ],
+          "carry": false,
+          "stars": 2,
+          "champion": {
+            "apiName": "DA_Nunu19",
+            "name": "努努和威朗普",
+            "sourceName": "누누와 윌럼프",
+            "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/nunu-willump.jpg",
+            "cost": 5,
+            "traits": [
+              {
+                "apiName": "DA_Nunu19_UniqueTrait",
+                "name": "迪斯科",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/disco.svg"
+              },
+              {
+                "apiName": "DA_Frontman19",
+                "name": "主唱",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg"
+              }
+            ]
+          },
+          "resolvedItems": [
+            {
+              "key": "TFT_Item_Morellonomicon",
+              "apiName": "DA_Morellonomicon",
+              "name": "莫雷洛秘典",
+              "nameKo": "모렐로노미콘",
+              "nameEn": "Morellonomicon",
+              "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-morellonomicon.webp",
+              "composition": [
+                "TFT_Item_NeedlesslyLargeRod",
+                "TFT_Item_GiantsBelt"
+              ],
+              "tier": "S"
+            },
+            {
+              "key": "TFT_Item_AdaptiveHelm",
+              "apiName": "DA_AdaptiveHelm",
+              "name": "适应性头盔",
+              "nameKo": "적응형 투구",
+              "nameEn": "Adaptive Helm",
+              "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-adaptivehelm.webp",
+              "composition": [
+                "TFT_Item_NegatronCloak",
+                "TFT_Item_TearOfTheGoddess"
+              ],
+              "tier": "S"
+            }
+          ]
+        },
+        {
+          "championKey": "Vi",
+          "hex": {
+            "row": 3,
+            "col": 4
+          },
+          "items": [
+            "TFT_Item_UnstableConcoction",
+            "TFT_Item_TitansResolve"
+          ],
+          "carry": false,
+          "stars": 2,
+          "champion": {
+            "apiName": "DA_Vi19",
+            "name": "蔚",
+            "sourceName": "바이",
+            "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/vi.jpg",
+            "cost": 5,
+            "traits": [
+              {
+                "apiName": "DA_EDM19",
+                "name": "电子舞曲",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/edm.svg"
+              },
+              {
+                "apiName": "DA_Juggernaut19",
+                "name": "主宰",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/juggernaut.svg"
+              }
+            ]
+          },
+          "resolvedItems": [
+            {
+              "key": "TFT_Item_UnstableConcoction",
+              "apiName": "DA_HandOfJustice",
+              "name": "正义之手",
+              "nameKo": "정의의 손길",
+              "nameEn": "Hand Of Justice",
+              "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-unstableconcoction.webp",
+              "composition": [
+                "TFT_Item_TearOfTheGoddess",
+                "TFT_Item_SparringGloves"
+              ],
+              "tier": "A"
+            },
+            {
+              "key": "TFT_Item_TitansResolve",
+              "apiName": "DA_TitansResolve",
+              "name": "泰坦的坚决",
+              "nameKo": "거인의 결의",
+              "nameEn": "Titan's Resolve",
+              "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-titansresolve.webp",
+              "composition": [
+                "TFT_Item_ChainVest",
+                "TFT_Item_RecurveBow"
+              ],
+              "tier": "A"
+            }
+          ]
+        }
+      ],
+      "buildup": [
+        {
+          "id": "va2fhwor",
+          "name": "心之钢伊泽瑞尔过渡",
+          "levelSet": "4-6",
+          "boards": {
+            "4": [
+              {
+                "championKey": "Ezreal",
+                "hex": {
+                  "row": 0,
+                  "col": 6
+                },
+                "items": [
+                  "TFT_Item_SpearOfShojin",
+                  "TFT_Item_InfinityEdge"
+                ],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Ezreal19",
+                  "name": "伊泽瑞尔",
+                  "sourceName": "이즈리얼",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ezreal.jpg",
+                  "cost": 2,
+                  "traits": [
+                    {
+                      "apiName": "DA_Heartsteel19",
+                      "name": "心之钢",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg"
+                    },
+                    {
+                      "apiName": "DA_Encore19",
+                      "name": "安可",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/encore.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": [
+                  {
+                    "key": "TFT_Item_SpearOfShojin",
+                    "apiName": "DA_SpearOfShojin",
+                    "name": "朔极之矛",
+                    "nameKo": "쇼진의 창",
+                    "nameEn": "Spear of Shojin",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-spearofshojin.webp",
+                    "composition": [
+                      "TFT_Item_BFSword",
+                      "TFT_Item_TearOfTheGoddess"
+                    ],
+                    "tier": "A"
+                  },
+                  {
+                    "key": "TFT_Item_InfinityEdge",
+                    "apiName": "DA_InfinityEdge",
+                    "name": "无尽之刃",
+                    "nameKo": "무한의 대검",
+                    "nameEn": "Infinity Edge",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-infinityedge.webp",
+                    "composition": [
+                      "TFT_Item_BFSword",
+                      "TFT_Item_SparringGloves"
+                    ],
+                    "tier": "A"
+                  }
+                ]
+              },
+              {
+                "championKey": "Elise",
+                "hex": {
+                  "row": 3,
+                  "col": 4
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Elise19",
+                  "name": "伊莉丝",
+                  "sourceName": "엘리스",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/elise.jpg",
+                  "cost": 1,
+                  "traits": [
+                    {
+                      "apiName": "DA_IonicSpark19",
+                      "name": "离子火花",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/ionic-spark.svg"
+                    },
+                    {
+                      "apiName": "DA_Frontman19",
+                      "name": "主唱",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Sett",
+                "hex": {
+                  "row": 3,
+                  "col": 5
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Sett19",
+                  "name": "瑟提",
+                  "sourceName": "세트",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/sett.jpg",
+                  "cost": 1,
+                  "traits": [
+                    {
+                      "apiName": "DA_Heartsteel19",
+                      "name": "心之钢",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg"
+                    },
+                    {
+                      "apiName": "DA_Frontman19",
+                      "name": "主唱",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Kayn",
+                "hex": {
+                  "row": 3,
+                  "col": 6
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Kayn19",
+                  "name": "凯隐",
+                  "sourceName": "케인",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/kayn.jpg",
+                  "cost": 1,
+                  "traits": [
+                    {
+                      "apiName": "DA_Heartsteel19",
+                      "name": "心之钢",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg"
+                    },
+                    {
+                      "apiName": "DA_Mosher19",
+                      "name": "舞者",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/slayer.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              }
+            ],
+            "5": [
+              {
+                "championKey": "Ezreal",
+                "hex": {
+                  "row": 0,
+                  "col": 6
+                },
+                "items": [
+                  "TFT_Item_SpearOfShojin",
+                  "TFT_Item_InfinityEdge"
+                ],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Ezreal19",
+                  "name": "伊泽瑞尔",
+                  "sourceName": "이즈리얼",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ezreal.jpg",
+                  "cost": 2,
+                  "traits": [
+                    {
+                      "apiName": "DA_Heartsteel19",
+                      "name": "心之钢",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg"
+                    },
+                    {
+                      "apiName": "DA_Encore19",
+                      "name": "安可",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/encore.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": [
+                  {
+                    "key": "TFT_Item_SpearOfShojin",
+                    "apiName": "DA_SpearOfShojin",
+                    "name": "朔极之矛",
+                    "nameKo": "쇼진의 창",
+                    "nameEn": "Spear of Shojin",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-spearofshojin.webp",
+                    "composition": [
+                      "TFT_Item_BFSword",
+                      "TFT_Item_TearOfTheGoddess"
+                    ],
+                    "tier": "A"
+                  },
+                  {
+                    "key": "TFT_Item_InfinityEdge",
+                    "apiName": "DA_InfinityEdge",
+                    "name": "无尽之刃",
+                    "nameKo": "무한의 대검",
+                    "nameEn": "Infinity Edge",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-infinityedge.webp",
+                    "composition": [
+                      "TFT_Item_BFSword",
+                      "TFT_Item_SparringGloves"
+                    ],
+                    "tier": "A"
+                  }
+                ]
+              },
+              {
+                "championKey": "Sett",
+                "hex": {
+                  "row": 3,
+                  "col": 5
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Sett19",
+                  "name": "瑟提",
+                  "sourceName": "세트",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/sett.jpg",
+                  "cost": 1,
+                  "traits": [
+                    {
+                      "apiName": "DA_Heartsteel19",
+                      "name": "心之钢",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg"
+                    },
+                    {
+                      "apiName": "DA_Frontman19",
+                      "name": "主唱",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Galio",
+                "hex": {
+                  "row": 3,
+                  "col": 4
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Galio19",
+                  "name": "加里奥",
+                  "sourceName": "갈리오",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/galio.jpg",
+                  "cost": 3,
+                  "traits": [
+                    {
+                      "apiName": "DA_Jazz19",
+                      "name": "爵士乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+                    },
+                    {
+                      "apiName": "DA_Frontman19",
+                      "name": "主唱",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Lucian",
+                "hex": {
+                  "row": 0,
+                  "col": 5
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Lucian19",
+                  "name": "卢锡安",
+                  "sourceName": "루시안",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lucian.jpg",
+                  "cost": 2,
+                  "traits": [
+                    {
+                      "apiName": "DA_Jazz19",
+                      "name": "爵士乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+                    },
+                    {
+                      "apiName": "DA_Hitmaker19",
+                      "name": "音乐制作人",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/hitmaker.svg"
+                    },
+                    {
+                      "apiName": "DA_Encore19",
+                      "name": "安可",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/encore.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "KSante",
+                "hex": {
+                  "row": 3,
+                  "col": 6
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_KSante19",
+                  "name": "奎桑提",
+                  "sourceName": "크산테",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ksante.jpg",
+                  "cost": 3,
+                  "traits": [
+                    {
+                      "apiName": "DA_Heartsteel19",
+                      "name": "心之钢",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg"
+                    },
+                    {
+                      "apiName": "DA_Bodyguard19",
+                      "name": "护卫",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              }
+            ],
+            "6": [
+              {
+                "championKey": "Ezreal",
+                "hex": {
+                  "row": 0,
+                  "col": 6
+                },
+                "items": [
+                  "TFT_Item_SpearOfShojin",
+                  "TFT_Item_InfinityEdge",
+                  "TFT_Item_LastWhisper"
+                ],
+                "carry": false,
+                "stars": 3,
+                "champion": {
+                  "apiName": "DA_Ezreal19",
+                  "name": "伊泽瑞尔",
+                  "sourceName": "이즈리얼",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ezreal.jpg",
+                  "cost": 2,
+                  "traits": [
+                    {
+                      "apiName": "DA_Heartsteel19",
+                      "name": "心之钢",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg"
+                    },
+                    {
+                      "apiName": "DA_Encore19",
+                      "name": "安可",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/encore.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": [
+                  {
+                    "key": "TFT_Item_SpearOfShojin",
+                    "apiName": "DA_SpearOfShojin",
+                    "name": "朔极之矛",
+                    "nameKo": "쇼진의 창",
+                    "nameEn": "Spear of Shojin",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-spearofshojin.webp",
+                    "composition": [
+                      "TFT_Item_BFSword",
+                      "TFT_Item_TearOfTheGoddess"
+                    ],
+                    "tier": "A"
+                  },
+                  {
+                    "key": "TFT_Item_InfinityEdge",
+                    "apiName": "DA_InfinityEdge",
+                    "name": "无尽之刃",
+                    "nameKo": "무한의 대검",
+                    "nameEn": "Infinity Edge",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-infinityedge.webp",
+                    "composition": [
+                      "TFT_Item_BFSword",
+                      "TFT_Item_SparringGloves"
+                    ],
+                    "tier": "A"
+                  },
+                  {
+                    "key": "TFT_Item_LastWhisper",
+                    "apiName": "DA_LastWhisper",
+                    "name": "最后的轻语",
+                    "nameKo": "최후의 속삭임",
+                    "nameEn": "Last Whisper",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-lastwhisper.webp",
+                    "composition": [
+                      "TFT_Item_RecurveBow",
+                      "TFT_Item_SparringGloves"
+                    ],
+                    "tier": "S"
+                  }
+                ]
+              },
+              {
+                "championKey": "Lucian",
+                "hex": {
+                  "row": 0,
+                  "col": 5
+                },
+                "items": [
+                  "TFT_Item_RapidFireCannon"
+                ],
+                "carry": false,
+                "stars": 3,
+                "champion": {
+                  "apiName": "DA_Lucian19",
+                  "name": "卢锡安",
+                  "sourceName": "루시안",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lucian.jpg",
+                  "cost": 2,
+                  "traits": [
+                    {
+                      "apiName": "DA_Jazz19",
+                      "name": "爵士乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+                    },
+                    {
+                      "apiName": "DA_Hitmaker19",
+                      "name": "音乐制作人",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/hitmaker.svg"
+                    },
+                    {
+                      "apiName": "DA_Encore19",
+                      "name": "安可",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/encore.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": [
+                  {
+                    "key": "TFT_Item_RapidFireCannon",
+                    "apiName": "DA_RedBuff",
+                    "name": "红霸符",
+                    "nameKo": "붉은 덩굴정령",
+                    "nameEn": "Red Buff",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-rapidfirecannon.webp",
+                    "composition": [
+                      "TFT_Item_RecurveBow",
+                      "TFT_Item_RecurveBow"
+                    ],
+                    "tier": "S"
+                  }
+                ]
+              },
+              {
+                "championKey": "Nasus",
+                "hex": {
+                  "row": 3,
+                  "col": 4
+                },
+                "items": [],
+                "carry": false,
+                "stars": 3,
+                "champion": {
+                  "apiName": "DA_Nasus19",
+                  "name": "内瑟斯",
+                  "sourceName": "나서스",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/nasus.jpg",
+                  "cost": 2,
+                  "traits": [
+                    {
+                      "apiName": "DA_Virtuosos19",
+                      "name": "古典乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/classical.svg"
+                    },
+                    {
+                      "apiName": "DA_Bodyguard19",
+                      "name": "护卫",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Sett",
+                "hex": {
+                  "row": 3,
+                  "col": 3
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Sett19",
+                  "name": "瑟提",
+                  "sourceName": "세트",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/sett.jpg",
+                  "cost": 1,
+                  "traits": [
+                    {
+                      "apiName": "DA_Heartsteel19",
+                      "name": "心之钢",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg"
+                    },
+                    {
+                      "apiName": "DA_Frontman19",
+                      "name": "主唱",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Galio",
+                "hex": {
+                  "row": 3,
+                  "col": 1
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Galio19",
+                  "name": "加里奥",
+                  "sourceName": "갈리오",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/galio.jpg",
+                  "cost": 3,
+                  "traits": [
+                    {
+                      "apiName": "DA_Jazz19",
+                      "name": "爵士乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+                    },
+                    {
+                      "apiName": "DA_Frontman19",
+                      "name": "主唱",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "KSante",
+                "hex": {
+                  "row": 3,
+                  "col": 2
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_KSante19",
+                  "name": "奎桑提",
+                  "sourceName": "크산테",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ksante.jpg",
+                  "cost": 3,
+                  "traits": [
+                    {
+                      "apiName": "DA_Heartsteel19",
+                      "name": "心之钢",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg"
+                    },
+                    {
+                      "apiName": "DA_Bodyguard19",
+                      "name": "护卫",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              }
+            ],
+            "7": [
+              {
+                "championKey": "Ezreal",
+                "hex": {
+                  "row": 0,
+                  "col": 6
+                },
+                "items": [
+                  "TFT_Item_SpearOfShojin",
+                  "TFT_Item_InfinityEdge",
+                  "TFT_Item_LastWhisper"
+                ],
+                "carry": false,
+                "stars": 3,
+                "champion": {
+                  "apiName": "DA_Ezreal19",
+                  "name": "伊泽瑞尔",
+                  "sourceName": "이즈리얼",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ezreal.jpg",
+                  "cost": 2,
+                  "traits": [
+                    {
+                      "apiName": "DA_Heartsteel19",
+                      "name": "心之钢",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg"
+                    },
+                    {
+                      "apiName": "DA_Encore19",
+                      "name": "安可",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/encore.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": [
+                  {
+                    "key": "TFT_Item_SpearOfShojin",
+                    "apiName": "DA_SpearOfShojin",
+                    "name": "朔极之矛",
+                    "nameKo": "쇼진의 창",
+                    "nameEn": "Spear of Shojin",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-spearofshojin.webp",
+                    "composition": [
+                      "TFT_Item_BFSword",
+                      "TFT_Item_TearOfTheGoddess"
+                    ],
+                    "tier": "A"
+                  },
+                  {
+                    "key": "TFT_Item_InfinityEdge",
+                    "apiName": "DA_InfinityEdge",
+                    "name": "无尽之刃",
+                    "nameKo": "무한의 대검",
+                    "nameEn": "Infinity Edge",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-infinityedge.webp",
+                    "composition": [
+                      "TFT_Item_BFSword",
+                      "TFT_Item_SparringGloves"
+                    ],
+                    "tier": "A"
+                  },
+                  {
+                    "key": "TFT_Item_LastWhisper",
+                    "apiName": "DA_LastWhisper",
+                    "name": "最后的轻语",
+                    "nameKo": "최후의 속삭임",
+                    "nameEn": "Last Whisper",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-lastwhisper.webp",
+                    "composition": [
+                      "TFT_Item_RecurveBow",
+                      "TFT_Item_SparringGloves"
+                    ],
+                    "tier": "S"
+                  }
+                ]
+              },
+              {
+                "championKey": "Lucian",
+                "hex": {
+                  "row": 0,
+                  "col": 5
+                },
+                "items": [
+                  "TFT_Item_RapidFireCannon"
+                ],
+                "carry": false,
+                "stars": 3,
+                "champion": {
+                  "apiName": "DA_Lucian19",
+                  "name": "卢锡安",
+                  "sourceName": "루시안",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lucian.jpg",
+                  "cost": 2,
+                  "traits": [
+                    {
+                      "apiName": "DA_Jazz19",
+                      "name": "爵士乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+                    },
+                    {
+                      "apiName": "DA_Hitmaker19",
+                      "name": "音乐制作人",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/hitmaker.svg"
+                    },
+                    {
+                      "apiName": "DA_Encore19",
+                      "name": "安可",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/encore.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": [
+                  {
+                    "key": "TFT_Item_RapidFireCannon",
+                    "apiName": "DA_RedBuff",
+                    "name": "红霸符",
+                    "nameKo": "붉은 덩굴정령",
+                    "nameEn": "Red Buff",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-rapidfirecannon.webp",
+                    "composition": [
+                      "TFT_Item_RecurveBow",
+                      "TFT_Item_RecurveBow"
+                    ],
+                    "tier": "S"
+                  }
+                ]
+              },
+              {
+                "championKey": "Nasus",
+                "hex": {
+                  "row": 3,
+                  "col": 4
+                },
+                "items": [],
+                "carry": false,
+                "stars": 3,
+                "champion": {
+                  "apiName": "DA_Nasus19",
+                  "name": "内瑟斯",
+                  "sourceName": "나서스",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/nasus.jpg",
+                  "cost": 2,
+                  "traits": [
+                    {
+                      "apiName": "DA_Virtuosos19",
+                      "name": "古典乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/classical.svg"
+                    },
+                    {
+                      "apiName": "DA_Bodyguard19",
+                      "name": "护卫",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Sett",
+                "hex": {
+                  "row": 3,
+                  "col": 3
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Sett19",
+                  "name": "瑟提",
+                  "sourceName": "세트",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/sett.jpg",
+                  "cost": 1,
+                  "traits": [
+                    {
+                      "apiName": "DA_Heartsteel19",
+                      "name": "心之钢",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg"
+                    },
+                    {
+                      "apiName": "DA_Frontman19",
+                      "name": "主唱",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Galio",
+                "hex": {
+                  "row": 3,
+                  "col": 1
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Galio19",
+                  "name": "加里奥",
+                  "sourceName": "갈리오",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/galio.jpg",
+                  "cost": 3,
+                  "traits": [
+                    {
+                      "apiName": "DA_Jazz19",
+                      "name": "爵士乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+                    },
+                    {
+                      "apiName": "DA_Frontman19",
+                      "name": "主唱",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "KSante",
+                "hex": {
+                  "row": 3,
+                  "col": 2
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_KSante19",
+                  "name": "奎桑提",
+                  "sourceName": "크산테",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ksante.jpg",
+                  "cost": 3,
+                  "traits": [
+                    {
+                      "apiName": "DA_Heartsteel19",
+                      "name": "心之钢",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg"
+                    },
+                    {
+                      "apiName": "DA_Bodyguard19",
+                      "name": "护卫",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Bard",
+                "hex": {
+                  "row": 0,
+                  "col": 0
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Bard19",
+                  "name": "巴德",
+                  "sourceName": "바드",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/bard.jpg",
+                  "cost": 3,
+                  "traits": [
+                    {
+                      "apiName": "DA_Jazz19",
+                      "name": "爵士乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+                    },
+                    {
+                      "apiName": "DA_Swiftstriker19",
+                      "name": "迅击鼓手",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/swiftstriker.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              }
+            ],
+            "8": [
+              {
+                "championKey": "Sett",
+                "hex": {
+                  "row": 3,
+                  "col": 3
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Sett19",
+                  "name": "瑟提",
+                  "sourceName": "세트",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/sett.jpg",
+                  "cost": 1,
+                  "traits": [
+                    {
+                      "apiName": "DA_Heartsteel19",
+                      "name": "心之钢",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg"
+                    },
+                    {
+                      "apiName": "DA_Frontman19",
+                      "name": "主唱",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Galio",
+                "hex": {
+                  "row": 3,
+                  "col": 1
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Galio19",
+                  "name": "加里奥",
+                  "sourceName": "갈리오",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/galio.jpg",
+                  "cost": 3,
+                  "traits": [
+                    {
+                      "apiName": "DA_Jazz19",
+                      "name": "爵士乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+                    },
+                    {
+                      "apiName": "DA_Frontman19",
+                      "name": "主唱",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "KSante",
+                "hex": {
+                  "row": 3,
+                  "col": 2
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_KSante19",
+                  "name": "奎桑提",
+                  "sourceName": "크산테",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ksante.jpg",
+                  "cost": 3,
+                  "traits": [
+                    {
+                      "apiName": "DA_Heartsteel19",
+                      "name": "心之钢",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg"
+                    },
+                    {
+                      "apiName": "DA_Bodyguard19",
+                      "name": "护卫",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Jhin",
+                "hex": {
+                  "row": 0,
+                  "col": 0
+                },
+                "items": [
+                  "TFT_Item_InfinityEdge",
+                  "TFT_Item_LastWhisper"
+                ],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Jhin19",
+                  "name": "烬",
+                  "sourceName": "진",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/jhin.jpg",
+                  "cost": 4,
+                  "traits": [
+                    {
+                      "apiName": "DA_Virtuosos19",
+                      "name": "古典乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/classical.svg"
+                    },
+                    {
+                      "apiName": "DA_Encore19",
+                      "name": "安可",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/encore.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": [
+                  {
+                    "key": "TFT_Item_InfinityEdge",
+                    "apiName": "DA_InfinityEdge",
+                    "name": "无尽之刃",
+                    "nameKo": "무한의 대검",
+                    "nameEn": "Infinity Edge",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-infinityedge.webp",
+                    "composition": [
+                      "TFT_Item_BFSword",
+                      "TFT_Item_SparringGloves"
+                    ],
+                    "tier": "A"
+                  },
+                  {
+                    "key": "TFT_Item_LastWhisper",
+                    "apiName": "DA_LastWhisper",
+                    "name": "最后的轻语",
+                    "nameKo": "최후의 속삭임",
+                    "nameEn": "Last Whisper",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-lastwhisper.webp",
+                    "composition": [
+                      "TFT_Item_RecurveBow",
+                      "TFT_Item_SparringGloves"
+                    ],
+                    "tier": "S"
+                  }
+                ]
+              },
+              {
+                "championKey": "Lucian",
+                "hex": {
+                  "row": 0,
+                  "col": 2
+                },
+                "items": [
+                  "TFT_Item_SpearOfShojin",
+                  "TFT_Item_RapidFireCannon"
+                ],
+                "carry": false,
+                "stars": 3,
+                "champion": {
+                  "apiName": "DA_Lucian19",
+                  "name": "卢锡安",
+                  "sourceName": "루시안",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lucian.jpg",
+                  "cost": 2,
+                  "traits": [
+                    {
+                      "apiName": "DA_Jazz19",
+                      "name": "爵士乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+                    },
+                    {
+                      "apiName": "DA_Hitmaker19",
+                      "name": "音乐制作人",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/hitmaker.svg"
+                    },
+                    {
+                      "apiName": "DA_Encore19",
+                      "name": "安可",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/encore.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": [
+                  {
+                    "key": "TFT_Item_SpearOfShojin",
+                    "apiName": "DA_SpearOfShojin",
+                    "name": "朔极之矛",
+                    "nameKo": "쇼진의 창",
+                    "nameEn": "Spear of Shojin",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-spearofshojin.webp",
+                    "composition": [
+                      "TFT_Item_BFSword",
+                      "TFT_Item_TearOfTheGoddess"
+                    ],
+                    "tier": "A"
+                  },
+                  {
+                    "key": "TFT_Item_RapidFireCannon",
+                    "apiName": "DA_RedBuff",
+                    "name": "红霸符",
+                    "nameKo": "붉은 덩굴정령",
+                    "nameEn": "Red Buff",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-rapidfirecannon.webp",
+                    "composition": [
+                      "TFT_Item_RecurveBow",
+                      "TFT_Item_RecurveBow"
+                    ],
+                    "tier": "S"
+                  }
+                ]
+              },
+              {
+                "championKey": "Jax",
+                "hex": {
+                  "row": 3,
+                  "col": 4
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Jax19",
+                  "name": "贾克斯",
+                  "sourceName": "잭스",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/jax.jpg",
+                  "cost": 2,
+                  "traits": [
+                    {
+                      "apiName": "DA_EDM19",
+                      "name": "电子舞曲",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/edm.svg"
+                    },
+                    {
+                      "apiName": "DA_Bodyguard19",
+                      "name": "护卫",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg"
+                    },
+                    {
+                      "apiName": "DA_Swiftstriker19",
+                      "name": "迅击鼓手",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/swiftstriker.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Vladimir",
+                "hex": {
+                  "row": 1,
+                  "col": 3
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Vladimir19",
+                  "name": "弗拉基米尔",
+                  "sourceName": "블라디미르",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/vladimir.jpg",
+                  "cost": 5,
+                  "traits": [
+                    {
+                      "apiName": "DA_Virtuosos19",
+                      "name": "古典乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/classical.svg"
+                    },
+                    {
+                      "apiName": "DA_Arcanist19",
+                      "name": "法师",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/arcanist.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Bard",
+                "hex": {
+                  "row": 0,
+                  "col": 6
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Bard19",
+                  "name": "巴德",
+                  "sourceName": "바드",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/bard.jpg",
+                  "cost": 3,
+                  "traits": [
+                    {
+                      "apiName": "DA_Jazz19",
+                      "name": "爵士乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+                    },
+                    {
+                      "apiName": "DA_Swiftstriker19",
+                      "name": "迅击鼓手",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/swiftstriker.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              }
+            ],
+            "9": [
+              {
+                "championKey": "Jax",
+                "hex": {
+                  "row": 3,
+                  "col": 4
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Jax19",
+                  "name": "贾克斯",
+                  "sourceName": "잭스",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/jax.jpg",
+                  "cost": 2,
+                  "traits": [
+                    {
+                      "apiName": "DA_EDM19",
+                      "name": "电子舞曲",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/edm.svg"
+                    },
+                    {
+                      "apiName": "DA_Bodyguard19",
+                      "name": "护卫",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg"
+                    },
+                    {
+                      "apiName": "DA_Swiftstriker19",
+                      "name": "迅击鼓手",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/swiftstriker.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Galio",
+                "hex": {
+                  "row": 3,
+                  "col": 1
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Galio19",
+                  "name": "加里奥",
+                  "sourceName": "갈리오",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/galio.jpg",
+                  "cost": 3,
+                  "traits": [
+                    {
+                      "apiName": "DA_Jazz19",
+                      "name": "爵士乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+                    },
+                    {
+                      "apiName": "DA_Frontman19",
+                      "name": "主唱",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "DrMundo",
+                "hex": {
+                  "row": 3,
+                  "col": 5
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_DrMundo19",
+                  "name": "蒙多医生",
+                  "sourceName": "문도 박사",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/dr-mundo.jpg",
+                  "cost": 5,
+                  "traits": [
+                    {
+                      "apiName": "DA_DrMundo19_UniqueTrait",
+                      "name": "唱片大亨",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/record-mogul.svg"
+                    },
+                    {
+                      "apiName": "DA_Manager19",
+                      "name": "经纪人",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/manager.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Vi",
+                "hex": {
+                  "row": 3,
+                  "col": 3
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Vi19",
+                  "name": "蔚",
+                  "sourceName": "바이",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/vi.jpg",
+                  "cost": 5,
+                  "traits": [
+                    {
+                      "apiName": "DA_EDM19",
+                      "name": "电子舞曲",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/edm.svg"
+                    },
+                    {
+                      "apiName": "DA_Juggernaut19",
+                      "name": "主宰",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/juggernaut.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "NunuWillump",
+                "hex": {
+                  "row": 3,
+                  "col": 6
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Nunu19",
+                  "name": "努努和威朗普",
+                  "sourceName": "누누와 윌럼프",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/nunu-willump.jpg",
+                  "cost": 5,
+                  "traits": [
+                    {
+                      "apiName": "DA_Nunu19_UniqueTrait",
+                      "name": "迪斯科",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/disco.svg"
+                    },
+                    {
+                      "apiName": "DA_Frontman19",
+                      "name": "主唱",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Zeri",
+                "hex": {
+                  "row": 0,
+                  "col": 6
+                },
+                "items": [
+                  "TFT_Item_SpearOfShojin",
+                  "TFT_Item_InfinityEdge",
+                  "TFT_Item_LastWhisper"
+                ],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Zeri19",
+                  "name": "泽丽",
+                  "sourceName": "제리",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/zeri.jpg",
+                  "cost": 5,
+                  "traits": [
+                    {
+                      "apiName": "DA_Zeri19_UniqueTrait",
+                      "name": "哥特",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/goth.svg"
+                    },
+                    {
+                      "apiName": "DA_Swiftstriker19",
+                      "name": "迅击鼓手",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/swiftstriker.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": [
+                  {
+                    "key": "TFT_Item_SpearOfShojin",
+                    "apiName": "DA_SpearOfShojin",
+                    "name": "朔极之矛",
+                    "nameKo": "쇼진의 창",
+                    "nameEn": "Spear of Shojin",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-spearofshojin.webp",
+                    "composition": [
+                      "TFT_Item_BFSword",
+                      "TFT_Item_TearOfTheGoddess"
+                    ],
+                    "tier": "A"
+                  },
+                  {
+                    "key": "TFT_Item_InfinityEdge",
+                    "apiName": "DA_InfinityEdge",
+                    "name": "无尽之刃",
+                    "nameKo": "무한의 대검",
+                    "nameEn": "Infinity Edge",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-infinityedge.webp",
+                    "composition": [
+                      "TFT_Item_BFSword",
+                      "TFT_Item_SparringGloves"
+                    ],
+                    "tier": "A"
+                  },
+                  {
+                    "key": "TFT_Item_LastWhisper",
+                    "apiName": "DA_LastWhisper",
+                    "name": "最后的轻语",
+                    "nameKo": "최후의 속삭임",
+                    "nameEn": "Last Whisper",
+                    "imageUrl": "https://www.tftlabs.cc/items/set18/tft-item-lastwhisper.webp",
+                    "composition": [
+                      "TFT_Item_RecurveBow",
+                      "TFT_Item_SparringGloves"
+                    ],
+                    "tier": "S"
+                  }
+                ]
+              },
+              {
+                "championKey": "Bard",
+                "hex": {
+                  "row": 0,
+                  "col": 0
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Bard19",
+                  "name": "巴德",
+                  "sourceName": "바드",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/bard.jpg",
+                  "cost": 3,
+                  "traits": [
+                    {
+                      "apiName": "DA_Jazz19",
+                      "name": "爵士乐",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg"
+                    },
+                    {
+                      "apiName": "DA_Swiftstriker19",
+                      "name": "迅击鼓手",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/swiftstriker.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Gragas",
+                "hex": {
+                  "row": 3,
+                  "col": 0
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Gragas19",
+                  "name": "古拉加斯",
+                  "sourceName": "그라가스",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/gragas.jpg",
+                  "cost": 2,
+                  "traits": [
+                    {
+                      "apiName": "DA_KDA19",
+                      "name": "K/DA",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/k-da.svg"
+                    },
+                    {
+                      "apiName": "DA_Juggernaut19",
+                      "name": "主宰",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/juggernaut.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              },
+              {
+                "championKey": "Leona",
+                "hex": {
+                  "row": 3,
+                  "col": 2
+                },
+                "items": [],
+                "carry": false,
+                "stars": 2,
+                "champion": {
+                  "apiName": "DA_Leona19",
+                  "name": "蕾欧娜",
+                  "sourceName": "레오나",
+                  "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/leona.jpg",
+                  "cost": 4,
+                  "traits": [
+                    {
+                      "apiName": "DA_KDA19",
+                      "name": "K/DA",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/k-da.svg"
+                    },
+                    {
+                      "apiName": "DA_Bodyguard19",
+                      "name": "护卫",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg"
+                    },
+                    {
+                      "apiName": "DA_Manager19",
+                      "name": "经纪人",
+                      "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/manager.svg"
+                    }
+                  ]
+                },
+                "resolvedItems": []
+              }
+            ]
+          },
+          "levelNotes": {
+            "4": "强化伊泽瑞尔，并将凯隐换成奎桑提。",
+            "5": "保留卢锡安与爵士乐英雄。",
+            "6": "补强前排。",
+            "7": "加入巴德。",
+            "8": "暂时换上烬。",
+            "9": "转成9级阵容。"
+          },
+          "spiritsByLevel": {
+            "8": []
+          },
+          "activeTraitsByLevel": {
+            "4": [
+              {
+                "apiName": "DA_Heartsteel19",
+                "name": "心之钢",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg",
+                "count": 3,
+                "activeThreshold": 3,
+                "style": 3
+              },
+              {
+                "apiName": "DA_Frontman19",
+                "name": "主唱",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              }
+            ],
+            "5": [
+              {
+                "apiName": "DA_Heartsteel19",
+                "name": "心之钢",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg",
+                "count": 3,
+                "activeThreshold": 3,
+                "style": 3
+              },
+              {
+                "apiName": "DA_Encore19",
+                "name": "安可",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/encore.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Frontman19",
+                "name": "主唱",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Jazz19",
+                "name": "爵士乐",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              }
+            ],
+            "6": [
+              {
+                "apiName": "DA_Heartsteel19",
+                "name": "心之钢",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg",
+                "count": 3,
+                "activeThreshold": 3,
+                "style": 3
+              },
+              {
+                "apiName": "DA_Bodyguard19",
+                "name": "护卫",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Encore19",
+                "name": "安可",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/encore.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Frontman19",
+                "name": "主唱",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Jazz19",
+                "name": "爵士乐",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              }
+            ],
+            "7": [
+              {
+                "apiName": "DA_Heartsteel19",
+                "name": "心之钢",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg",
+                "count": 3,
+                "activeThreshold": 3,
+                "style": 3
+              },
+              {
+                "apiName": "DA_Jazz19",
+                "name": "爵士乐",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg",
+                "count": 3,
+                "activeThreshold": 3,
+                "style": 3
+              },
+              {
+                "apiName": "DA_Bodyguard19",
+                "name": "护卫",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Encore19",
+                "name": "安可",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/encore.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Frontman19",
+                "name": "主唱",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              }
+            ],
+            "8": [
+              {
+                "apiName": "DA_Jazz19",
+                "name": "爵士乐",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg",
+                "count": 3,
+                "activeThreshold": 3,
+                "style": 3
+              },
+              {
+                "apiName": "DA_Bodyguard19",
+                "name": "护卫",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Encore19",
+                "name": "安可",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/encore.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Frontman19",
+                "name": "主唱",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Swiftstriker19",
+                "name": "迅击鼓手",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/swiftstriker.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Virtuosos19",
+                "name": "古典乐",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/classical.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Heartsteel19",
+                "name": "心之钢",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/heartsteel.svg",
+                "count": 2,
+                "activeThreshold": 1,
+                "style": 1
+              }
+            ],
+            "9": [
+              {
+                "apiName": "DA_Swiftstriker19",
+                "name": "迅击鼓手",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/swiftstriker.svg",
+                "count": 3,
+                "activeThreshold": 3,
+                "style": 3
+              },
+              {
+                "apiName": "DA_Bodyguard19",
+                "name": "护卫",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_EDM19",
+                "name": "电子舞曲",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/edm.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 4
+              },
+              {
+                "apiName": "DA_Frontman19",
+                "name": "主唱",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Jazz19",
+                "name": "爵士乐",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Juggernaut19",
+                "name": "主宰",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/juggernaut.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              },
+              {
+                "apiName": "DA_Manager19",
+                "name": "经纪人",
+                "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/manager.svg",
+                "count": 2,
+                "activeThreshold": 2,
+                "style": 1
+              }
+            ]
+          }
+        }
+      ],
+      "pivot_boards": [],
+      "activeTraits": [
+        {
+          "apiName": "DA_Swiftstriker19",
+          "name": "迅击鼓手",
+          "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/swiftstriker.svg",
+          "count": 3,
+          "activeThreshold": 3,
+          "style": 3
+        },
+        {
+          "apiName": "DA_Bodyguard19",
+          "name": "护卫",
+          "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/bodyguard.svg",
+          "count": 2,
+          "activeThreshold": 2,
+          "style": 1
+        },
+        {
+          "apiName": "DA_EDM19",
+          "name": "电子舞曲",
+          "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/edm.svg",
+          "count": 2,
+          "activeThreshold": 2,
+          "style": 4
+        },
+        {
+          "apiName": "DA_Frontman19",
+          "name": "主唱",
+          "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/frontman.svg",
+          "count": 2,
+          "activeThreshold": 2,
+          "style": 1
+        },
+        {
+          "apiName": "DA_Jazz19",
+          "name": "爵士乐",
+          "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/jazz.svg",
+          "count": 2,
+          "activeThreshold": 2,
+          "style": 1
+        },
+        {
+          "apiName": "DA_Juggernaut19",
+          "name": "主宰",
+          "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/juggernaut.svg",
+          "count": 2,
+          "activeThreshold": 2,
+          "style": 1
+        },
+        {
+          "apiName": "DA_Manager19",
+          "name": "经纪人",
+          "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/manager.svg",
+          "count": 2,
+          "activeThreshold": 2,
+          "style": 1
+        }
+      ],
+      "unlockChampions": []
+    },
+    "wisps": [],
+    "textMetadata": [
+      {
+        "kind": "champion",
+        "apiName": "DA_DrMundo19",
+        "name": "蒙多医生",
+        "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/dr-mundo.jpg"
+      },
+      {
+        "kind": "champion",
+        "apiName": "DA_Leona19",
+        "name": "蕾欧娜",
+        "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/leona.jpg"
+      },
+      {
+        "kind": "trait",
+        "apiName": "DA_Zeri19_UniqueTrait",
+        "name": "哥特",
+        "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-trait/goth.svg"
+      },
+      {
+        "kind": "champion",
+        "apiName": "DA_Zeri19",
+        "name": "泽丽",
+        "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/zeri.jpg"
+      }
+    ],
+    "teamCodeMapping": null,
+    "revision": "19.1-20261202-135819KST"
+  },
+  "revision": "19.1-20261202-135819KST"
+}

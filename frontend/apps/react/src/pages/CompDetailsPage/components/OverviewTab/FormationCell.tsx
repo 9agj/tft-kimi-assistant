@@ -1,82 +1,28 @@
 import { memo } from 'react'
-import { Champion } from '@/components/game/Champion'
+import AssetImage from '@/components/common/AssetImage'
+import { PortraitRows } from '@/components/game/Champion'
 import { useGlobalStore } from '@/store/globalStore'
 import { getChampionCostColor } from '@/utils/styles'
+import { starTier } from '../../detailModel'
 
 interface FormationCellProps {
-  champion: string | undefined
+  champion?: string
   items?: string[]
+  stars?: number
+  ordinal?: number
   isHighlighted?: boolean
   isDimmed?: boolean
 }
 
-const hexagonClipPath = 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)'
-
-export const FormationCell = memo(({ champion, items, isHighlighted = false, isDimmed = false }: FormationCellProps) => {
-  const unitsById = useGlobalStore(s => s.lookupsIndex.unitsById)
-  const championMeta = unitsById[champion || '']
-
-  if (!champion) {
-    return (
-      <div
-        className="relative"
-        style={{
-          width: 'min(8.5vw, 4rem)',
-          height: 'min(9.8vw, 4.6rem)',
-        }}
-      >
-        <div
-          className="absolute inset-0 bg-white/5"
-          style={{ clipPath: hexagonClipPath }}
-        />
-      </div>
-    )
-  }
-
-  const { bg } = getChampionCostColor(championMeta?.cost || 1)
-
-  return (
-    <div
-      className={`relative transition-all duration-200 ${isHighlighted ? 'scale-110 z-10' : ''} ${isDimmed ? 'opacity-30' : ''}`}
-      style={{
-        width: 'min(8.5vw, 4rem)',
-        height: 'min(9.8vw, 4.6rem)',
-      }}
-    >
-      {isHighlighted && (
-        <div
-          className={`absolute -inset-1 animate-pulse blur-sm opacity-50 ${bg}`}
-          style={{ clipPath: hexagonClipPath }}
-        />
-      )}
-
-      <div
-        className={`absolute inset-0 ${bg}`}
-        style={{ clipPath: hexagonClipPath }}
-      />
-
-      <div
-        className="absolute"
-        style={{
-          top: '2px',
-          left: '2px',
-          right: '2px',
-          bottom: '2px',
-        }}
-      >
-        <Champion
-          id={champion}
-          showName
-          nameClassName="hidden sm:block sm:text-[12px] -bottom-4"
-          itemClassName="sm:size-4 size-2.5"
-          items={items}
-          className="w-full h-full border-0 rounded-none bg-transparent"
-          style={{ clipPath: hexagonClipPath }}
-          wrapperClassName="relative w-full h-full justify-center"
-        />
-      </div>
-    </div>
-  )
+export const FormationCell = memo(({ champion, items, stars, ordinal, isHighlighted, isDimmed }: FormationCellProps) => {
+  const unit = useGlobalStore(s => champion ? s.lookupsIndex.unitsById[champion] : undefined)
+  if (!champion) return <div className="km-board-empty" aria-hidden="true" />
+  const name = unit?.name || champion
+  const knownStars = starTier(stars)
+  const src = unit ? new URL(`./cdn/file/metatft/champions/${champion.toLowerCase().trim()}.png`, document.baseURI).href : undefined
+  return <div className="km-board-unit" title={name} data-unit-id={champion} data-unit-ordinal={ordinal} data-unit-stars={knownStars} data-equipped={!!items?.length || undefined} data-unit-items={(items ?? []).join(',')} data-highlighted={isHighlighted || undefined} data-dimmed={isDimmed || undefined}>
+    <div className={`km-board-avatar ${getChampionCostColor(unit?.cost || 1).bg}`}><AssetImage src={src} alt={name} className="km-board-image" /></div>
+    <PortraitRows starTier={knownStars} items={items} board />
+  </div>
 })
-
 FormationCell.displayName = 'FormationCell'

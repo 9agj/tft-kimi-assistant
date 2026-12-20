@@ -45,6 +45,7 @@ export function transformComps(raw, stats, lookups) {
       stars_4: (d.stars_4 ?? []).filter(u => valid.has(u)),
       levelling: d.levelling,
       updatedAt: new Date(raw.updated ?? Date.now()).toISOString(),
+      sourceMeta: { patch: stats.resolved_patch?.patch ?? null, patchRef: ['metatft-pool', 'metatft-stats', 'lookup'] },
     }]
   }).sort((a, b) => a.avg - b.avg)
 }
@@ -90,6 +91,7 @@ export function transformDetail(raw, comp, lookups) {
     builds: (r.builds ?? []).filter(b => validUnits.has(b.unit) && (b.buildName ?? []).every(i => validItems.has(i))),
     counters: r.counters ?? [], trends: change < -0.1 ? 'up' : change > 0.1 ? 'down' : 'steady',
     sourceUpdatedAt: new Date(raw.updated ?? Date.now()).toISOString(),
+    sourceMeta: { patchRef: ['metatft-detail', 'lookup'] },
   }
 }
 
@@ -100,7 +102,8 @@ export function transformCatalog(raw, lookups, kind) {
   const total = raw.games?.[0]?.count
   return (raw.results ?? []).filter(x => allowed.has(x[field])).flatMap(x => {
     const rates = placementStats(x.places, total)
-    return rates ? [{ [field]: x[field], ...rates }] : []
+    return rates ? [{ [field]: x[field], ...rates,
+      sourceMeta: { patch: raw.resolved_patch?.patch ?? null, patchRef: [kind === 'units' ? 'metatft-units' : 'metatft-items', 'lookup'] } }] : []
   })
 }
 
@@ -114,12 +117,268 @@ export function deriveUnitItems(details) {
   }
   const units = {}
   for (const row of [...perUnit.values()].sort((a, b) => b.count - a.count)) {
-    units[row.unit] ??= { unit: row.unit, items: [], source: 'S19 comp_details' }
+    units[row.unit] ??= { unit: row.unit, items: [], source: 'S19 comp_details',
+      sourceMeta: { patchRef: ['metatft-detail', 'lookup'] } }
     units[row.unit].items.push({ itemName: row.itemName })
     perItem.set(row.itemName, [...(perItem.get(row.itemName) ?? []), { unit: row.unit }])
   }
   return { tft_set: SET, queue_id: 'ranked', units,
-    itemNames: Object.fromEntries([...perItem].map(([id, units]) => [id, { itemName: id, units }])),
+    itemNames: Object.fromEntries([...perItem].map(([id, units]) => [id, { itemName: id, units,
+      sourceMeta: { patchRef: ['metatft-detail', 'lookup'] } }])),
     provenance: 'S19 comp_details itemNames; recommendation ordering, not independent match statistics',
   }
+}
+
+// Cross-check boundary only: the existing statistical formulae above are unchanged.
+// Each rejected aggregate/facet stays whole; never trim a bad unit from a team and
+// then represent the shortened team as complete. Report every discarded source row.
+export function filterApprovedInputs(input) {
+  const { lookup, crossCheck, detailId = 'detail' } = input
+  if (!lookup || !crossCheck || !Array.isArray(crossCheck.rows) || !Array.isArray(crossCheck.cascades)) {
+    throw new Error('LOOKUP_CROSSCHECK_INVALID: missing approved IDs/report')
+  }
+  const allowed = Object.fromEntries(['units', 'items', 'traits', 'augments'].map(table => [table,
+    new Set(crossCheck.rows.filter(r => r.table === table && r.disposition === 'accepted').map(r => r.canonicalId))]))
+  const alias = new Map((crossCheck.aliases ?? []).map(a => [a.from, a.to]))
+  const normalize = id => alias.get(id) ?? id
+  const bad = (table, ids) => ids.map(normalize).filter(id => !allowed[table].has(id)).map(id => `${table}:${String(id)}`)
+  const esc = x => String(x).replaceAll('~', '~0').replaceAll('/', '~1')
+  function reject(path, recordId, pointer, causes) {
+    crossCheck.cascades.push({ path, recordId, issue: { code: 'LOOKUP_REFERENCE_UNRESOLVED',
+      path: `${path}/data${pointer}`, recordId }, causedBy: [...new Set(causes)].sort() })
+  }
+  const tokens = (value, separator) => typeof value === 'string' ? value.split(separator).map(x => x.trim()).filter(Boolean) : []
+  const traits = (value, separator) => tokens(value, separator).map(id => id.replace(/_\d+$/, ''))
+  const output = {}
+  if (input.pool) {
+    const pool = structuredClone(input.pool), rows = pool.results?.data?.cluster_details ?? {}
+    for (const [id, row] of Object.entries(rows)) {
+      const compId = `comp_19_${pool.results.data.cluster_id}_${id}_ranked`, p = `/results/data/cluster_details/${esc(id)}`
+      const unitIds = tokens(row.units_string, ','), causes = bad('units', unitIds)
+      if (!unitIds.length || causes.length) {
+        reject('api/comps.json', compId, p, causes.length ? causes : ['units:<missing>'])
+        delete rows[id]; continue
+      }
+      row.units_string = unitIds.map(normalize).join(',')
+      for (const field of ['stars', 'stars_4']) if (Array.isArray(row[field])) row[field] = row[field].filter((v, i) => {
+        const c = bad('units', [v]); if (c.length) reject('api/comps.json', `${compId}#/${field}/${i}`, `${p}/${field}/${i}`, c)
+        return !c.length
+      }).map(normalize)
+      if (Array.isArray(row.builds)) row.builds = row.builds.filter((v, i) => {
+        const c = [...bad('units', [v.unit]), ...bad('items', v.buildName ?? [])]
+        if (c.length) reject('api/comps.json', `${compId}#/builds/${i}`, `${p}/builds/${i}`, c)
+        return !c.length
+      }).map(v => ({ ...v, unit: normalize(v.unit), ...(Array.isArray(v.buildName) ? { buildName: v.buildName.map(normalize) } : {}) }))
+      // The source is a string. Keep its actual pointer and the unfiltered token ordinal.
+      const oldTraits = typeof row.traits_string === 'string' ? row.traits_string.split(',') : []
+      row.traits_string = oldTraits.flatMap((token, i) => {
+        const v = token.trim()
+        if (!v) return []
+        const c = bad('traits', [v.replace(/_\d+$/, '')])
+        if (c.length) reject('api/comps.json', `${compId}#/traits/${i}`, `${p}/traits_string`, c)
+        return c.length ? [] : [v]
+      }).join(',')
+      if (Array.isArray(row.name)) row.name = row.name.filter((v, i) => {
+        const table = v.type === 'unit' ? 'units' : v.type === 'trait' ? 'traits' : null
+        const c = table ? bad(table, [v.name]) : []
+        if (c.length) reject('api/comps.json', `${compId}#/name/${i}`, `${p}/name/${i}`, c)
+        return !c.length
+      }).map(v => ['unit', 'trait'].includes(v.type) ? { ...v, name: normalize(v.name) } : v)
+    }
+    output.pool = pool
+  }
+  for (const kind of ['units', 'items']) if (input[kind]) {
+    const doc = structuredClone(input[kind]), field = kind === 'units' ? 'unit' : 'itemName'
+    doc.results = (doc.results ?? []).filter((row, i) => {
+      const c = bad(kind, [row[field]])
+      if (c.length) reject(`api/${kind}.json`, String(row[field]), `/results/${i}`, c)
+      return !c.length
+    }).map(row => ({ ...row, [field]: normalize(row[field]) }))
+    output[kind] = doc
+  }
+  if (input.ranking) {
+    const doc = structuredClone(input.ranking)
+    ;(doc.content?.content?.tierList ?? []).forEach((group, g) => {
+      group.content = (group.content ?? []).filter((row, i) => {
+        const c = row.type === 'augment' ? bad('augments', [row.id]) : []
+        if (c.length) reject('api/augmentRanking.json', String(row.id), `/content/content/tierList/${g}/content/${i}`, c)
+        return !c.length
+      }).map(row => row.type === 'augment' ? { ...row, id: normalize(row.id) } : row)
+    })
+    output.ranking = doc
+  }
+  if (input.detail) {
+    const doc = structuredClone(input.detail), r = doc.results ?? {}, api = `api/comps/${detailId}.json`
+    if (r.positioning?.units) for (const id of Object.keys(r.positioning.units)) {
+      const c = bad('units', [id])
+      if (c.length) { reject(api, `${detailId}#/positioning/${id}`, `/results/positioning/units/${esc(id)}`, c); delete r.positioning.units[id] }
+      else if (normalize(id) !== id) { r.positioning.units[normalize(id)] = r.positioning.units[id]; delete r.positioning.units[id] }
+    }
+    for (const [field, list] of [['options', 'units_list'], ['early_options', 'unit_list']]) {
+      for (const [level, rows] of Object.entries(r[field] ?? {})) if (Array.isArray(rows)) {
+        r[field][level] = rows.filter((row, i) => {
+          const ids = tokens(row[list], '&'), c = [...bad('units', ids),
+            ...(row.traits_list ? bad('traits', traits(row.traits_list, '&')) : [])]
+          if (!ids.length || c.length) reject(api, `${detailId}#/${field}/${level}/${i}`, `/results/${field}/${esc(level)}/${i}`, c.length ? c : ['units:<missing>'])
+          return ids.length && !c.length
+        }).map(row => ({ ...row, [list]: tokens(row[list], '&').map(normalize).join('&') }))
+      }
+    }
+    r.builds = (r.builds ?? []).filter((row, i) => {
+      const c = [...bad('units', [row.unit]), ...bad('items', row.buildName ?? [])]
+      if (c.length) reject(api, `${detailId}#/builds/${i}`, `/results/builds/${i}`, c)
+      return !c.length
+    }).map(row => ({ ...row, unit: normalize(row.unit), buildName: (row.buildName ?? []).map(normalize) }))
+    r.itemNames = (r.itemNames ?? []).filter((row, i) => {
+      const unitCauses = Array.isArray(row.units) ? bad('units', row.units.map(u => u.units)) : ['units:<missing>']
+      const c = [...bad('items', [row.itemNames]), ...unitCauses]
+      if (c.length) reject(api, `${detailId}#/item/${i}`, `/results/itemNames/${i}`, c)
+      return !c.length
+    }).map(row => ({ ...row, itemNames: normalize(row.itemNames), units: row.units.map(u => ({ ...u, units: normalize(u.units) })) }))
+    output.detail = doc
+  }
+  // OP.GG keeps its existing statistics/board algorithms. Only this shared
+  // pre-transform boundary knows the approved IDs and records exclusions.
+  if (input.opggStats) {
+    const doc = structuredClone(input.opggStats)
+    const sourceRows = doc.data
+    if (!Array.isArray(sourceRows)) throw new Error('OPGG desktop statistics schema mismatch')
+    const rows = [], indexes = new Map(), rejected = [], issues = []
+    doc.data = sourceRows.flatMap((row, index) => {
+      if (indexes.has(row.id)) throw new Error(`OPGG duplicate statistics id: ${row.id}`)
+      indexes.set(row.id, index)
+      const p = `/${index}`, recordId = `opgg_19_stats_${row.id}`
+      const ids = (row.units ?? []).map(u => u.key), causes = bad('units', ids)
+      if (!ids.length) causes.push('units:<missing>')
+      const entry = { index, id: row.id, disposition: causes.length ? 'excluded' : 'accepted' }
+      rows.push(entry)
+      if (causes.length) {
+        // reject() adds the /data parent; pass only the source row's index segment.
+        reject('api/comps.json', recordId, `/${index}`, causes)
+        rejected.push({ index, id: row.id, error: 'LOOKUP_REFERENCE_UNRESOLVED', causedBy: [...new Set(causes)].sort() })
+        return []
+      }
+      const before = crossCheck.cascades.length
+      row.units = row.units.map((unit, i) => {
+        const copy = { ...unit, key: normalize(unit.key) }
+        if (Array.isArray(unit.items)) {
+          const c = bad('items', unit.items.filter(id => id !== null))
+          if (c.length) {
+            reject('api/comps.json', `${recordId}#/units/${i}/items`, `${p}/units/${i}/items`, c)
+            delete copy.items
+          } else copy.items = unit.items.map(id => id === null ? null : normalize(id))
+        }
+        return copy
+      })
+      if (Array.isArray(row.traits)) row.traits = row.traits.filter((trait, i) => {
+        const c = bad('traits', [trait.key])
+        if (c.length) reject('api/comps.json', `${recordId}#/traits/${i}`, `${p}/traits/${i}`, c)
+        return !c.length
+      }).map(trait => ({ ...trait, key: normalize(trait.key) }))
+      for (const { issue } of crossCheck.cascades.slice(before)) {
+        issues.push({ kind: 'lookup', id: row.id, context: issue.path, reason: issue.code })
+      }
+      return [row]
+    })
+    output.opggStats = doc
+    const ledger = { total: sourceRows.length, accepted: doc.data.length, excluded: rejected.length, rows }
+    output.opggStatsLedger = ledger
+    if (input.transformStats) {
+      // Only a nonempty source exhausted by whole-row exclusions has a valid empty result.
+      // The original converter must still reject empty or oversized upstream lists.
+      if (sourceRows.length > 200) throw new Error('OPGG statistics list is empty or oversized')
+      const converted = doc.data.length || !sourceRows.length
+        ? input.transformStats(doc, lookup, input.fetchedAt)
+        : { comps: [], details: new Map(), issues: [], rejected: [], sourceUpdatedAt: null }
+      for (const failure of converted.rejected) {
+        const index = indexes.get(failure.id)
+        rows[index].disposition = 'excluded'
+        rejected.push({ ...failure, index })
+      }
+      ledger.accepted = converted.comps.length
+      ledger.excluded = rejected.length
+      if (ledger.accepted + ledger.excluded !== ledger.total) throw new Error('OPGG statistics row accounting mismatch')
+      output.opggStatsResult = { ...converted, issues: [...issues, ...converted.issues],
+        rejected: rejected.sort((a, b) => a.index - b.index), sourceMeta: { ...converted.sourceMeta, lookupRows: ledger } }
+    }
+  }
+  if (input.opggDetail) {
+    const doc = structuredClone(input.opggDetail), api = `api/comps/${detailId}.json`
+    const variants = doc.data?.guide?.finalBoard?.variants
+    if (Array.isArray(variants)) doc.data.guide.finalBoard.variants = variants.filter((row, i) => {
+      const ids = row.unitIds ?? [], c = bad('units', ids)
+      if (!ids.length || c.length) reject(api, `${detailId}#/options/${i}`, `/guide/finalBoard/variants/${i}`, c.length ? c : ['units:<missing>'])
+      return ids.length && !c.length
+    }).map(row => ({ ...row, unitIds: row.unitIds.map(normalize) }))
+    output.opggDetail = doc
+  }
+  if (input.opggBuildUp) {
+    const doc = structuredClone(input.opggBuildUp), api = `api/comps/${detailId}.json`
+    // The existing converter owns selection. Preserve all candidates and their order.
+    // An unresolved equipment list cannot be used as evidence for duplicate heroes.
+    const candidates = Array.isArray(doc.data?.buildUp) ? doc.data.buildUp : []
+    for (const board of candidates) for (const unit of board.units ?? []) {
+      unit.characterId = normalize(unit.characterId)
+      if (!Array.isArray(unit.items)) continue
+      if (bad('items', unit.items.filter(id => id !== null)).length) delete unit.items
+      else unit.items = unit.items.map(id => id === null ? null : normalize(id))
+    }
+    for (const kind of ['early', 'middle']) {
+      const rows = doc.data?.[kind]?.units
+      if (!Array.isArray(rows)) continue
+      const causes = bad('units', rows.map(u => u.characterId))
+      if (causes.length) {
+        reject(api, `${detailId}#/early_options/${kind}`, `/${kind}`, causes)
+        delete doc.data[kind]
+      } else for (const unit of rows) unit.characterId = normalize(unit.characterId)
+    }
+    output.opggBuildUp = doc
+    output.checkSelectedBoard = (detail, issues) => {
+      const { positioningLevel, positioningSampleN } = detail.sourceMeta
+      if (positioningLevel === null) return
+      // Stable ties keep the first source row. Do not reimplement the modal-level rule.
+      const index = candidates.findIndex(board => Number(board.level) === positioningLevel && (board.play ?? null) === positioningSampleN)
+      if (index < 0) throw new Error('OPGG selected board does not match its source')
+      const before = crossCheck.cascades.length, excludedObjects = new Set(), heroCauses = []
+      // reject() adds the /data parent (the served document's wrap); pass only the pointer inside it.
+      const pointer = `/buildUp/${index}`
+      for (const [i, row] of (input.opggBuildUp.data.buildUp[index].units ?? []).entries()) {
+        const id = normalize(row.characterId), object = detail.boardObjects.find(o => o.sourceId === id)
+        const causes = bad('units', [object?.metadataId ?? id])
+        if (causes.length) {
+          if (object) excludedObjects.add(id)
+          if (object?.kind === 'board-token') reject(api, `${detailId}#/boardObjects/${index}/${i}`, `${pointer}/units/${i}`, causes)
+          else heroCauses.push(...causes)
+        }
+        if (Array.isArray(row.items)) {
+          const items = bad('items', row.items.filter(item => item !== null))
+          if (items.length) reject(api, `${detailId}#/positioning/${index}/${i}/items`, `${pointer}/units/${i}/items`, items)
+        }
+      }
+      if (heroCauses.length) {
+        reject(api, `${detailId}#/positioning/${index}`, pointer, heroCauses)
+        detail.positioning = []
+        detail.positioningComplete = detail.coverage.positioning = false
+      }
+      if (excludedObjects.size) {
+        detail.boardObjects = detail.boardObjects.filter(o => !excludedObjects.has(o.sourceId))
+        detail.boardObjectsComplete = detail.coverage.boardObjects = false
+      }
+      if (crossCheck.cascades.length > before) {
+        detail.boardComplete = false
+        for (const { issue } of crossCheck.cascades.slice(before)) {
+          issues.push({ kind: 'lookup', id: detailId, context: issue.path, reason: issue.code })
+        }
+        sortCascades()
+      }
+    }
+  }
+  function sortCascades() {
+    crossCheck.cascades.sort((a, b) => {
+      for (const key of ['path', 'recordId']) if (a[key] !== b[key]) return a[key] < b[key] ? -1 : 1
+      return 0
+    })
+  }
+  sortCascades()
+  return output
 }

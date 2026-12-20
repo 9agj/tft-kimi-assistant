@@ -1,0 +1,652 @@
+{
+  "data": [
+    {
+      "id": "d8bcacc3fa4a650eefa155b38ee562b4",
+      "name": {
+        "ar_AE": "مهاجم رشيق رينيكتون",
+        "cs_CZ": "Swiftstriker Renekton",
+        "de_DE": "Schnellschläger Renekton",
+        "el_GR": "Swiftstriker Renekton",
+        "en_AU": "Swiftstriker Renekton",
+        "en_GB": "Swiftstriker Renekton",
+        "en_PH": "Swiftstriker Renekton",
+        "en_SG": "Swiftstriker Renekton",
+        "en_US": "Swiftstriker Renekton",
+        "es_AR": "Golpeveloz Renekton",
+        "es_ES": "Golpeveloz Renekton",
+        "es_MX": "Golpeveloz Renekton",
+        "fr_FR": "Attaquant Renekton",
+        "hu_HU": "Villámtámadó Renekton",
+        "it_IT": "Colpocelere Renekton",
+        "ja_JP": "早業 レネクトン",
+        "ko_KR": "신속타격대 레넥톤",
+        "pl_PL": "Napastnik Renekton",
+        "pt_BR": "Percussionista Veloz Renekton",
+        "ro_RO": "Atacant rapid Renekton",
+        "ru_RU": "Стремительный боец Ренектон",
+        "th_TH": "จู่โจมรวดเร็ว Renekton",
+        "tr_TR": "Atik Vurucu Renekton",
+        "vi_VN": "Tốc Kích Renekton",
+        "zh_CN": "迅击鼓手 雷克顿",
+        "zh_MY": "迅击鼓手 雷克顿",
+        "zh_TW": "迅捷先鋒 雷尼克頓"
+      },
+      "cost": 98,
+      "displayCost": 108,
+      "teamCode": "024243f24074003f4411442438000000TFTSet19",
+      "units": [
+        {
+          "key": "DA_Renekton19",
+          "items": [
+            "DA_InfinityEdge",
+            "DA_HandOfJustice",
+            "DA_SteraksGage"
+          ],
+          "tier": 3,
+          "cell": null,
+          "isCore": true,
+          "priority": 1,
+          "role": "carry",
+          "flex": false
+        },
+        {
+          "key": "DA_Ashe19",
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_LastWhisper",
+            "DA_RedBuff"
+          ],
+          "tier": 3,
+          "cell": null,
+          "isCore": true,
+          "priority": 2,
+          "role": "other",
+          "flex": false
+        },
+        {
+          "key": "DA_Jax19",
+          "items": [
+            "DA_Bloodthirster",
+            "DA_SpearOfShojin",
+            "DA_TitansResolve"
+          ],
+          "tier": 3,
+          "cell": null,
+          "isCore": true,
+          "priority": 3,
+          "role": "other",
+          "flex": false
+        },
+        {
+          "key": "DA_Zac19",
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_Crownguard",
+            "DA_WarmogsArmor"
+          ],
+          "tier": 2,
+          "cell": null,
+          "isCore": true,
+          "priority": 4,
+          "role": "tank",
+          "flex": false
+        },
+        {
+          "key": "DA_Galio19",
+          "items": [],
+          "tier": 2,
+          "cell": null,
+          "isCore": false,
+          "priority": null,
+          "role": "other",
+          "flex": false
+        },
+        {
+          "key": "DA_Bard19",
+          "items": [],
+          "tier": 2,
+          "cell": null,
+          "isCore": false,
+          "priority": null,
+          "role": "other",
+          "flex": false
+        },
+        {
+          "key": "DA_KSante19",
+          "items": [],
+          "tier": 2,
+          "cell": null,
+          "isCore": false,
+          "priority": null,
+          "role": "other",
+          "flex": false
+        },
+        {
+          "key": "DA_Vi19",
+          "items": [],
+          "tier": 1,
+          "cell": null,
+          "isCore": false,
+          "priority": null,
+          "role": "other",
+          "flex": true
+        }
+      ],
+      "flexUnits": [],
+      "traits": [
+        {
+          "key": "DA_Bodyguard19",
+          "style": 2,
+          "numUnits": 2
+        },
+        {
+          "key": "DA_EDM19",
+          "style": 5,
+          "numUnits": 2
+        },
+        {
+          "key": "DA_Frontman19",
+          "style": 2,
+          "numUnits": 2
+        },
+        {
+          "key": "DA_Heartsteel19",
+          "style": 2,
+          "numUnits": 1
+        },
+        {
+          "key": "DA_Jazz19",
+          "style": 2,
+          "numUnits": 2
+        },
+        {
+          "key": "DA_Juggernaut19",
+          "style": 2,
+          "numUnits": 2
+        },
+        {
+          "key": "DA_OceanSong19",
+          "style": 2,
+          "numUnits": 3
+        },
+        {
+          "key": "DA_Swiftstriker19",
+          "style": 3,
+          "numUnits": 3
+        }
+      ],
+      "badge": [
+        {
+          "key": "difficulty",
+          "value": 1
+        },
+        {
+          "key": "reroll",
+          "value": 6
+        }
+      ],
+      "early": {
+        "units": [],
+        "traits": []
+      },
+      "middle": {
+        "units": [],
+        "traits": []
+      },
+      "cluster": {
+        "deckKey": "DA_Swiftstriker19||레넥톤|DA_Ashe19,DA_Bard19,DA_Galio19,DA_Jax19,DA_KSante19,DA_Renekton19,DA_Zac19|rr|as",
+        "memberDeckCount": 1,
+        "servedRank": 28,
+        "displayOrder": 1,
+        "tier": {
+          "number": 1,
+          "label": "1",
+          "name": "OP Tier 1 · 조건부 경합취약",
+          "color": "#ff4655",
+          "score": 79.73143273787637,
+          "flags": [
+            "조건부",
+            "경합취약"
+          ],
+          "flagCodes": [
+            "conditional",
+            "contestFragile"
+          ],
+          "smallSample": false
+        },
+        "identity": "신속타격대",
+        "identityId": "DA_Swiftstriker19",
+        "displayCarry": "레넥톤",
+        "displayCarryUnitIds": [
+          "DA_Renekton19"
+        ],
+        "playstyle": "1-2코 리롤/8렙",
+        "playstyleCode": {
+          "kind": "reroll",
+          "costBand": "1-2",
+          "maxLevel": 8,
+          "minLevel": 8
+        },
+        "modalLevel": 8,
+        "isReroll": true,
+        "rerollType": "1-2코 리롤/8렙",
+        "rerollTypeCode": {
+          "kind": "reroll",
+          "costBand": "1-2",
+          "maxLevel": 8,
+          "minLevel": 8
+        },
+        "tempoLevel": null,
+        "rerollPeakLevel": 6,
+        "rerollFallbackLevel": 6,
+        "finalBoardAvailable": true,
+        "emblemRequired": false,
+        "requiredEmblem": null,
+        "heroAugment": {
+          "augmentId": "DA_Renekton19_HeroAugment",
+          "anchorUnitIds": [
+            "DA_Renekton19"
+          ]
+        },
+        "productDeckId": "da_swiftstriker19-da_ashe19-da_bard19-da_galio19-da_jax19-da_ksante19--0be3a993b3"
+      },
+      "stat": {
+        "originHash": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "labelNumber": 1,
+        "opTier": "OP",
+        "opScore": 4.21,
+        "representative": true,
+        "smallSample": false,
+        "deck": {
+          "totalCount": 3006821,
+          "compsCount": 15308,
+          "avgPlacement": 3.79,
+          "winCount": 1596,
+          "top4Count": 10061,
+          "winRate": 0.1043,
+          "top4Rate": 0.6572,
+          "pickRate": 0.00509109122225766
+        },
+        "label": {
+          "totalCount": 3006821,
+          "compsCount": 15308,
+          "avgPlacement": 3.79,
+          "winCount": 1596,
+          "top4Count": 10061,
+          "winRate": 0.1043,
+          "top4Rate": 0.6572,
+          "pickRate": 0.00509109122225766
+        }
+      }
+    },
+    {
+      "id": "87233e6359a3ceeb8fc7b331f4bb05d9",
+      "name": {
+        "ar_AE": "أيونيك سبارك آني",
+        "cs_CZ": "Ionic Spark Annie",
+        "de_DE": "Ionic Spark Annie",
+        "el_GR": "Ionic Spark Annie",
+        "en_AU": "Ionic Spark Annie",
+        "en_GB": "Ionic Spark Annie",
+        "en_PH": "Ionic Spark Annie",
+        "en_SG": "Ionic Spark Annie",
+        "en_US": "Ionic Spark Annie",
+        "es_AR": "Ionic Spark Annie",
+        "es_ES": "Ionic Spark Annie",
+        "es_MX": "Ionic Spark Annie",
+        "fr_FR": "Ionic Spark Annie",
+        "hu_HU": "Ionos szikra Annie",
+        "it_IT": "Ionic Spark Annie",
+        "ja_JP": "Ionic Spark アニー",
+        "ko_KR": "Ionic Spark 애니",
+        "pl_PL": "Ionic Spark Annie",
+        "pt_BR": "Ionic Spark Annie",
+        "ro_RO": "Ionic Spark Annie",
+        "ru_RU": "Ionic Spark Энни",
+        "th_TH": "Ionic Spark Annie",
+        "tr_TR": "Ionic Spark Annie",
+        "vi_VN": "Ionic Spark Annie",
+        "zh_CN": "离子火花 安妮",
+        "zh_MY": "离子火花 安妮",
+        "zh_TW": "Ionic Spark 安妮"
+      },
+      "cost": 92,
+      "displayCost": 102,
+      "teamCode": "023fd3f04174334114293f3404000000TFTSet19",
+      "units": [
+        {
+          "key": "DA_Annie19",
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_StrikersFlail"
+          ],
+          "tier": 3,
+          "cell": null,
+          "isCore": true,
+          "priority": 1,
+          "role": "carry",
+          "flex": false
+        },
+        {
+          "key": "DA_Tibbers19",
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage"
+          ],
+          "tier": 3,
+          "cell": null,
+          "isCore": true,
+          "priority": 2,
+          "role": "tank",
+          "flex": false
+        },
+        {
+          "key": "DA_Gwen19",
+          "items": [
+            "DA_VoidStaff",
+            "DA_Morellonomicon",
+            "DA_JeweledGauntlet"
+          ],
+          "tier": 1,
+          "cell": null,
+          "isCore": false,
+          "priority": null,
+          "role": "cap",
+          "flex": false
+        },
+        {
+          "key": "DA_Shyvana19",
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_ProtectorsVow"
+          ],
+          "tier": 2,
+          "cell": null,
+          "isCore": false,
+          "priority": null,
+          "role": "other",
+          "flex": false
+        },
+        {
+          "key": "DA_Aurora19",
+          "items": [],
+          "tier": 2,
+          "cell": null,
+          "isCore": false,
+          "priority": null,
+          "role": "other",
+          "flex": false
+        },
+        {
+          "key": "DA_KSante19",
+          "items": [],
+          "tier": 2,
+          "cell": null,
+          "isCore": false,
+          "priority": null,
+          "role": "other",
+          "flex": false
+        },
+        {
+          "key": "DA_Lux19",
+          "items": [],
+          "tier": 2,
+          "cell": null,
+          "isCore": false,
+          "priority": null,
+          "role": "other",
+          "flex": false
+        },
+        {
+          "key": "DA_Elise19",
+          "items": [],
+          "tier": 2,
+          "cell": null,
+          "isCore": false,
+          "priority": null,
+          "role": "other",
+          "flex": false
+        }
+      ],
+      "flexUnits": [],
+      "traits": [
+        {
+          "key": "DA_Bodyguard19",
+          "style": 2,
+          "numUnits": 2
+        },
+        {
+          "key": "DA_Frontman19",
+          "style": 2,
+          "numUnits": 2
+        },
+        {
+          "key": "DA_Gwen19_UniqueTrait",
+          "style": 4,
+          "numUnits": 1
+        },
+        {
+          "key": "DA_Heartsteel19",
+          "style": 2,
+          "numUnits": 1
+        },
+        {
+          "key": "DA_IonicSpark19",
+          "style": 5,
+          "numUnits": 7
+        }
+      ],
+      "badge": [
+        {
+          "key": "difficulty",
+          "value": 1
+        },
+        {
+          "key": "reroll",
+          "value": 6
+        }
+      ],
+      "early": {
+        "units": [],
+        "traits": []
+      },
+      "middle": {
+        "units": [],
+        "traits": []
+      },
+      "cluster": {
+        "deckKey": "DA_IonicSpark19||애니|DA_Annie19,DA_Aurora19,DA_Elise19,DA_Gwen19,DA_KSante19,DA_Lux19,DA_Shyvana19,DA_Tibbers19|rr|as",
+        "memberDeckCount": 2,
+        "servedRank": 26,
+        "displayOrder": 4,
+        "tier": {
+          "number": 1,
+          "label": "1",
+          "name": "OP Tier 1 · 조건부",
+          "color": "#ff4655",
+          "score": 76.4600259037486,
+          "flags": [
+            "조건부"
+          ],
+          "flagCodes": [
+            "conditional"
+          ],
+          "smallSample": false
+        },
+        "identity": "Ionic Spark",
+        "identityId": "DA_IonicSpark19",
+        "displayCarry": "애니",
+        "displayCarryUnitIds": [
+          "DA_Annie19"
+        ],
+        "playstyle": "1-2코 리롤/8렙",
+        "playstyleCode": {
+          "kind": "reroll",
+          "costBand": "1-2",
+          "maxLevel": 8,
+          "minLevel": 8
+        },
+        "modalLevel": 8,
+        "isReroll": true,
+        "rerollType": "1-2코 리롤/8렙",
+        "rerollTypeCode": {
+          "kind": "reroll",
+          "costBand": "1-2",
+          "maxLevel": 8,
+          "minLevel": 8
+        },
+        "tempoLevel": null,
+        "rerollPeakLevel": 6,
+        "rerollFallbackLevel": 6,
+        "finalBoardAvailable": true,
+        "emblemRequired": false,
+        "requiredEmblem": null,
+        "heroAugment": {
+          "augmentId": "DA_Annie19_HeroAugment",
+          "anchorUnitIds": [
+            "DA_Annie19"
+          ]
+        },
+        "productDeckId": "da_ionicspark19-da_annie19-da_aurora19-da_elise19-da_gwen19-da_ksante1-6c49bf6bde"
+      },
+      "stat": {
+        "originHash": "87233e6359a3ceeb8fc7b331f4bb05d9",
+        "labelNumber": 4,
+        "opTier": "OP",
+        "opScore": 4.07,
+        "representative": true,
+        "smallSample": false,
+        "deck": {
+          "totalCount": 3006821,
+          "compsCount": 12430,
+          "avgPlacement": 3.85,
+          "winCount": 1120,
+          "top4Count": 8127,
+          "winRate": 0.0901,
+          "top4Rate": 0.6538,
+          "pickRate": 0.004133934145065503
+        },
+        "label": {
+          "totalCount": 3006821,
+          "compsCount": 17363,
+          "avgPlacement": 3.93,
+          "winCount": 1491,
+          "top4Count": 11038,
+          "winRate": 0.0859,
+          "top4Rate": 0.6357,
+          "pickRate": 0.005774537293706542
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "gameStatCounts": 3006821,
+    "gameStatDateTime": "2026-12-04T16:39:11.029Z",
+    "sources": {
+      "tier1": {
+        "windowFrom": "2026-12-03T00:43:33.000Z",
+        "windowTo": "2026-12-04T13:00:00.000Z",
+        "boards": 3006821,
+        "assigned": 2725929
+      },
+      "tail": null,
+      "computedAt": "2026-12-04T16:39:11.029Z"
+    },
+    "generation": {
+      "artifactVersion": "set19-v27",
+      "runId": "20261204T134327Z",
+      "set": 19,
+      "patch": "19.1b",
+      "productSnapshotId": "product.ad29256f97d6ad8f6942a51ba1b7e558b7ab1c607008c2d0b11043b4c636ab69",
+      "productGuideSnapshotId": "productguide.27a5528b37dc410c17470a44df904da3b910f2e605a425192c4c699e54201062",
+      "servedN": 50,
+      "generatedAt": "2026-12-04T13:43:29.115Z",
+      "importedAt": "2026-12-04T14:24:37.101Z",
+      "population": {
+        "scope": "ranked-all",
+        "tiers": null,
+        "phase": "set-start"
+      },
+      "archived": false
+    },
+    "patchStatus": {
+      "current": "19.1b",
+      "newPatchAnalyzing": false
+    },
+    "tierPolicy": "avg_placement",
+    "archives": [
+      {
+        "set": 18,
+        "patch": "18.7",
+        "artifactVersion": "set18-v98",
+        "runId": "20261201T231545Z"
+      }
+    ],
+    "active": {
+      "set": 19,
+      "patch": "19.1b",
+      "artifactVersion": "set19-v27",
+      "runId": "20261204T134327Z"
+    },
+    "statsSource": "tier1",
+    "slice": {
+      "applied": true,
+      "reason": null,
+      "requested": {
+        "region": "global",
+        "tier": null,
+        "window": 72
+      },
+      "used": {
+        "region": null,
+        "tiers": null,
+        "mode": "hours",
+        "windowHours": 72,
+        "from": "2026-12-01T13:00:00.000Z",
+        "to": "2026-12-04T13:00:00.000Z",
+        "dates": [
+          "2026-12-04",
+          "2026-12-03"
+        ],
+        "totalCount": 3006821
+      },
+      "droppedTiers": []
+    },
+    "availableFilters": {
+      "regions": [
+        "global",
+        "br",
+        "eune",
+        "euw",
+        "jp",
+        "kr",
+        "lan",
+        "las",
+        "me",
+        "na",
+        "oce",
+        "ru",
+        "sg",
+        "tr",
+        "tw",
+        "vn"
+      ],
+      "tiers": [
+        "MASTER",
+        "DIAMOND",
+        "EMERALD",
+        "PLATINUM",
+        "GOLD",
+        "SILVER",
+        "UNRANKED"
+      ],
+      "dates": [
+        "2026-12-04",
+        "2026-12-03"
+      ]
+    }
+  }
+}

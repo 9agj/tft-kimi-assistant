@@ -1,137 +1,47 @@
-import type { Build, CompDetail } from 'types'
-import { find } from 'lodash-es'
+import type { ReactNode } from 'react'
+import type { Build, Comp, CompDetail } from 'types'
 import { memo, useMemo, useState } from 'react'
-import { CopyButton, Trait } from '@/components'
-import { useUnitsUtils } from '@/hooks'
+import { MetricValue, StatePanel, Trait } from '@/components'
 import { useGlobalStore } from '@/store/globalStore'
-import { FormationCell } from './FormationCell'
-import { COLS, getRowCol, ROWS } from './helpers'
-import { LevelIndicator } from './LevelIndicator'
+import { sourceLabel, unitAppearance } from '@/utils/presentation'
+import { countCompTraits } from '@/utils/traitCounts'
+import { hasPosition, rosterEntries } from '../../detailModel'
+import { BoardObjectsDetails, FormationBoard } from './FormationBoard'
 
 export interface OverviewTabProps {
   data: CompDetail
   builds?: Build[]
   traits?: string[]
   units?: string[]
+  stars?: string[]
+  stars4?: string[]
+  unitInstances?: Comp['unitInstances']
+  source?: string
+  positionLabel?: string
+  metrics?: ReactNode
 }
 
-export const OverviewTab = memo(({ data, builds, traits, units }: OverviewTabProps) => {
+export const OverviewTab = memo(({ data, builds = [], traits = [], units = [], stars = [], stars4 = [], unitInstances, source, positionLabel, metrics }: OverviewTabProps) => {
   const unitsById = useGlobalStore(s => s.lookupsIndex.unitsById)
   const traitsById = useGlobalStore(s => s.lookupsIndex.traitsById)
-  const [hoveredTrait, setHoveredTrait] = useState<string | null>(null)
-  const { generateCompCode } = useUnitsUtils()
-
-  const positioning = useMemo(() => data?.positioning || [], [data])
-
-  const compCode = useMemo(() => {
-    if (units?.length) return generateCompCode(units)
-    if (!positioning || positioning.length === 0)
-      return ''
-
-    const unitIds: string[] = []
-    positioning.forEach((pos) => {
-      if (pos.unit && !unitIds.includes(pos.unit)) {
-        unitIds.push(pos.unit)
-      }
-    })
-
-    if (unitIds.length === 0)
-      return ''
-
-    return generateCompCode(unitIds)
-  }, [units, positioning, generateCompCode])
-
-  const board = useMemo(() => {
-    const grid: Array<Array<typeof positioning[0] | null>> = Array.from(
-      { length: ROWS },
-      () => Array.from({ length: COLS }, () => null),
-    )
-
-    positioning.forEach((position) => {
-      if (!position.position)
-        return
-      const { row, col } = getRowCol(position.position)
-      if (row >= 0 && row < ROWS && col >= 0 && col < COLS) {
-        grid[row]![col] = position
-      }
-    })
-
-    return grid
-  }, [positioning])
-
-  return (
-    <div className="flex flex-col items-center justify-center h-full w-full p-1 sm:p-4 gap-1">
-      {units && positioning.length < units.length && <p className="kimi-empty-note">源站尚缺 {units.filter(id => !positioning.some(p => p.unit === id)).map(id => unitsById[id]?.name || id).join('、')} 的站位，保留空缺。</p>}
-      {data?.final_level && data.final_level.length > 0 && (
-        <div className="flex items-center justify-between w-full max-w-xl px-2">
-          <LevelIndicator levels={data.final_level} />
-          {compCode && (
-            <CopyButton
-              text={compCode}
-              label="代码"
-              className="rounded bg-white/5 px-2 py-1 text-[11px] text-zinc-300 hover:bg-white/10"
-              iconClassName="size-3.5"
-            />
-          )}
-        </div>
-      )}
-      <p className="kimi-catalog-note">实战常见站位 · 上方为前排，下方为后排</p>
-      <div className="flex items-center justify-center">
-        <div className="p-1 sm:p-5">
-          <div className="flex flex-col gap-1 sm:gap-2">
-            {board.map((row, rowIndex) => (
-              <div
-                key={rowIndex}
-                className="flex gap-1 sm:gap-2"
-                style={{
-                  marginLeft: rowIndex % 2 === 1 ? 'calc(min(4.25vw, 2rem))' : '0',
-                }}
-              >
-                {row.map((position, colIndex) => {
-                  const unitId = position?.unit || ''
-                  const unitMeta = unitsById[unitId]
-                  const hoveredTraitName = hoveredTrait ? traitsById[hoveredTrait]?.name : undefined
-                  const hasTrait = hoveredTraitName ? unitMeta?.traits?.includes(hoveredTraitName) : false
-                  const isHighlighted = !!hoveredTrait && !!position?.unit && !!hasTrait
-                  const isDimmed = !!hoveredTrait && !!position?.unit && !hasTrait
-                  return (
-                    <FormationCell
-                      key={`${rowIndex}-${colIndex}`}
-                      champion={position?.unit}
-                      items={find(builds || [], { unit: position?.unit })?.buildName || []}
-                      isHighlighted={isHighlighted}
-                      isDimmed={isDimmed}
-                    />
-                  )
-                })}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {traits && traits?.length > 0 && (
-        <div className="w-full px-2">
-          <div className="flex flex-wrap gap-0.5 sm:gap-2 items-center justify-center">
-            {traits?.map(traitId => (
-              <div
-                key={traitId}
-                onMouseEnter={() => {
-                  const parts = traitId.split('_')
-                  const last = parts[parts.length - 1]
-                  const apiName = /^\d+$/.test(last ?? '') ? parts.slice(0, -1).join('_') : traitId
-                  setHoveredTrait(apiName)
-                }}
-                onMouseLeave={() => setHoveredTrait(null)}
-              >
-                <Trait id={traitId} variant="with-label" />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  )
+  const [highlightedTrait, setHighlightedTrait] = useState<string | null>(null)
+  const roster = useMemo(() => rosterEntries(units.length ? units : (data.positioning ?? []).flatMap(entry => entry.unit ? [entry.unit] : []), builds, data.positioning, unitInstances), [units, builds, data.positioning, unitInstances])
+  const countedTraits = useMemo(() => countCompTraits(units, traits, unitsById, traitsById), [units, traits, unitsById, traitsById])
+  const placed = roster.filter(entry => hasPosition(entry.position?.position))
+  const missing = roster.filter(entry => !hasPosition(entry.position?.position))
+  const hasBoard = placed.length > 0 || !!data.boardObjects?.some(object => hasPosition(object.position))
+  const objectProps = { objects: data.boardObjects, complete: data.boardObjectsComplete, boardComplete: data.boardComplete, coverage: data.coverage, missingFields: data.missingFields }
+  const highlightedName = highlightedTrait ? traitsById[highlightedTrait]?.name : undefined
+  const sourceName = sourceLabel(source || data.source)
+  return <div className="km-overview">
+    <section className="km-details-section"><header className="km-section-heading"><h2>阵容站位</h2><span>{positionLabel || sourceName}</span></header>
+      {hasBoard ? <FormationBoard {...objectProps} entries={roster.map(entry => ({ unit: entry.unit, ordinal: entry.ordinal, position: entry.position?.position, ...unitAppearance({ units, builds, unitInstances, source: source || data.source, stars, stars_4: stars4 }, entry.unit, entry.ordinal) }))} highlighted={highlightedName ? unit => !!unitsById[unit]?.traits?.includes(highlightedName) : undefined} /> : <div data-testid="details-position-missing"><StatePanel kind="partial" title="暂无站位数据" description={`${sourceName} 暂未提供可核对的棋盘格；英雄与出装仍可在对应页签查看。`} /></div>}
+      {!hasBoard && <BoardObjectsDetails {...objectProps} />}
+      {hasBoard && !!missing.length && <p className="km-details-note" data-testid="details-position-missing">暂缺以下英雄站位：{missing.map(entry => `${unitsById[entry.unit]?.name || entry.unit}${roster.filter(other => other.unit === entry.unit).length > 1 ? `（副本${entry.occurrence + 1}）` : ''}`).join('、')}。棋盘保留空格。</p>}
+    </section>
+    {metrics}
+    <section className="km-details-section"><header className="km-section-heading"><h2>羁绊构成</h2><span>点选高亮对应英雄</span></header>{countedTraits.length ? <div className="km-details-traits">{countedTraits.map(trait => <button type="button" key={trait.id} className="km-details-trait" aria-pressed={highlightedTrait === trait.id} onClick={() => setHighlightedTrait(value => value === trait.id ? null : trait.id)}><Trait id={traits.find(raw => raw === trait.id || raw.startsWith(`${trait.id}_`)) || trait.id} variant="with-label" showTooltip={false} /><span>{trait.count}名</span>{trait.sourceThreshold && <span className="km-details-note">含源站加成</span>}</button>)}</div> : <p className="km-details-note">当前来源暂缺可核对的羁绊记录。</p>}</section>
+    {!!data.final_level?.length && <section className="km-details-section"><header className="km-section-heading"><h2>成型人口</h2><span>来源样本分布</span></header><div className="km-level-grid">{data.final_level.map((level, index) => <div className="km-level-stat" key={`${level.level}-${index}`}><strong>{level.level ?? '—'} 人口</strong><MetricValue value={level.avg} format="rank" label="平均排名" /><MetricValue value={level.count} format="count" label="样本量" /></div>)}</div></section>}
+  </div>
 })
-
 OverviewTab.displayName = 'OverviewTab'

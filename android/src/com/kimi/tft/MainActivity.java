@@ -20,13 +20,13 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
         if (saved != null) { pendingComp = saved.getString("pendingComp"); pendingTitle = saved.getString("pendingTitle"); }
-        getWindow().setStatusBarColor(Color.rgb(17, 23, 34));
-        getWindow().setNavigationBarColor(Color.rgb(22, 32, 49));
+        getWindow().setStatusBarColor(Color.rgb(16, 24, 22));
+        getWindow().setNavigationBarColor(Color.rgb(16, 24, 22));
         getWindow().getDecorView().setSystemUiVisibility(0);
         try {
             runtime = AppRuntime.get(this);
             web = new WebView(this);
-            web.setBackgroundColor(Color.rgb(17, 23, 34));
+            web.setBackgroundColor(Color.rgb(16, 24, 22));
             WebSettings settings = web.getSettings();
             settings.setJavaScriptEnabled(true);
             settings.setDomStorageEnabled(true);
@@ -57,6 +57,14 @@ public final class MainActivity extends Activity {
             web.addJavascriptInterface(new Bridge(), "Kimi");
             setContentView(web);
             web.loadUrl(runtime.baseUrl());
+            // 资格复算在 worker 线程完成后重载一次：加载中/已拒绝/可用三态由页面按 status 呈现。
+            runtime.data.whenReady(new Runnable() {
+                @Override public void run() {
+                    runOnUiThread(new Runnable() {
+                        @Override public void run() { if (web != null) web.reload(); }
+                    });
+                }
+            });
             UpdateCheck.check(this);
         } catch (Exception e) {
             android.widget.TextView error = new android.widget.TextView(this);
@@ -81,7 +89,15 @@ public final class MainActivity extends Activity {
     }
 
     private void showOverlay(String compId, String title) {
-        if (compId == null || !compId.matches("comp_19_[0-9]+_[0-9]+_(pbe|ranked)")) return;
+        if (!CompIds.isValid(compId)) {
+            Toast.makeText(this, "阵容 ID 无效", Toast.LENGTH_LONG).show();
+            return;
+        }
+        String blocked = runtime == null ? "数据尚未初始化，请稍后重试" : runtime.data.compGateReason(compId);
+        if (blocked != null) {
+            Toast.makeText(this, blocked, Toast.LENGTH_LONG).show();
+            return;
+        }
         if (!Settings.canDrawOverlays(this)) {
             pendingComp = compId;
             pendingTitle = title;
@@ -125,7 +141,7 @@ public final class MainActivity extends Activity {
 
     @Override public void onBackPressed() {
         if (web == null) { super.onBackPressed(); return; }
-        web.evaluateJavascript("(()=>{const b=document.querySelector('[aria-label=\"返回阵容\"],[aria-label=\"关闭设置\"]');if(b){b.click();return true}return false})()", result -> {
+        web.evaluateJavascript(BackNavigation.SCRIPT, result -> {
             if (!"true".equals(result)) moveTaskToBack(true);
         });
     }

@@ -1,153 +1,55 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { LookupsUnit } from 'types'
-import { memo, useMemo } from 'react'
-
+import { memo } from 'react'
 import { cn } from 'utils'
 import { useGlobalStore } from '@/store/globalStore'
+import { STAR_PATH } from '@/utils/presentation'
 import { getChampionCostColor } from '@/utils/styles'
+import AssetImage from '../common/AssetImage'
 import { WithTooltip } from '../common/WithTooltip'
 import { Item } from './Item'
 
-const genIcon = (id: string) => new URL(`./cdn/file/metatft/champions/${id.toLowerCase().trim()}.png`, document.baseURI).href
-
 interface ChampionProps {
   id: string
-  /** 是否显示工具提示 */
   showTooltip?: boolean
-  /** 额外的样式类 */
   className?: string
-  /** 额外的样式 */
-  style?: React.CSSProperties
-  /** 装备列表（可选，用于显示英雄携带的装备） */
+  style?: CSSProperties
   items?: string[]
-  /** 是否显示英雄名称（开启后无 hover 效果） */
   showName?: boolean
-  /** 英雄名称样式类 */
   nameClassName?: string
-  /** 装备样式类 */
   itemClassName?: string
-  /** 包装类 */
   wrapperClassName?: string
-  /** 额外的渲染内容 */
   renderExtra?: (unit: LookupsUnit) => ReactNode
-  /** 星级标记：3 星或 4 星，在头像顶部展示一张星级图片 */
-  starTier?: 3 | 4
+  starTier?: 1 | 2 | 3 | 4
+  /** 源站全队序号；排序之后仍维持原身份 */
+  unitOrdinal?: number
+}
+/** 头像与棋盘只裁脸图，星装始终在同框下沿，名称由原 Item 和星组提供。 */
+export function PortraitRows({ starTier, items, showTooltip = false, itemClassName, board }: Pick<ChampionProps, 'starTier' | 'items' | 'showTooltip' | 'itemClassName'> & { board?: boolean }) {
+  return <>
+    {starTier && <span className={board ? 'km-board-stars' : 'km-champion-stars'} role="img" aria-label={`${starTier}星`}>
+      {Array.from({ length: starTier }, (_, index) => <svg key={index} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d={STAR_PATH} /></svg>)}
+    </span>}
+    {!!items?.length && <span className={board ? 'km-board-items' : 'km-champion-items'}>
+      {items.slice(0, 3).map((item, index) => <Item key={`${item}-${index}`} id={item} className={cn(board ? 'km-board-item' : 'km-carried-item', itemClassName)} showTooltip={showTooltip} />)}
+    </span>}
+  </>
 }
 
-export const Champion = memo(({
-  id,
-  showTooltip = false,
-  className = '',
-  style,
-  items,
-  showName = false,
-  wrapperClassName,
-  nameClassName,
-  itemClassName,
-  renderExtra,
-  starTier,
-}: ChampionProps) => {
-  const unitsById = useGlobalStore(s => s.lookupsIndex.unitsById)
-
-  const champion = useMemo(() => {
-    return unitsById[id]
-  }, [unitsById, id])
-
-  if (!champion) {
-    return null
-  }
-
-  const costColors = getChampionCostColor(champion.cost || 1)
-
-  const shouldShowTooltip = showTooltip && !showName
-
-  const championElement = (
-    <div
-      className={cn(
-        'relative rounded border-2 bg-black/40 transition-all',
-        costColors.border,
-        showName ? '' : 'hover:shadow-lg cursor-pointer',
-        className,
-      )}
-      style={style}
-    >
-      <img
-        src={genIcon(id)}
-        alt={champion.name}
-        className="h-full w-full object-cover"
-        loading="lazy"
-        draggable={false}
-      />
-
-      {/* 星级标记：在头像顶部居中显示一张小图 */}
-      {starTier && (
-        <img
-          src={new URL(`./cdn/file/metatft/tiers/${starTier}.png`, document.baseURI).href}
-          alt={`${starTier}星`}
-          className="pointer-events-none absolute -top-1.5 left-1/2 w-[90%] h-auto -translate-x-1/2"
-          loading="lazy"
-          draggable={false}
-        />
-      )}
-    </div>
-  )
-
-  const championWithTooltip = (
-    <>
-      <WithTooltip
-        show={shouldShowTooltip}
-        content={(
-          <div className="space-y-1">
-            <span className="font-semibold">{champion.name}</span>
-          </div>
-        )}
-      >
-        {championElement}
-      </WithTooltip>
-      {showName && (
-        <div className={cn('absolute -bottom-3 sm:-bottom-4 left-1/2 -translate-x-1/2 z-10 text-[7px] sm:text-[9px]', nameClassName)}>
-          <div
-            className="text-white whitespace-nowrap"
-            style={{
-              textShadow: '-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000',
-            }}
-          >
-            {champion.name}
-          </div>
-        </div>
-      )}
-    </>
-
-  )
-
-  if (!items || items.length === 0) {
-    return (
-      <div className={cn('flex relative items-center justify-center', wrapperClassName)}>
-        {championWithTooltip}
-        {renderExtra?.(champion)}
+export const Champion = memo(({ id, showTooltip = false, className = '', style, items, showName = false, wrapperClassName, nameClassName, itemClassName, renderExtra, starTier, unitOrdinal }: ChampionProps) => {
+  const champion = useGlobalStore(s => s.lookupsIndex.unitsById[id])
+  const name = champion?.name || id || '未知英雄'
+  const colors = getChampionCostColor(champion?.cost || 1)
+  const src = champion ? new URL(`./cdn/file/metatft/champions/${id.toLowerCase().trim()}.png`, document.baseURI).href : undefined
+  return <div className={cn('km-champion', showName && 'km-champion-named', wrapperClassName)} data-unit-id={id} data-unit-ordinal={unitOrdinal} data-unit-stars={starTier} data-item-count={items?.length ?? 0}>
+    <WithTooltip show={showTooltip && !showName} content={<span>{name}</span>}>
+      <div className={cn('km-champion-portrait size-11 border-2', colors.border, className)} data-instance={unitOrdinal != null || undefined} data-stars={starTier} data-equipped={!!items?.length || undefined} style={style}>
+        <span className="km-champion-face"><AssetImage src={src} alt={name} className="km-champion-image" /></span>
+        <PortraitRows starTier={starTier} items={items} showTooltip={showTooltip} itemClassName={itemClassName} />
       </div>
-    )
-  }
-
-  return (
-    <div className={cn('relative', wrapperClassName)}>
-      <div className="relative w-full h-full">
-        {championWithTooltip}
-        <div className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 flex">
-          {items.slice(0, 3).map((item, index) => (
-            <Item
-              className={cn('sm:size-3.5 size-2.5', itemClassName)}
-              id={item}
-              key={`${item}-${index}`}
-              showTooltip={showTooltip}
-            />
-          ))}
-        </div>
-      </div>
-
-      {renderExtra?.(champion)}
-    </div>
-  )
+    </WithTooltip>
+    {showName && <span className={cn('km-champion-name', nameClassName)}>{name}</span>}
+    {champion && renderExtra?.(champion)}
+  </div>
 })
-
 Champion.displayName = 'Champion'

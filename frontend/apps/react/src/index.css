@@ -31,8 +31,10 @@ body::-webkit-scrollbar {
   -webkit-app-region: no-drag;
 }
 
-* {
-  user-select: none;
+button, nav, .drag { user-select: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
 /* 骨架屏 shimmer 动画 - 更明显的加载效果 */

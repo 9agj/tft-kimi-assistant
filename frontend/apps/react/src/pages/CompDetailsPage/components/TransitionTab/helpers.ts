@@ -23,8 +23,8 @@ function getMaxCostForLevel(level: number): number {
 
 interface ParsedBuild {
   units: string[]
-  count: number
-  avg: number
+  count?: number
+  avg?: number
 }
 
 export interface LevelBuilds {
@@ -54,13 +54,13 @@ export function parseOptions(
   return Object.entries(options)
     .map(([level, opts]) => {
       const builds = opts
-        .filter(opt => opt.unit_list && opt.count)
+        .filter(opt => parseUnitList(opt.unit_list).length > 0)
         .map(opt => ({
           units: sortUnitsByCost(parseUnitList(opt.unit_list)),
-          count: opt.count ?? 0,
-          avg: opt.avg ?? 4.5,
+          count: opt.count,
+          avg: opt.avg,
         }))
-        .sort((a, b) => b.count - a.count)
+        .sort((a, b) => (b.count ?? -1) - (a.count ?? -1))
 
       return { level, builds }
     })
@@ -83,8 +83,9 @@ export function analyzeTransitions(
 
     let totalGames = 0
     for (const build of levelBuild.builds) {
+      if (typeof build.count !== 'number' || !Number.isFinite(build.count) || build.count <= 0) continue
       totalGames += build.count
-      for (const unit of build.units) {
+      for (const unit of new Set(build.units)) {
         const cost = getUnitCost(unit)
         if (cost <= maxCost) {
           unitStats.set(unit, (unitStats.get(unit) ?? 0) + build.count)

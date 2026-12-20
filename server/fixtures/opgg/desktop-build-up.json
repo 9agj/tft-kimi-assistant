@@ -1,0 +1,9033 @@
+{
+  "data": {
+    "buildUp": [
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "2e0282cccacca65c0e3af542c819ef73",
+        "level": "4",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 18,
+        "win": 9,
+        "lose": 9
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "6ea58b07f6e812af94a3ec06367ab1b7",
+        "level": "4",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 16,
+        "win": 7,
+        "lose": 9
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "39713c544ccc79354820eae391c53a4e",
+        "level": "4",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zoe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Arcanist19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 15,
+        "win": 6,
+        "lose": 9
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "a486fec18dc1e8bdef664001a466b0f3",
+        "level": "4",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zoe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Arcanist19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 15,
+        "win": 4,
+        "lose": 10
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "782fcc81dbe893a565832ce705ef70a2",
+        "level": "4",
+        "units": [
+          {
+            "characterId": "DA_Sett19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 14,
+        "win": 8,
+        "lose": 4
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "41de291e01ccdc18de8e30a8c272a5a6",
+        "level": "4",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zoe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 4
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Arcanist19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 12,
+        "win": 7,
+        "lose": 4
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "629781d6978e6bb80032683e2618d617",
+        "level": "4",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zoe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Arcanist19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 12,
+        "win": 4,
+        "lose": 7
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "c26ff82da40ef9ff7e5ae6fdeb16db92",
+        "level": "4",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zoe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Arcanist19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 12,
+        "win": 4,
+        "lose": 7
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "c4a5766b240d00f2c6d0723df827770e",
+        "level": "4",
+        "units": [
+          {
+            "characterId": "DA_Elise19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zoe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_IonicSpark19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Arcanist19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 12,
+        "win": 7,
+        "lose": 5
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "1fefa731be9bb7e0bd75a144bd712bad",
+        "level": "4",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 11,
+        "win": 5,
+        "lose": 5
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "28b386018682d66ec638273e3edbe38b",
+        "level": "5",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 17,
+        "win": 10,
+        "lose": 7
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "5a0081e76f0e296d3fbd10de34249e8c",
+        "level": "5",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 17,
+        "win": 17,
+        "lose": 0
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "2730d8cafc2817a410b18c00aefac47f",
+        "level": "5",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 16,
+        "win": 9,
+        "lose": 7
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "44e44ad699f468bf6800fd81a5313885",
+        "level": "5",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 16,
+        "win": 11,
+        "lose": 4
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "6efdbe1e003cae3270fee4e8d92898f4",
+        "level": "5",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 16,
+        "win": 13,
+        "lose": 3
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "704b6b0f8b3f38e1776a1a8b6df55bb6",
+        "level": "5",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 15,
+        "win": 13,
+        "lose": 2
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "c3c29ca2c085f34622b1a9ce298a1f9b",
+        "level": "5",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 13,
+        "win": 2,
+        "lose": 10
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "da7e105a49465d69466e403589dd9f64",
+        "level": "5",
+        "units": [
+          {
+            "characterId": "DA_Sett19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 11,
+        "win": 8,
+        "lose": 3
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "27f81fb3f776d5b35a13d09b7657db7e",
+        "level": "5",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 10,
+        "win": 3,
+        "lose": 7
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "46a1bc24aafd04b17cfc878b38df7dcb",
+        "level": "5",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 10,
+        "win": 7,
+        "lose": 2
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "42a370ea4b3e54d6fe1973be746514f2",
+        "level": "6",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 4
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 0,
+            "numUnits": 2
+          }
+        ],
+        "play": 591,
+        "win": 284,
+        "lose": 288
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "5885b39704b4aac1a0d75c9470791340",
+        "level": "6",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 128,
+        "win": 75,
+        "lose": 50
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "b296d39dbabddee2f9a7a5d012965f6b",
+        "level": "6",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 128,
+        "win": 85,
+        "lose": 36
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "c62cabad440243557ec5afdcad397b0a",
+        "level": "6",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 123,
+        "win": 73,
+        "lose": 49
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "4e7348d33d6a9dfd3c2607a9dc060ec1",
+        "level": "6",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 121,
+        "win": 77,
+        "lose": 40
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "9d70703cc94e94d8f3e860a758d17df5",
+        "level": "6",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 116,
+        "win": 71,
+        "lose": 41
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "eaccfece166f3d968f98f734160a3c6f",
+        "level": "6",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 114,
+        "win": 66,
+        "lose": 45
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "59dd5041545d4b861c510d41c296b173",
+        "level": "6",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 75,
+        "win": 40,
+        "lose": 32
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "9a7e359185b95f296b8e6b5e11f949e0",
+        "level": "6",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 62,
+        "win": 33,
+        "lose": 25
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "0d59d090877f74b3ec67c525cde29d98",
+        "level": "6",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 55,
+        "win": 28,
+        "lose": 24
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "799a301e57adfca0d9d1c276f0032786",
+        "level": "7",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 143,
+        "win": 69,
+        "lose": 70
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "3b8311274f1910a6d39911f3a1fc5d9a",
+        "level": "7",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 142,
+        "win": 60,
+        "lose": 78
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "7630bb29b711c4c4615f1fa9d21e8df8",
+        "level": "7",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 122,
+        "win": 62,
+        "lose": 57
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "ffbeb76087955de263ab6bd8e8ec3d7b",
+        "level": "7",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 83,
+        "win": 46,
+        "lose": 34
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "8a67a9795dfc157ec924b4fcde062a2f",
+        "level": "7",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 60,
+        "win": 40,
+        "lose": 18
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "f0d3e3122c533cf4f9faeff7505a1a77",
+        "level": "7",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 52,
+        "win": 28,
+        "lose": 22
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "2fb24aeb469411f3eb774bf47fc4b36c",
+        "level": "7",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Vi19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_EDM19",
+            "style": 5,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 0,
+            "numUnits": 2
+          }
+        ],
+        "play": 27,
+        "win": 16,
+        "lose": 10
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "42a370ea4b3e54d6fe1973be746514f2",
+        "level": "7",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 4
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 0,
+            "numUnits": 2
+          }
+        ],
+        "play": 18,
+        "win": 8,
+        "lose": 9
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "89dd92ac5f0d02ff2e526e0a7949e5b0",
+        "level": "7",
+        "units": [
+          {
+            "characterId": "DA_Zoe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Arcanist19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 16,
+        "win": 11,
+        "lose": 4
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "8df11e281d49a7394d10a3406b31f45e",
+        "level": "7",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Syndra19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Choreographer19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 15,
+        "win": 12,
+        "lose": 3
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "bee1d0565a59ea55ab3ea4a41e7b813d",
+        "level": "8",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Vi19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_EDM19",
+            "style": 5,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          }
+        ],
+        "play": 63,
+        "win": 30,
+        "lose": 27
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "066580caa756660afd0d8de39c978b89",
+        "level": "8",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Vi19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_EDM19",
+            "style": 5,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          }
+        ],
+        "play": 60,
+        "win": 35,
+        "lose": 21
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "2a3dd4751647e833818dc0bd41944711",
+        "level": "8",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Vi19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_EDM19",
+            "style": 5,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          }
+        ],
+        "play": 50,
+        "win": 29,
+        "lose": 18
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "855d52894b2599bcdd558b8dd9aa7d61",
+        "level": "8",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Yorick19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Pentakill19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 26,
+        "win": 12,
+        "lose": 14
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "504e6fc209cc867be0f13b8f030c8d5c",
+        "level": "8",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Zeri19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Zeri19_UniqueTrait",
+            "style": 4,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 4
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 22,
+        "win": 6,
+        "lose": 14
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "bf66bf72d2e79138356468595590de23",
+        "level": "8",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 4
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 19,
+        "win": 9,
+        "lose": 10
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "68b1b4b41d0515b65ffc21a8dfcbea98",
+        "level": "8",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Braum19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Illbeats19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 15,
+        "win": 6,
+        "lose": 9
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "07c40612aba9efb56cc3536c08358010",
+        "level": "8",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 4
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 14,
+        "win": 2,
+        "lose": 12
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "52529456b1b15bb7f03e1afe12d3ee1e",
+        "level": "8",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Yorick19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Pentakill19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 10,
+        "win": 6,
+        "lose": 3
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "ec12051bb86a36aa0d30399b952cfd4f",
+        "level": "8",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zeri19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Zeri19_UniqueTrait",
+            "style": 4,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 4
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 10,
+        "win": 0,
+        "lose": 8
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "991c2dbf71f640fb76f673ad53f94cfd",
+        "level": "9",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Vi19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zeri19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_EDM19",
+            "style": 5,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Zeri19_UniqueTrait",
+            "style": 4,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 4
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          }
+        ],
+        "play": 8,
+        "win": 4,
+        "lose": 3
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "665bc96025e5dac156a7b5dba9b05e0c",
+        "level": "9",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Vi19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zeri19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_EDM19",
+            "style": 5,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Zeri19_UniqueTrait",
+            "style": 4,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 4
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          }
+        ],
+        "play": 4,
+        "win": 1,
+        "lose": 2
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "416b3360d6000daf945e70c69bcaf9d5",
+        "level": "9",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Vi19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zeri19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Rainstick",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_EDM19",
+            "style": 5,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Zeri19_UniqueTrait",
+            "style": 4,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 4
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          }
+        ],
+        "play": 3,
+        "win": 1,
+        "lose": 1
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "56e4942f7489235d7a7476fd2a0f6921",
+        "level": "9",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Braum19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Vi19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_EDM19",
+            "style": 5,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Illbeats19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 3,
+        "win": 2,
+        "lose": 1
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "8ba131f7d444bb890c74de733f0d94e7",
+        "level": "9",
+        "units": [
+          {
+            "characterId": "DA_Zoe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Braum19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Nunu19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Panflute",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 3
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Nunu19_UniqueTrait",
+            "style": 4,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 4
+          },
+          {
+            "key": "DA_Arcanist19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Illbeats19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 3,
+        "win": 1,
+        "lose": 2
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "fc023d88ab2c933ec7930d42524af44f",
+        "level": "9",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Taliyah19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Steeldrum",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 3
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 3,
+            "numUnits": 5
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Encore19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 3,
+        "win": 1,
+        "lose": 2
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "4d6f627c08c7ecdc2df704592e8b09f0",
+        "level": "9",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Leona19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Steeldrum",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 3
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 4
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_KDA19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Manager19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 2,
+        "win": 1,
+        "lose": 1
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "5adbfb14776ff394d98a98a97c5d6efe",
+        "level": "9",
+        "units": [
+          {
+            "characterId": "DA_Taric19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Taliyah19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 6,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Ukelele",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 3
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 3,
+            "numUnits": 5
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Encore19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 2,
+        "win": 0,
+        "lose": 2
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "8972fd8e2720ad1880a49e6d841d8a8e",
+        "level": "9",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Braum19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 6,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Yorick19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Vi19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Bongos",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_TheTower_TrainingDummy",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 1
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_EDM19",
+            "style": 5,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 3,
+            "numUnits": 4
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Illbeats19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Pentakill19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 2,
+        "win": 1,
+        "lose": 1
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "a50e4bdb03240df1a379f261c1881813",
+        "level": "9",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_DrMundo19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_TwistedFate19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_DrMundo19_UniqueTrait",
+            "style": 4,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_TwistedFate19_UniqueTrait",
+            "style": 4,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Manager19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Trickshot19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 2,
+        "win": 0,
+        "lose": 2
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "b3bb8d4a2b6e5dec0e5f51dba9df5b38",
+        "level": "10",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Yorick19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Vi19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_EDM19",
+            "style": 5,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Pentakill19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 1,
+        "win": 0,
+        "lose": 1
+      },
+      {
+        "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "deckId": "da265bd8cc93b6b882dabde2288cf0c6",
+        "level": "10",
+        "units": [
+          {
+            "characterId": "DA_Ashe19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Jax19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_Renekton19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Bard19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "characterId": "DA_Galio19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_KSante19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Locke19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 7,
+              "y": 2
+            }
+          },
+          {
+            "characterId": "DA_Yorick19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "characterId": "DA_Zac19",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 5,
+              "y": 4
+            }
+          },
+          {
+            "characterId": "DA_OceanSong19_Maracas",
+            "items": [
+              null,
+              null,
+              null
+            ],
+            "cell": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 4
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 1,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Bodyguard19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 1,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 1,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_DemonVision19",
+            "style": 0,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Pentakill19",
+            "style": 0,
+            "numUnits": 1
+          }
+        ],
+        "play": 1,
+        "win": 0,
+        "lose": 1
+      }
+    ],
+    "early": {
+      "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+      "deckId": "28b386018682d66ec638273e3edbe38b",
+      "level": "5",
+      "units": [
+        {
+          "characterId": "DA_Taric19",
+          "items": [
+            null,
+            null,
+            null
+          ],
+          "cell": {
+            "x": 1,
+            "y": 3
+          }
+        },
+        {
+          "characterId": "DA_Ashe19",
+          "items": [
+            null,
+            null,
+            null
+          ],
+          "cell": {
+            "x": 1,
+            "y": 1
+          }
+        },
+        {
+          "characterId": "DA_Jax19",
+          "items": [
+            null,
+            null,
+            null
+          ],
+          "cell": {
+            "x": 3,
+            "y": 2
+          }
+        },
+        {
+          "characterId": "DA_Renekton19",
+          "items": [
+            null,
+            null,
+            null
+          ],
+          "cell": {
+            "x": 1,
+            "y": 2
+          }
+        },
+        {
+          "characterId": "DA_Galio19",
+          "items": [
+            null,
+            null,
+            null
+          ],
+          "cell": {
+            "x": 2,
+            "y": 3
+          }
+        },
+        {
+          "characterId": "DA_OceanSong19_Rainstick",
+          "items": [
+            null,
+            null,
+            null
+          ],
+          "cell": {
+            "x": 2,
+            "y": 2
+          }
+        }
+      ],
+      "traits": [
+        {
+          "key": "DA_Swiftstriker19",
+          "style": 1,
+          "numUnits": 2
+        },
+        {
+          "key": "DA_Frontman19",
+          "style": 1,
+          "numUnits": 2
+        },
+        {
+          "key": "DA_OceanSong19",
+          "style": 1,
+          "numUnits": 3
+        },
+        {
+          "key": "DA_Juggernaut19",
+          "style": 0,
+          "numUnits": 1
+        },
+        {
+          "key": "DA_EDM19",
+          "style": 0,
+          "numUnits": 1
+        },
+        {
+          "key": "DA_Bodyguard19",
+          "style": 0,
+          "numUnits": 1
+        },
+        {
+          "key": "DA_Jazz19",
+          "style": 0,
+          "numUnits": 1
+        }
+      ],
+      "play": 17,
+      "win": 10,
+      "lose": 7
+    },
+    "middle": {
+      "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+      "deckId": "799a301e57adfca0d9d1c276f0032786",
+      "level": "7",
+      "units": [
+        {
+          "characterId": "DA_Ashe19",
+          "items": [
+            null,
+            null,
+            null
+          ],
+          "cell": {
+            "x": 1,
+            "y": 1
+          }
+        },
+        {
+          "characterId": "DA_Jax19",
+          "items": [
+            null,
+            null,
+            null
+          ],
+          "cell": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "characterId": "DA_Renekton19",
+          "items": [
+            null,
+            null,
+            null
+          ],
+          "cell": {
+            "x": 2,
+            "y": 3
+          }
+        },
+        {
+          "characterId": "DA_Bard19",
+          "items": [
+            null,
+            null,
+            null
+          ],
+          "cell": {
+            "x": 7,
+            "y": 1
+          }
+        },
+        {
+          "characterId": "DA_Galio19",
+          "items": [
+            null,
+            null,
+            null
+          ],
+          "cell": {
+            "x": 1,
+            "y": 2
+          }
+        },
+        {
+          "characterId": "DA_KSante19",
+          "items": [
+            null,
+            null,
+            null
+          ],
+          "cell": {
+            "x": 3,
+            "y": 2
+          }
+        },
+        {
+          "characterId": "DA_Zac19",
+          "items": [
+            null,
+            null,
+            null
+          ],
+          "cell": {
+            "x": 1,
+            "y": 3
+          }
+        },
+        {
+          "characterId": "DA_OceanSong19_Rainstick",
+          "items": [
+            null,
+            null,
+            null
+          ],
+          "cell": {
+            "x": 2,
+            "y": 2
+          }
+        }
+      ],
+      "traits": [
+        {
+          "key": "DA_Swiftstriker19",
+          "style": 3,
+          "numUnits": 3
+        },
+        {
+          "key": "DA_Heartsteel19",
+          "style": 1,
+          "numUnits": 1
+        },
+        {
+          "key": "DA_Bodyguard19",
+          "style": 1,
+          "numUnits": 2
+        },
+        {
+          "key": "DA_Frontman19",
+          "style": 1,
+          "numUnits": 2
+        },
+        {
+          "key": "DA_Jazz19",
+          "style": 1,
+          "numUnits": 2
+        },
+        {
+          "key": "DA_OceanSong19",
+          "style": 1,
+          "numUnits": 3
+        },
+        {
+          "key": "DA_EDM19",
+          "style": 0,
+          "numUnits": 1
+        },
+        {
+          "key": "DA_Juggernaut19",
+          "style": 0,
+          "numUnits": 1
+        }
+      ],
+      "play": 143,
+      "win": 69,
+      "lose": 70
+    }
+  },
+  "metadata": {
+    "generation": {
+      "artifactVersion": "set19-v27",
+      "runId": "20261204T134327Z",
+      "patch": "19.1b"
+    },
+    "timeline": {
+      "statName": "cluster-deck-sub",
+      "available": true,
+      "reason": null,
+      "windowFrom": "2026-12-03T00:43:33.000Z",
+      "windowTo": "2026-12-04T13:00:00.000Z",
+      "matchedBoards": 64524,
+      "processedAt": "2026-12-04T15:31:01.047Z"
+    },
+    "window": {
+      "hours": 72,
+      "from": "2026-12-01T13:00:00.000Z",
+      "to": "2026-12-04T13:00:00.000Z"
+    },
+    "region": {
+      "requested": "global",
+      "used": "global",
+      "applied": true,
+      "reason": null
+    },
+    "tierFilter": "unsupported",
+    "sampleN": null,
+    "smallSample": null
+  }
+}

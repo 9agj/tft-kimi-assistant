@@ -28,7 +28,7 @@ Android 原生外壳 + React 界面：查当前赛季的阵容、弈子、装备
 
 | | |
 |---|---|
-| **阵容榜** | 75 套阵容（60 套 MetaTFT + 15 套 dataTFT 独有），S/A/B/C/D 评级；主榜与悬浮窗共用同一套算法 |
+| **阵容榜** | 已发布 v1.2.12 基线为 75 套（60 MetaTFT + 15 dataTFT 独有）；数量随快照变化，来源评级与主榜/小窗算法保持一致 |
 | **阵容详情** | 站位、出装、过渡、变阵、弈子与羁绊统计 |
 | **弈子** | 可购买单位与特殊单位，含费用、技能、推荐出装 |
 | **装备** | 含光明装备专用边框 |
@@ -41,8 +41,11 @@ Android 原生外壳 + React 界面：查当前赛季的阵容、弈子、装备
 安装包统一发布在 **[Releases](https://github.com/9agj/tft-kimi-assistant/releases)**，版本说明见 [CHANGELOG.md](CHANGELOG.md)——本项目所有版本更新与更新日志都在 GitHub 维护。
 
 - 包名：`com.kimi.tft`
-- 当前版本：**v1.2.12**（versionCode 15），minSdk 26 / targetSdk 34
-- 各版本使用同一把签名密钥，可直接覆盖安装升级
+- 已发布基线：**v1.2.12**（versionCode 15），minSdk 26 / targetSdk 34
+- 本轮源码候选：**v1.3.0**（versionCode 16），final-2已完成同签名构建、包内字节核验和既定47项真实浏览器验收；来源修复两图有界视觉通过，完整视觉/可访问性仍保留缺口。尚未发布、尚未真机安装；本页截图为历史基线。
+- 本轮新增 OP.GG 编辑推荐与统计阵容，并完整重构「哈基米·战术手册」主界面、四类图鉴、六详情页签和独立悬浮网页；可观察行为见[设计契约](<docs/OPGG与战术手册设计.md>)。
+- 实际构建、APK 身份、定向测试、真机覆盖及推广状态见[构建与交付](<docs/v1.3.0构建与交付.md>)。生产仍为旧数据 pipeline，未来更高版本的云端快照可能替换候选包内 OP.GG 快照，云端推广单独闭环。
+- 升级沿用既有签名密钥；候选实际签名与覆盖安装结果分别验收。
 
 ## 架构
 
@@ -69,30 +72,24 @@ Android 原生外壳 + React 界面：查当前赛季的阵容、弈子、装备
 
 ### Android APK
 
-需要 JDK 17+ 与 Android SDK（build-tools 34/35、platform android-34）。
+本轮实际构建在已确认的 AWS 环境完成，需 JDK、Python3、zip 与 Android SDK（build-tools 35.0.0、platform android-34）。源码包与离线资产包须配套使用：直接复用离线assets打APK可跳过prepare；重新构建Web则先补齐源素材。完整可执行顺序、签名接入和隔离输出见[构建与交付§3.3–3.5](<docs/v1.3.0构建与交付.md#3-构建边界与真实入口>)。下列两行仅适用于素材、Web与快照都已备齐的原工程：
 
 ```bash
-node tools/prepare_assets.mjs   # 从当前快照与前端的 dist 组装资源
-bash android/build.sh           # 编译、dex、签名 → out/tft基米助手-v<版本>.apk
+# 先按构建文档显式设置 KIMI_ROOT、DATA_ROOT、DIST_ROOT、ASSETS_ROOT、
+# WORK_ROOT、OUT_ROOT 和已确认的 HTTPS KIMI_CLOUD_URL。
+node "$KIMI_ROOT/tools/prepare_assets.mjs"
+bash "$KIMI_ROOT/android/build.sh"
 ```
 
-签名口令不进源码树，通过环境变量或 `signing/signing.env` 提供：
-
-```bash
-export KIMI_STORE_PASS='...'                          # 或写进 signing/signing.env
-export KIMI_CLOUD_URL='https://<你的域名>/tft-kimi/'   # 可选，覆盖内置云地址
-```
+签名口令留在受保护的 `signing/signing.env` 或 `KIMI_SIGNING_ENV` 指向文件，变量名为 `KIMI_STORE_PASS`。已有签名库原地复用，公开源码与交付包不携带私钥和口令。`KIMI_CLOUD_URL` 是当前构建脚本必填项。
 
 签名库使用 **PKCS#12**（`-storetype PKCS12`），key 口令随 store 口令，不能单独改。
 
 ### 前端
 
-```bash
-cd frontend
-pnpm install --ignore-scripts --no-frozen-lockfile
-pnpm run build:packages
-pnpm run build:react            # 产物在 frontend/apps/react/dist
-```
+新解包源码须先在`frontend/`按锁文件准备依赖，并执行`pnpm run build:packages`生成workspace包的dist，再运行严格TypeScript与Vite。完整顺序见[构建与交付§3.4](<docs/v1.3.0构建与交付.md#34-从源码重新构建web并组装新apk>)；不要把默认`build:react`覆盖在用dist的副作用当作检查。
+
+本轮AWS复用了已有依赖，只重建受影响的types/utils/bridge/api-client四包；全新环境依赖安装与全部packages构建是接收者步骤，未声称已实跑。
 
 ### 工具依赖
 
@@ -103,6 +100,8 @@ npm --prefix tools ci
 ```
 
 ## 部署数据服务
+
+以下是通用模板，不代表本轮已部署。`/opt/tft-kimi` 是历史默认值；操作前显式核对实际服务 WorkingDirectory 与 `KIMI_ROOT`，并确认本次推广范围。当前候选与生产状态见[构建与交付](<docs/v1.3.0构建与交付.md#1-先区分四种状态>)。
 
 ```bash
 install -d /opt/tft-kimi
@@ -165,8 +164,6 @@ docs/        构建说明、版本说明、功能解析、截图
 App 内同样有三个入口，在 **设置 → 问题反馈与建议**；旁边的 **版本与更新** 会查 GitHub Releases，有新版时给出下载页：
 
 <img src="docs/screenshots/settings.png" width="230" alt="设置面板">
-
-App 内「设置 → 问题反馈与建议」有同样的入口。
 
 ## 许可证
 

@@ -1,0 +1,1072 @@
+{
+  "provenance": {
+    "purpose": "isolated historical coordinate/object regression; not a live-source qualification or new HTTP capture",
+    "t17Report": {
+      "path": "/sdcard/Download/dsh/项目部/tft基米助手全面接手-20261208/接手/来源坐标取证-t17/独立来源坐标核查.md",
+      "sha256": "50064cfa82f88ecf4cfb23ed3aee212847463fc55a7ec1b65679a1bd5ab30ca5"
+    },
+    "t17Oracle": {
+      "path": "/sdcard/Download/dsh/项目部/tft基米助手全面接手-20261208/接手/来源坐标取证-t17/source-oracles.json",
+      "sha256": "04e102a2901da054495daa120206ec9fab151739f9ffdb11e8f04d19ccaa83af"
+    },
+    "rawInputs": [
+      {
+        "path": "/sdcard/Download/dsh/项目部/tft基米助手全面接手-20261204/后端/isolated-run-2026-12-04T17-35-16-066Z/http/000.body",
+        "bytes": 196006,
+        "sha256": "72b4c66d54ef2ae7efe7a0c5653206e4747b3b8938dc08e4fed73aa9e2be8940"
+      },
+      {
+        "path": "/sdcard/Download/dsh/项目部/tft基米助手全面接手-20261204/后端/isolated-run-2026-12-04T17-35-16-066Z/http/002.body",
+        "bytes": 55458,
+        "sha256": "4040491e6d05300b65686f4e32645d323cb1a1bf31b7817f70332ab405f0f628"
+      },
+      {
+        "path": "/sdcard/Download/dsh/项目部/tft基米助手全面接手-20261204/后端/isolated-run-2026-12-04T17-35-16-066Z/http/004.body",
+        "bytes": 67685,
+        "sha256": "69c851d3e95fb61029b45d04ca0b0123ffa66f217914f7365abdd11db275debc"
+      }
+    ],
+    "selector": {
+      "compId": "d8bcacc3fa4a650eefa155b38ee562b4",
+      "boardDeckId": "bee1d0565a59ea55ab3ea4a41e7b813d",
+      "boardIndex": 40,
+      "projection": "selected original list row, selected build-up board, detail identity/modal-level and metadata; no source fields fabricated"
+    },
+    "gridSource": "t17 report §2.2/§3 and verify-evidence.mjs:39-48,75-90; 28 cells transcribed as literals; synthetic relocation cases use original entity identities",
+    "recommendedRowsSource": "source-oracles.json /recommended/rows",
+    "statsRowsSource": "source-oracles.json /stats/rows",
+    "tokenMetadataSource": "source-oracles.json /stats/tokenMetadata (historical lookup; not proof of formal/live metadata)",
+    "liveQualification": {
+      "stats": "ranked-all population plus archived non-PBE v4 endpoint; not a whole-package verdict",
+      "recommended": "unverified: locale/patch/revision alone insufficient",
+      "lookup": "historical PBE-seeded fixture retained unchanged; t25/live-only gate blocks deployment"
+    }
+  },
+  "gridColumns": [
+    "hexRow",
+    "hexCol",
+    "cellX",
+    "cellY",
+    "position",
+    "screenRow",
+    "screenCol"
+  ],
+  "grid": [
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      3,
+      0
+    ],
+    [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3,
+      1
+    ],
+    [
+      0,
+      2,
+      3,
+      1,
+      3,
+      3,
+      2
+    ],
+    [
+      0,
+      3,
+      4,
+      1,
+      4,
+      3,
+      3
+    ],
+    [
+      0,
+      4,
+      5,
+      1,
+      5,
+      3,
+      4
+    ],
+    [
+      0,
+      5,
+      6,
+      1,
+      6,
+      3,
+      5
+    ],
+    [
+      0,
+      6,
+      7,
+      1,
+      7,
+      3,
+      6
+    ],
+    [
+      1,
+      0,
+      1,
+      2,
+      8,
+      2,
+      0
+    ],
+    [
+      1,
+      1,
+      2,
+      2,
+      9,
+      2,
+      1
+    ],
+    [
+      1,
+      2,
+      3,
+      2,
+      10,
+      2,
+      2
+    ],
+    [
+      1,
+      3,
+      4,
+      2,
+      11,
+      2,
+      3
+    ],
+    [
+      1,
+      4,
+      5,
+      2,
+      12,
+      2,
+      4
+    ],
+    [
+      1,
+      5,
+      6,
+      2,
+      13,
+      2,
+      5
+    ],
+    [
+      1,
+      6,
+      7,
+      2,
+      14,
+      2,
+      6
+    ],
+    [
+      2,
+      0,
+      1,
+      3,
+      15,
+      1,
+      0
+    ],
+    [
+      2,
+      1,
+      2,
+      3,
+      16,
+      1,
+      1
+    ],
+    [
+      2,
+      2,
+      3,
+      3,
+      17,
+      1,
+      2
+    ],
+    [
+      2,
+      3,
+      4,
+      3,
+      18,
+      1,
+      3
+    ],
+    [
+      2,
+      4,
+      5,
+      3,
+      19,
+      1,
+      4
+    ],
+    [
+      2,
+      5,
+      6,
+      3,
+      20,
+      1,
+      5
+    ],
+    [
+      2,
+      6,
+      7,
+      3,
+      21,
+      1,
+      6
+    ],
+    [
+      3,
+      0,
+      1,
+      4,
+      22,
+      0,
+      0
+    ],
+    [
+      3,
+      1,
+      2,
+      4,
+      23,
+      0,
+      1
+    ],
+    [
+      3,
+      2,
+      3,
+      4,
+      24,
+      0,
+      2
+    ],
+    [
+      3,
+      3,
+      4,
+      4,
+      25,
+      0,
+      3
+    ],
+    [
+      3,
+      4,
+      5,
+      4,
+      26,
+      0,
+      4
+    ],
+    [
+      3,
+      5,
+      6,
+      4,
+      27,
+      0,
+      5
+    ],
+    [
+      3,
+      6,
+      7,
+      4,
+      28,
+      0,
+      6
+    ]
+  ],
+  "recommendedRows": [
+    {
+      "unit": "DA_Zeri19",
+      "source": {
+        "row": 0,
+        "col": 6
+      },
+      "targetPosition": 7,
+      "sourceScreen": {
+        "row": 3,
+        "col": 6,
+        "shiftHalfPitch": 1
+      }
+    },
+    {
+      "unit": "DA_Bard19",
+      "source": {
+        "row": 0,
+        "col": 0
+      },
+      "targetPosition": 1,
+      "sourceScreen": {
+        "row": 3,
+        "col": 0,
+        "shiftHalfPitch": 1
+      }
+    },
+    {
+      "unit": "DA_Galio19",
+      "source": {
+        "row": 3,
+        "col": 1
+      },
+      "targetPosition": 23,
+      "sourceScreen": {
+        "row": 0,
+        "col": 1,
+        "shiftHalfPitch": 0
+      }
+    },
+    {
+      "unit": "DA_DrMundo19",
+      "source": {
+        "row": 3,
+        "col": 5
+      },
+      "targetPosition": 27,
+      "sourceScreen": {
+        "row": 0,
+        "col": 5,
+        "shiftHalfPitch": 0
+      }
+    },
+    {
+      "unit": "DA_Leona19",
+      "source": {
+        "row": 3,
+        "col": 3
+      },
+      "targetPosition": 25,
+      "sourceScreen": {
+        "row": 0,
+        "col": 3,
+        "shiftHalfPitch": 0
+      }
+    },
+    {
+      "unit": "DA_Gragas19",
+      "source": {
+        "row": 3,
+        "col": 2
+      },
+      "targetPosition": 24,
+      "sourceScreen": {
+        "row": 0,
+        "col": 2,
+        "shiftHalfPitch": 0
+      }
+    },
+    {
+      "unit": "DA_Jax19",
+      "source": {
+        "row": 3,
+        "col": 0
+      },
+      "targetPosition": 22,
+      "sourceScreen": {
+        "row": 0,
+        "col": 0,
+        "shiftHalfPitch": 0
+      }
+    },
+    {
+      "unit": "DA_Nunu19",
+      "source": {
+        "row": 3,
+        "col": 6
+      },
+      "targetPosition": 28,
+      "sourceScreen": {
+        "row": 0,
+        "col": 6,
+        "shiftHalfPitch": 0
+      }
+    },
+    {
+      "unit": "DA_Vi19",
+      "source": {
+        "row": 3,
+        "col": 4
+      },
+      "targetPosition": 26,
+      "sourceScreen": {
+        "row": 0,
+        "col": 4,
+        "shiftHalfPitch": 0
+      }
+    }
+  ],
+  "statsRows": [
+    {
+      "unit": "DA_Ashe19",
+      "kind": "champion",
+      "source": {
+        "x": 1,
+        "y": 1
+      },
+      "targetPosition": 1,
+      "sourceScreen": {
+        "row": 3,
+        "col": 0,
+        "shiftHalfPitch": 1
+      }
+    },
+    {
+      "unit": "DA_Jax19",
+      "kind": "champion",
+      "source": {
+        "x": 2,
+        "y": 1
+      },
+      "targetPosition": 2,
+      "sourceScreen": {
+        "row": 3,
+        "col": 1,
+        "shiftHalfPitch": 1
+      }
+    },
+    {
+      "unit": "DA_Renekton19",
+      "kind": "champion",
+      "source": {
+        "x": 1,
+        "y": 2
+      },
+      "targetPosition": 8,
+      "sourceScreen": {
+        "row": 2,
+        "col": 0,
+        "shiftHalfPitch": 0
+      }
+    },
+    {
+      "unit": "DA_Bard19",
+      "kind": "champion",
+      "source": {
+        "x": 7,
+        "y": 1
+      },
+      "targetPosition": 7,
+      "sourceScreen": {
+        "row": 3,
+        "col": 6,
+        "shiftHalfPitch": 1
+      }
+    },
+    {
+      "unit": "DA_Galio19",
+      "kind": "champion",
+      "source": {
+        "x": 2,
+        "y": 3
+      },
+      "targetPosition": 16,
+      "sourceScreen": {
+        "row": 1,
+        "col": 1,
+        "shiftHalfPitch": 1
+      }
+    },
+    {
+      "unit": "DA_KSante19",
+      "kind": "champion",
+      "source": {
+        "x": 1,
+        "y": 3
+      },
+      "targetPosition": 15,
+      "sourceScreen": {
+        "row": 1,
+        "col": 0,
+        "shiftHalfPitch": 1
+      }
+    },
+    {
+      "unit": "DA_Zac19",
+      "kind": "champion",
+      "source": {
+        "x": 4,
+        "y": 4
+      },
+      "targetPosition": 25,
+      "sourceScreen": {
+        "row": 0,
+        "col": 3,
+        "shiftHalfPitch": 0
+      }
+    },
+    {
+      "unit": "DA_Vi19",
+      "kind": "champion",
+      "source": {
+        "x": 3,
+        "y": 2
+      },
+      "targetPosition": 10,
+      "sourceScreen": {
+        "row": 2,
+        "col": 2,
+        "shiftHalfPitch": 0
+      }
+    },
+    {
+      "unit": "DA_OceanSong19_Rainstick",
+      "kind": "board-token",
+      "source": {
+        "x": 2,
+        "y": 2
+      },
+      "targetPosition": 9,
+      "sourceScreen": {
+        "row": 2,
+        "col": 1,
+        "shiftHalfPitch": 0
+      }
+    }
+  ],
+  "tokenMetadata": {
+    "apiName": "TFT19_Rainstick",
+    "assetNames": [
+      "DA_OceanSong19_Rainstick"
+    ],
+    "name": "雨棍",
+    "cost": 0,
+    "shopUnit": false,
+    "traits": [],
+    "traitApiNames": [],
+    "localIcon": "/cdn/file/metatft/champions/tft19_rainstick.png"
+  },
+  "list": {
+    "data": [
+      {
+        "id": "d8bcacc3fa4a650eefa155b38ee562b4",
+        "name": {
+          "ar_AE": "مهاجم رشيق رينيكتون",
+          "cs_CZ": "Swiftstriker Renekton",
+          "de_DE": "Schnellschläger Renekton",
+          "el_GR": "Swiftstriker Renekton",
+          "en_AU": "Swiftstriker Renekton",
+          "en_GB": "Swiftstriker Renekton",
+          "en_PH": "Swiftstriker Renekton",
+          "en_SG": "Swiftstriker Renekton",
+          "en_US": "Swiftstriker Renekton",
+          "es_AR": "Golpeveloz Renekton",
+          "es_ES": "Golpeveloz Renekton",
+          "es_MX": "Golpeveloz Renekton",
+          "fr_FR": "Attaquant Renekton",
+          "hu_HU": "Villámtámadó Renekton",
+          "it_IT": "Colpocelere Renekton",
+          "ja_JP": "早業 レネクトン",
+          "ko_KR": "신속타격대 레넥톤",
+          "pl_PL": "Napastnik Renekton",
+          "pt_BR": "Percussionista Veloz Renekton",
+          "ro_RO": "Atacant rapid Renekton",
+          "ru_RU": "Стремительный боец Ренектон",
+          "th_TH": "จู่โจมรวดเร็ว Renekton",
+          "tr_TR": "Atik Vurucu Renekton",
+          "vi_VN": "Tốc Kích Renekton",
+          "zh_CN": "迅击鼓手 雷克顿",
+          "zh_MY": "迅击鼓手 雷克顿",
+          "zh_TW": "迅捷先鋒 雷尼克頓"
+        },
+        "units": [
+          {
+            "key": "DA_Renekton19",
+            "items": [
+              "DA_InfinityEdge",
+              "DA_HandOfJustice",
+              "DA_SteraksGage"
+            ],
+            "tier": 3,
+            "cell": null,
+            "isCore": true,
+            "priority": 1,
+            "role": "carry",
+            "flex": false
+          },
+          {
+            "key": "DA_Ashe19",
+            "items": [
+              "DA_GuinsoosRageblade",
+              "DA_LastWhisper",
+              "DA_RedBuff"
+            ],
+            "tier": 3,
+            "cell": null,
+            "isCore": true,
+            "priority": 2,
+            "role": "other",
+            "flex": false
+          },
+          {
+            "key": "DA_Jax19",
+            "items": [
+              "DA_Bloodthirster",
+              "DA_SpearOfShojin",
+              "DA_TitansResolve"
+            ],
+            "tier": 3,
+            "cell": null,
+            "isCore": true,
+            "priority": 3,
+            "role": "other",
+            "flex": false
+          },
+          {
+            "key": "DA_Zac19",
+            "items": [
+              "DA_GargoyleStoneplate",
+              "DA_Crownguard",
+              "DA_WarmogsArmor"
+            ],
+            "tier": 2,
+            "cell": null,
+            "isCore": true,
+            "priority": 4,
+            "role": "tank",
+            "flex": false
+          },
+          {
+            "key": "DA_Galio19",
+            "items": [],
+            "tier": 2,
+            "cell": null,
+            "isCore": false,
+            "priority": null,
+            "role": "other",
+            "flex": false
+          },
+          {
+            "key": "DA_Bard19",
+            "items": [],
+            "tier": 2,
+            "cell": null,
+            "isCore": false,
+            "priority": null,
+            "role": "other",
+            "flex": false
+          },
+          {
+            "key": "DA_KSante19",
+            "items": [],
+            "tier": 2,
+            "cell": null,
+            "isCore": false,
+            "priority": null,
+            "role": "other",
+            "flex": false
+          },
+          {
+            "key": "DA_Vi19",
+            "items": [],
+            "tier": 1,
+            "cell": null,
+            "isCore": false,
+            "priority": null,
+            "role": "other",
+            "flex": true
+          }
+        ],
+        "traits": [
+          {
+            "key": "DA_Bodyguard19",
+            "style": 2,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_EDM19",
+            "style": 5,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Frontman19",
+            "style": 2,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Heartsteel19",
+            "style": 2,
+            "numUnits": 1
+          },
+          {
+            "key": "DA_Jazz19",
+            "style": 2,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_Juggernaut19",
+            "style": 2,
+            "numUnits": 2
+          },
+          {
+            "key": "DA_OceanSong19",
+            "style": 2,
+            "numUnits": 3
+          },
+          {
+            "key": "DA_Swiftstriker19",
+            "style": 3,
+            "numUnits": 3
+          }
+        ],
+        "stat": {
+          "label": {
+            "totalCount": 3004132,
+            "compsCount": 15416,
+            "avgPlacement": 3.8,
+            "winCount": 1572,
+            "top4Count": 10092,
+            "winRate": 0.102,
+            "top4Rate": 0.6546,
+            "pickRate": 0.005131598744662352
+          },
+          "opTier": "OP",
+          "opScore": 4.2,
+          "smallSample": false,
+          "deck": {
+            "totalCount": 3004132,
+            "compsCount": 15416,
+            "avgPlacement": 3.8,
+            "winCount": 1572,
+            "top4Count": 10092,
+            "winRate": 0.102,
+            "top4Rate": 0.6546,
+            "pickRate": 0.005131598744662352
+          }
+        }
+      }
+    ],
+    "metadata": {
+      "generation": {
+        "artifactVersion": "set19-v28",
+        "runId": "20261204T154129Z",
+        "set": 19,
+        "patch": "19.1b",
+        "productSnapshotId": "product.9f2bcec1af3f6784dd6f3a21142c18ca37a6cd71b50fcd13193e4e251bdf02c0",
+        "productGuideSnapshotId": "productguide.330cac482382bddf32f8234e7fd6b3448df1032deb349c05e0d2a5d008ceeb0e",
+        "servedN": 50,
+        "generatedAt": "2026-12-04T15:41:30.682Z",
+        "importedAt": "2026-12-04T16:20:26.455Z",
+        "population": {
+          "scope": "ranked-all",
+          "tiers": null,
+          "phase": "set-start"
+        },
+        "archived": false
+      },
+      "slice": {
+        "applied": true,
+        "reason": null,
+        "requested": {
+          "region": "global",
+          "tier": null,
+          "window": 72
+        },
+        "used": {
+          "region": null,
+          "tiers": null,
+          "mode": "hours",
+          "windowHours": 72,
+          "from": "2026-12-01T15:00:00.000Z",
+          "to": "2026-12-04T15:00:00.000Z",
+          "dates": [
+            "2026-12-04",
+            "2026-12-03"
+          ],
+          "totalCount": 3004132
+        },
+        "droppedTiers": []
+      },
+      "gameStatCounts": 3004132,
+      "sources": {
+        "tier1": {
+          "windowFrom": "2026-12-03T00:43:33.000Z",
+          "windowTo": "2026-12-04T15:00:00.000Z",
+          "boards": 3004132,
+          "assigned": 2745149
+        },
+        "tail": null,
+        "computedAt": "2026-12-04T17:24:25.698Z"
+      }
+    }
+  },
+  "detail": {
+    "data": {
+      "id": "d8bcacc3fa4a650eefa155b38ee562b4",
+      "guide": {
+        "summary": {
+          "modalLevel": 8
+        }
+      },
+      "cluster": {
+        "modalLevel": 8
+      }
+    },
+    "metadata": {
+      "generation": {
+        "artifactVersion": "set19-v28",
+        "runId": "20261204T154129Z",
+        "set": 19,
+        "patch": "19.1b",
+        "productSnapshotId": "product.9f2bcec1af3f6784dd6f3a21142c18ca37a6cd71b50fcd13193e4e251bdf02c0",
+        "productGuideSnapshotId": "productguide.330cac482382bddf32f8234e7fd6b3448df1032deb349c05e0d2a5d008ceeb0e",
+        "servedN": 50,
+        "generatedAt": "2026-12-04T15:41:30.682Z",
+        "importedAt": "2026-12-04T16:20:26.455Z",
+        "population": {
+          "scope": "ranked-all",
+          "tiers": null,
+          "phase": "set-start"
+        },
+        "archived": false
+      },
+      "slice": {
+        "applied": true,
+        "reason": null,
+        "requested": {
+          "region": "global",
+          "tier": null,
+          "window": 72
+        },
+        "used": {
+          "region": null,
+          "tiers": null,
+          "mode": "hours",
+          "windowHours": 72,
+          "from": "2026-12-01T15:00:00.000Z",
+          "to": "2026-12-04T15:00:00.000Z",
+          "dates": [
+            "2026-12-04",
+            "2026-12-03"
+          ],
+          "totalCount": 3004132
+        },
+        "droppedTiers": []
+      }
+    }
+  },
+  "build": {
+    "data": {
+      "buildUp": [
+        {
+          "finalDeckId": "d8bcacc3fa4a650eefa155b38ee562b4",
+          "deckId": "bee1d0565a59ea55ab3ea4a41e7b813d",
+          "level": "8",
+          "units": [
+            {
+              "characterId": "DA_Ashe19",
+              "items": [
+                null,
+                null,
+                null
+              ],
+              "cell": {
+                "x": 1,
+                "y": 1
+              }
+            },
+            {
+              "characterId": "DA_Jax19",
+              "items": [
+                null,
+                null,
+                null
+              ],
+              "cell": {
+                "x": 2,
+                "y": 1
+              }
+            },
+            {
+              "characterId": "DA_Renekton19",
+              "items": [
+                null,
+                null,
+                null
+              ],
+              "cell": {
+                "x": 1,
+                "y": 2
+              }
+            },
+            {
+              "characterId": "DA_Bard19",
+              "items": [
+                null,
+                null,
+                null
+              ],
+              "cell": {
+                "x": 7,
+                "y": 1
+              }
+            },
+            {
+              "characterId": "DA_Galio19",
+              "items": [
+                null,
+                null,
+                null
+              ],
+              "cell": {
+                "x": 2,
+                "y": 3
+              }
+            },
+            {
+              "characterId": "DA_KSante19",
+              "items": [
+                null,
+                null,
+                null
+              ],
+              "cell": {
+                "x": 1,
+                "y": 3
+              }
+            },
+            {
+              "characterId": "DA_Zac19",
+              "items": [
+                null,
+                null,
+                null
+              ],
+              "cell": {
+                "x": 4,
+                "y": 4
+              }
+            },
+            {
+              "characterId": "DA_Vi19",
+              "items": [
+                null,
+                null,
+                null
+              ],
+              "cell": {
+                "x": 3,
+                "y": 2
+              }
+            },
+            {
+              "characterId": "DA_OceanSong19_Rainstick",
+              "items": [
+                null,
+                null,
+                null
+              ],
+              "cell": {
+                "x": 2,
+                "y": 2
+              }
+            }
+          ],
+          "traits": [
+            {
+              "key": "DA_EDM19",
+              "style": 5,
+              "numUnits": 2
+            },
+            {
+              "key": "DA_Swiftstriker19",
+              "style": 3,
+              "numUnits": 3
+            },
+            {
+              "key": "DA_Heartsteel19",
+              "style": 1,
+              "numUnits": 1
+            },
+            {
+              "key": "DA_Bodyguard19",
+              "style": 1,
+              "numUnits": 2
+            },
+            {
+              "key": "DA_Frontman19",
+              "style": 1,
+              "numUnits": 2
+            },
+            {
+              "key": "DA_Jazz19",
+              "style": 1,
+              "numUnits": 2
+            },
+            {
+              "key": "DA_Juggernaut19",
+              "style": 1,
+              "numUnits": 2
+            },
+            {
+              "key": "DA_OceanSong19",
+              "style": 1,
+              "numUnits": 3
+            }
+          ],
+          "play": 63,
+          "win": 30,
+          "lose": 27
+        }
+      ]
+    },
+    "metadata": {
+      "generation": {
+        "artifactVersion": "set19-v28",
+        "runId": "20261204T154129Z",
+        "patch": "19.1b"
+      },
+      "timeline": {
+        "statName": "cluster-deck-sub",
+        "available": true,
+        "reason": null,
+        "windowFrom": "2026-12-03T00:43:33.000Z",
+        "windowTo": "2026-12-04T15:00:00.000Z",
+        "matchedBoards": 68665,
+        "processedAt": "2026-12-04T17:31:06.140Z"
+      },
+      "window": {
+        "hours": 72,
+        "from": "2026-12-01T15:00:00.000Z",
+        "to": "2026-12-04T15:00:00.000Z"
+      },
+      "region": {
+        "requested": "global",
+        "used": "global",
+        "applied": true,
+        "reason": null
+      },
+      "tierFilter": "unsupported",
+      "sampleN": null,
+      "smallSample": null
+    }
+  }
+}

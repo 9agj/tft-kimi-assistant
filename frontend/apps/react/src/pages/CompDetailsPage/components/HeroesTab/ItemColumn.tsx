@@ -1,53 +1,18 @@
 import type { ChampionItemEntry } from './types'
 import { memo } from 'react'
-import { cn } from 'utils'
-import { Item } from '@/components'
-import { getImportanceColor } from './helpers'
+import { Item, MetricValue } from '@/components'
+import { useGlobalStore } from '@/store/globalStore'
 
-interface ItemColumnProps {
-  items: ChampionItemEntry[]
-  maxShow: number
-  selectedBase?: string | null
-}
+interface ItemColumnProps { items: ChampionItemEntry[], maxShow: number, selectedBase?: string | null }
 
 export const ItemColumn = memo(({ items, maxShow, selectedBase }: ItemColumnProps) => {
-  const displayItems = items.slice(0, maxShow)
-
-  if (displayItems.length === 0) {
-    return <div className="flex items-center justify-center text-gray-600 text-[10px] h-full">—</div>
-  }
-
-  return (
-    <div className="flex items-center justify-center gap-0.5 sm:gap-1 flex-wrap h-full">
-      {displayItems.map((entry, idx) => {
-        const isHighlighted = selectedBase && entry.composition.includes(selectedBase)
-        const isDimmed = selectedBase && !isHighlighted
-
-        return (
-          <div
-            key={`${entry.itemName}-${idx}`}
-            className={cn(
-              'flex flex-col items-center transition-opacity',
-              isDimmed && 'opacity-30',
-              isHighlighted && 'ring-1 ring-blue-500/60 rounded',
-            )}
-          >
-            <Item
-              id={entry.itemName}
-              showTooltip={false}
-              className="size-5 sm:size-6"
-            />
-            <span
-              className="text-[7px] sm:text-[8px] font-medium tabular-nums leading-tight"
-              style={{ color: getImportanceColor(entry.relativeScore) }}
-            >
-              {entry.relativeScore.toFixed(2)}
-            </span>
-          </div>
-        )
-      })}
-    </div>
-  )
+  const itemsById = useGlobalStore(s => s.lookupsIndex.itemsById)
+  const renderEntry = (entry: ChampionItemEntry, index: number) => <div key={`${entry.itemName}-${index}`} className="km-hero-item-stat" data-base-match={selectedBase ? entry.composition.includes(selectedBase) : undefined}>
+    <Item id={entry.itemName} className="km-detail-item" /><strong>{itemsById[entry.itemName]?.name || entry.itemName}</strong>
+    <div className="km-build-metrics"><MetricValue value={entry.avg} format="rank" label="平均排名" /><MetricValue value={entry.count} format="count" label="样本量" /></div>
+    {entry.scoreAvailable && <span className="km-details-note">相对评分 {entry.relativeScore.toFixed(2)}</span>}
+  </div>
+  if (!items.length) return <p className="km-details-note">暂无记录</p>
+  return <div className="km-hero-item-list">{items.slice(0, maxShow).map(renderEntry)}{items.length > maxShow && <details className="km-details-expand"><summary>展开其余 {items.length - maxShow} 件</summary>{items.slice(maxShow).map(renderEntry)}</details>}</div>
 })
-
 ItemColumn.displayName = 'ItemColumn'

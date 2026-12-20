@@ -1,3 +1,6 @@
+import type {
+  DeepReadonly, SnapshotBootstrapPath, SnapshotEligibilityContext, SnapshotIdentity, SnapshotManifest,
+} from '../../../../shared/snapshot-eligibility.mjs'
 import type { Comp, CompDetail, ItemStat, Lookups, Queue, TierList, UnitItemsProcessed, UnitStat } from 'types'
 
 export interface ApiResponse<T> {
@@ -75,4 +78,15 @@ export interface DatatftResponse {
   counts: { guides: number, extra: number }
   guides: Record<string, DatatftGuide>
   extra: DatatftExtra[]
+}
+
+/** 仅由真实 client bootstrap 成功工厂签发；运行时身份由模块私有 WeakMap 核验。 */
+declare const qualifiedSnapshotBrand: unique symbol
+export interface QualifiedSnapshot {
+  readonly [qualifiedSnapshotBrand]: true
+  readonly identity: SnapshotIdentity
+  readonly manifest: DeepReadonly<SnapshotManifest>
+  readonly meta: DeepReadonly<Record<string, unknown>>
+  readonly qualification: SnapshotEligibilityContext
+  readonly documents: DeepReadonly<Record<SnapshotBootstrapPath, unknown>>
 }

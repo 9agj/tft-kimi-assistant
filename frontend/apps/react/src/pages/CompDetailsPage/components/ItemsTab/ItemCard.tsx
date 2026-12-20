@@ -1,107 +1,17 @@
-import type { CompItem, Unit } from 'types'
-import { memo, useMemo } from 'react'
-import { Tooltip, TooltipContent, TooltipTrigger } from 'ui'
-import { Champion, Impact, Item } from '@/components'
-import { useAdaptiveList } from '@/hooks'
+import type { CompItem } from 'types'
+import { memo } from 'react'
+import { Champion, Impact, Item, MetricValue } from '@/components'
 import { useGlobalStore } from '@/store/globalStore'
+import { finiteNumber } from '../../detailModel'
 
-interface ItemCardProps {
-  item: CompItem
-}
-
-export const ItemCard = memo(({ item }: ItemCardProps) => {
-  const itemsById = useGlobalStore(s => s.lookupsIndex.itemsById)
-
-  const itemMeta = useMemo(() => itemsById[item.itemNames], [itemsById, item.itemNames])
-  const components = itemMeta?.composition ?? []
-
-  const recommendedUnits = item?.units ?? []
-
-  const { containerRef, visibleItems, remainingCount, showMore } = useAdaptiveList<Unit>({
-    items: recommendedUnits,
-    itemWidth: 16,
-    moreButtonWidth: 16,
-    minVisible: 1,
-  })
-
-  return (
-    <div className="bg-linear-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-md p-1.5 border border-white/10 hover:border-blue-500/50 transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/20">
-      <div className="grid grid-cols-[30px_2fr_2fr_3fr] sm:grid-cols-[180px_2fr_4fr_3fr] gap-2 items-center pl-2">
-        <Item
-          id={item.itemNames}
-          className="size-6"
-          showTooltip={false}
-          wrapperClassName="flex justify-start items-center gap-2"
-          renderExtra={data => (
-            <span className="hidden sm:block text-[10px] sm:text-xs text-gray-400">
-              {data?.name}
-            </span>
-          )}
-        />
-
-        <div className="flex items-center gap-1 justify-center">
-          {components[0] && (
-            <Item id={components[0]} className="size-4 sm:size-5" showTooltip={false} />
-          )}
-          {components[0] && components[1] && (
-            <span className="text-gray-500 text-xs">+</span>
-          )}
-          {components[1] && (
-            <Item id={components[1]} className="size-4 sm:size-5" showTooltip={false} />
-          )}
-        </div>
-
-        <div className="flex items-center gap-1 justify-self-center">
-          {item.avg != null && Number.isFinite(item.avg) && (
-            <>
-              <span className="text-gray-400 text-[10px] sm:text-xs">影响</span>
-              <Impact avgRank={item.avg!} className="text-[10px] sm:text-xs" />
-            </>
-          )}
-        </div>
-
-        <div ref={containerRef} className="flex items-center gap-1 min-w-0 justify-end">
-          {visibleItems.map((unit, index) => (
-            unit.units && (
-              <Champion
-                key={`${unit.units}-${index}`}
-                id={unit.units}
-                showTooltip
-                className="size-4 sm:size-5"
-              />
-            )
-          ))}
-          {showMore && (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <div className="w-4 h-4 rounded border border-white/20 bg-gray-700/50 flex items-center justify-center text-white text-[7px] font-bold cursor-pointer shrink-0">
-                  +
-                  {remainingCount}
-                </div>
-              </TooltipTrigger>
-              <TooltipContent
-                side="top"
-                className="bg-black/90 text-white border-white/10"
-              >
-                <div className="flex flex-wrap gap-1 max-w-[200px]">
-                  {recommendedUnits.slice(visibleItems.length).map((unit, index) => (
-                    unit.units && (
-                      <Champion
-                        key={`${unit.units}-${visibleItems.length + index}`}
-                        id={unit.units}
-                        className="size-4"
-                        showTooltip={false}
-                      />
-                    )
-                  ))}
-                </div>
-              </TooltipContent>
-            </Tooltip>
-          )}
-        </div>
-      </div>
-    </div>
-  )
+export const ItemCard = memo(({ item }: { item: CompItem }) => {
+  const items = useGlobalStore(s => s.lookupsIndex.itemsById)
+  const meta = items[item.itemNames]
+  const components = meta?.composition ?? []
+  return <article className="km-detail-item-card"><header className="km-hero-build-heading"><Item id={item.itemNames} className="km-detail-item-large" showTooltip={false} /><h3>{meta?.name || item.itemNames}</h3></header>
+    {!!components.length && <div className="km-item-components"><span>合成</span>{components.map((id, index) => <span key={`${id}-${index}`}><Item id={String(id)} className="km-detail-item" /><span>{items[id]?.name || id}</span></span>)}</div>}
+    <div className="km-build-metrics"><MetricValue value={item.avg} format="rank" label="平均排名" /><MetricValue value={item.count} format="count" label="样本量" />{finiteNumber(item.avg) && <span className="km-item-impact">排名影响 <Impact avgRank={item.avg} /></span>}</div>
+    <details className="km-details-expand"><summary>装备使用英雄 · {item.units?.filter(unit => unit.units).length ?? 0}</summary>{item.units?.some(unit => unit.units) ? <div className="km-item-users">{item.units.map((unit, index) => unit.units && <div className="km-item-user" key={`${unit.units}-${index}`}><Champion id={unit.units} showName className="km-detail-portrait" /><div><MetricValue value={unit.avg} format="rank" label="平均排名" /><MetricValue value={unit.count} format="count" label="样本量" /></div></div>)}</div> : <p className="km-details-note">当前来源暂缺逐英雄样本。</p>}</details>
+  </article>
 })
-
 ItemCard.displayName = 'ItemCard'

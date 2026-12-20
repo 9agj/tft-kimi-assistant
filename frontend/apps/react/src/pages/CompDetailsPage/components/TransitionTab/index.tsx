@@ -1,171 +1,62 @@
-import type { Option } from 'types'
-import type { TransitionAnalysis, UnitAnalysis } from './helpers'
+import type { OpggGuide, Option } from 'types'
+import type { UnitAnalysis } from './helpers'
 import { memo, useCallback, useMemo } from 'react'
-import { ScrollArea, Tooltip, TooltipContent, TooltipTrigger } from 'ui'
-import { Champion, EmptyState } from '@/components'
-import { useUnitsUtils } from '@/hooks'
+import { Champion, MetricValue, StatePanel } from '@/components'
 import { useGlobalStore } from '@/store/globalStore'
+import { sourceLabel } from '@/utils/presentation'
+import { hasPosition, optionGroups } from '../../detailModel'
+import { OptionLine } from '../OptionLine'
+import { BoardObjectsDetails, FormationBoard } from '../OverviewTab/FormationBoard'
 import { analyzeTransitions, parseOptions } from './helpers'
 
-export interface TransitionTabProps {
-  earlyOptions?: Record<string, Option[]>
-  options?: Record<string, Option[]>
+export interface TransitionTabProps { earlyOptions?: Record<string, Option[]>, options?: Record<string, Option[]>, buildup?: OpggGuide['buildup'], source?: string }
+const preserveOrder = (units: string[]) => units
+const CATEGORIES = [{ key: 'core', label: '核心' }, { key: 'recommended', label: '推荐' }, { key: 'optional', label: '备选' }] as const
+
+function UnitGroup({ units }: { units: UnitAnalysis[] }) {
+  return <div className="km-transition-units">{units.map(item => <div key={item.unit}><Champion id={item.unit} showName className="km-detail-portrait" /><MetricValue value={item.rate * 100} format="percent" label="占比" /><MetricValue value={item.count} format="count" label="样本量" /></div>)}</div>
 }
 
-function extractCoreUnits(builds: Array<{ units: string[], count: number }>): string[] {
-  const topBuilds = builds.slice(0, 10)
-  if (topBuilds.length === 0)
-    return []
-
-  const unitCounts = new Map<string, number>()
-  for (const build of topBuilds) {
-    for (const unit of build.units) {
-      unitCounts.set(unit, (unitCounts.get(unit) ?? 0) + 1)
-    }
-  }
-
-  const threshold = Math.ceil(topBuilds.length * 0.8)
-  return Array.from(unitCounts.entries())
-    .filter(([, count]) => count >= threshold)
-    .map(([unit]) => unit)
+type Buildup = NonNullable<OpggGuide['buildup']>[number]
+function boardLevels(route: Buildup) {
+  return [...new Set([...Object.keys(route.boards ?? {}), ...Object.keys(route.boardObjects ?? {}), ...Object.keys(route.boardObjectsComplete ?? {})])].sort((a, b) => Number(a) - Number(b))
+}
+function positionedLevels(route: Buildup) {
+  return boardLevels(route).filter(level => route.boards?.[level]?.some(entry => hasPosition(entry.position)) || route.boardObjects?.[level]?.some(object => hasPosition(object.position)))
+}
+function boardContext(route: Buildup, routeIndex: number, level: string) {
+  return `原路线 ${route.name ?? '名称未提供'} · variantIndex ${routeIndex} · level ${level} · levelSet ${route.levelSet ?? '未提供'}`
+}
+function BuildupRoute({ route, routeIndex }: { route: Buildup, routeIndex: number }) {
+  const levels = positionedLevels(route)
+  return <article className="km-buildup-route" data-route-index={routeIndex}><header className="km-section-heading"><h3>{route.name || '运营路线'}</h3><span>人口范围 {route.levelSet ?? '—'}</span></header>{levels.map(level => {
+    const units = route.boards?.[level] ?? []
+    return <section className="km-buildup-level" key={level} data-board-level={level}><h4>{level} 人口</h4>{route.notes?.[level] && <p className="km-guide-prose">{route.notes[level]}</p>}<FormationBoard entries={units.map((entry, ordinal) => ({ ...entry, ordinal: entry.unitOrdinal ?? ordinal }))} objects={route.boardObjects?.[level]} complete={route.boardObjectsComplete?.[level]} context={boardContext(route, routeIndex, level)} />{units.some(entry => !hasPosition(entry.position)) && <p className="km-details-note">部分英雄暂缺站位，仍保留在棋子明细。</p>}</section>
+  })}</article>
 }
 
-const CATEGORY_STYLES = {
-  core: { color: '#fbbf24', label: '核心', opacity: 1 },
-  recommended: { color: '#60a5fa', label: '推荐', opacity: 0.7 },
-  optional: { color: '#6b7280', label: '备选', opacity: 0.45 },
-}
-
-const UnitWithRate = memo(({ item }: { item: UnitAnalysis }) => {
-  const ratePercent = Math.round(item.rate * 100)
-  const style = CATEGORY_STYLES[item.category]
-
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <div className="relative" style={{ opacity: style.opacity }}>
-          <Champion id={item.unit} className="size-7 sm:size-8" showTooltip={false} />
-          <div
-            className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 h-1 rounded-full"
-            style={{
-              width: `${Math.max(ratePercent * 0.8, 20)}%`,
-              backgroundColor: style.color,
-            }}
-          />
-        </div>
-      </TooltipTrigger>
-      <TooltipContent side="top" className="text-xs">
-        <div className="font-medium" style={{ color: style.color }}>{style.label}</div>
-        <div className="text-gray-400">
-          {ratePercent}
-          % ·
-          {' '}
-          {item.count}
-          场
-        </div>
-      </TooltipContent>
-    </Tooltip>
-  )
-})
-
-UnitWithRate.displayName = 'UnitWithRate'
-
-const UnitGroup = memo(({ units }: { units: UnitAnalysis[] }) => (
-  <div className="flex flex-wrap gap-1">
-    {units.map(item => <UnitWithRate key={item.unit} item={item} />)}
-  </div>
-))
-
-UnitGroup.displayName = 'UnitGroup'
-
-const TransitionLevelRow = memo(({ transition }: { transition: TransitionAnalysis }) => {
-  const { level, core, recommended, optional } = transition
-  const hasContent = core.length > 0 || recommended.length > 0 || optional.length > 0
-
-  if (!hasContent)
-    return null
-
-  const groups = [core, recommended, optional].filter(g => g.length > 0)
-
-  return (
-    <div className="rounded-lg bg-white/5 border border-white/5 p-2 sm:p-2.5">
-      <div className="flex items-start gap-2 sm:gap-3">
-        <div className="shrink-0 size-7 sm:size-8 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-sm font-bold text-gray-300">
-          {level}
-        </div>
-
-        {/* 小屏：换行 */}
-        <div className="flex flex-col gap-2.5 sm:hidden">
-          {groups.map((g, i) => <UnitGroup key={i} units={g} />)}
-        </div>
-
-        {/* 大屏：分割线 */}
-        <div className="hidden sm:flex sm:flex-wrap sm:items-center sm:gap-1">
-          {groups.map((g, i) => (
-            <div key={i} className="flex items-center gap-1">
-              {i > 0 && <div className="w-px h-6 bg-white/10 mx-1" />}
-              {g.map(item => <UnitWithRate key={item.unit} item={item} />)}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-})
-
-TransitionLevelRow.displayName = 'TransitionLevelRow'
-
-export const TransitionTab = memo(({ earlyOptions, options }: TransitionTabProps) => {
-  const { sortUnitsByCost } = useUnitsUtils()
+export const TransitionTab = memo(({ earlyOptions, options, buildup = [], source }: TransitionTabProps) => {
   const unitsById = useGlobalStore(s => s.lookupsIndex.unitsById)
-
-  const getUnitCost = useCallback((unitId: string): number => {
-    return unitsById[unitId]?.cost ?? 5
-  }, [unitsById])
-
-  const earlyBuilds = useMemo(
-    () => parseOptions(earlyOptions ?? {}, sortUnitsByCost),
-    [earlyOptions, sortUnitsByCost],
-  )
-
-  const lateBuilds = useMemo(
-    () => parseOptions(options ?? {}, sortUnitsByCost).filter(lb => lb.level !== '11'),
-    [options, sortUnitsByCost],
-  )
-
+  const getUnitCost = useCallback((id: string) => unitsById[id]?.cost ?? 5, [unitsById])
+  const groups = useMemo(() => {
+    const merged = new Map(optionGroups(earlyOptions).map(group => [group.level, group.entries]))
+    for (const group of optionGroups(options)) merged.set(group.level, [...(merged.get(group.level) ?? []), ...group.entries])
+    return [...merged].map(([level, entries]) => ({ level, entries })).sort((a, b) => Number(a.level) - Number(b.level))
+  }, [earlyOptions, options])
   const transitions = useMemo(() => {
-    const levelMap = new Map<string, typeof earlyBuilds[0]>()
-    for (const lb of earlyBuilds)
-      levelMap.set(lb.level, lb)
-    for (const lb of lateBuilds)
-      levelMap.set(lb.level, lb)
-
-    const allLevelBuilds = Array.from(levelMap.values()).sort((a, b) => Number(a.level) - Number(b.level))
-    if (allLevelBuilds.length === 0)
-      return []
-
-    const lastLevel = allLevelBuilds[allLevelBuilds.length - 1]!
-    const coreUnits = extractCoreUnits(lastLevel.builds)
-    const transitionLevels = allLevelBuilds.slice(0, -1)
-
-    return analyzeTransitions(transitionLevels, coreUnits, getUnitCost)
-  }, [earlyBuilds, lateBuilds, getUnitCost])
-
-  if (transitions.length === 0) {
-    return <EmptyState message="暂无过渡阵容" />
-  }
-
-  return (
-    <div className="flex flex-col h-full">
-      <ScrollArea className="h-[calc(100vh-55px)] sm:h-[calc(100vh-80px)]">
-        <div className="flex flex-col gap-2 p-2 px-3">
-          {transitions.map(trans => (
-            <TransitionLevelRow key={trans.level} transition={trans} />
-          ))}
-        </div>
-      </ScrollArea>
-    </div>
-  )
+    const builds = parseOptions(Object.fromEntries(groups.map(group => [group.level, group.entries])), preserveOrder).filter(group => group.level !== '11')
+    const final = builds[builds.length - 1]
+    if (!final) return []
+    const counts = new Map<string, number>()
+    const top = final.builds.slice(0, 10)
+    top.forEach(build => new Set(build.units).forEach(unit => counts.set(unit, (counts.get(unit) ?? 0) + 1)))
+    const core = [...counts].filter(([, count]) => count >= Math.ceil(top.length * .8)).map(([unit]) => unit)
+    return analyzeTransitions(builds.slice(0, -1), core, getUnitCost).filter(level => level.totalGames > 0)
+  }, [groups, getUnitCost])
+  const routes = buildup.map((route, routeIndex) => ({ route, routeIndex }))
+  const positionedRoutes = routes.filter(({ route }) => positionedLevels(route).length > 0)
+  const diagnostics = routes.flatMap(({ route, routeIndex }) => boardLevels(route).filter(level => !positionedLevels(route).includes(level) && (!!route.boardObjects?.[level]?.length || route.boardObjectsComplete?.[level] !== undefined)).map(level => ({ route, routeIndex, level })))
+  if (!groups.length && !positionedRoutes.length && !diagnostics.length) return <StatePanel kind="partial" title="暂无过渡配置" description={`${sourceLabel(source)} 暂缺分人口队伍与运营路线。成型阵容仍在概览页签。`} />
+  return <div className="km-details-stack">{!!positionedRoutes.length && <section className="km-details-section"><header className="km-section-heading"><h2>OP.GG 运营路线</h2><span>源站推荐 · 逐人口配置</span></header>{positionedRoutes.map(({ route, routeIndex }) => <BuildupRoute key={`${route.name}-${routeIndex}`} route={route} routeIndex={routeIndex} />)}</section>}{diagnostics.map(({ route, routeIndex, level }) => <div key={`${routeIndex}-${level}`} data-buildup-diagnostics data-route-index={routeIndex} data-board-level={level}><BoardObjectsDetails objects={route.boardObjects?.[level]} complete={route.boardObjectsComplete?.[level]} context={boardContext(route, routeIndex, level)} /></div>)}{!!transitions.length && <section className="km-details-section"><h2>过渡阵容分析</h2><p className="km-details-note">按此来源已提供的分人口样本推导核心/推荐/备选；占比的分母为该人口配置样本，独立于全局登场率。</p>{transitions.map(transition => <article className="km-transition-level" key={transition.level}><h3>{transition.level} 人口</h3>{CATEGORIES.map(category => !!transition[category.key].length && <section key={category.key}><h4>{category.label}</h4><UnitGroup units={transition[category.key]} /></section>)}</article>)}</section>}{!!groups.length && <section className="km-details-section"><h2>全部分人口配置</h2><p className="km-details-note">保留来源内每条配置及单位原顺序；缺统计显示 —。</p>{groups.map(group => <details className="km-details-expand km-option-level" key={group.level} open><summary>{group.level} 人口 · {group.entries.length} 套配置</summary>{group.entries.map((option, index) => <OptionLine key={index} option={option} index={index} />)}</details>)}</section>}</div>
 })
-
 TransitionTab.displayName = 'TransitionTab'

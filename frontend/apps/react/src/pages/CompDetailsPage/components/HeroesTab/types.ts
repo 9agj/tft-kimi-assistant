@@ -1,7 +1,8 @@
 export interface ChampionItemEntry {
   itemName: string
-  count: number
-  avg: number
+  count?: number
+  avg?: number
+  scoreAvailable?: boolean
   importance: number
   relativeScore: number
   composition: string[]

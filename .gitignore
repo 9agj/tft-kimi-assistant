@@ -36,3 +36,8 @@ signing.env
 *.jks
 *.p12
 android/assets/www/
+
+# 本机回收站残留与会话证据（不进入公开仓库）
+**/.trashed-*
+data-pull-*/
+tft基米助手全面接手-*/

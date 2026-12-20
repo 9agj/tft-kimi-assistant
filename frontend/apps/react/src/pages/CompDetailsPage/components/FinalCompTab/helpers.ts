@@ -14,8 +14,8 @@ export function formatAvg(avg?: number): string {
 
 export interface ParsedBuild {
   units: string[]
-  count: number
-  avg: number
+  count?: number
+  avg?: number
 }
 
 interface LevelBuilds {
@@ -24,7 +24,7 @@ interface LevelBuilds {
 }
 
 interface FlexSlot {
-  options: Array<{ unit: string, count: number, avgRank: number }>
+  options: Array<{ unit: string, count?: number, avgRank?: number }>
 }
 
 interface FinalCompAnalysis {
@@ -40,13 +40,13 @@ export function parseOptions(
   return Object.entries(options)
     .map(([level, opts]) => {
       const builds = opts
-        .filter(opt => opt.unit_list && opt.count)
+        .filter(opt => parseUnitList(opt.unit_list).length > 0)
         .map(opt => ({
           units: sortUnitsByCost(parseUnitList(opt.unit_list)),
-          count: opt.count ?? 0,
-          avg: opt.avg ?? 4.5,
+          count: opt.count,
+          avg: opt.avg,
         }))
-        .sort((a, b) => b.count - a.count)
+        .sort((a, b) => (b.count ?? -1) - (a.count ?? -1))
 
       return { level, builds }
     })
@@ -61,21 +61,27 @@ export function analyzeFinalComp(builds: ParsedBuild[]): FinalCompAnalysis {
     return { coreUnits: [], flexSlots: [], topBuilds: [] }
   }
 
-  const unitStats = new Map<string, { count: number, weightedCount: number, totalAvg: number }>()
+  const unitStats = new Map<string, { count: number, weightedCount: number, averageCount: number, totalAvg: number, hasCount: boolean }>()
 
   for (const build of topBuilds) {
-    for (const unit of build.units) {
-      const stats = unitStats.get(unit) ?? { count: 0, weightedCount: 0, totalAvg: 0 }
+    for (const unit of new Set(build.units)) {
+      const stats = unitStats.get(unit) ?? { count: 0, weightedCount: 0, averageCount: 0, totalAvg: 0, hasCount: false }
       stats.count += 1
-      stats.weightedCount += build.count
-      stats.totalAvg += build.avg * build.count
+      if (typeof build.count === 'number' && Number.isFinite(build.count) && build.count >= 0) {
+        stats.hasCount = true
+        stats.weightedCount += build.count
+        if (typeof build.avg === 'number' && Number.isFinite(build.avg)) {
+          stats.averageCount += build.count
+          stats.totalAvg += build.avg * build.count
+        }
+      }
       unitStats.set(unit, stats)
     }
   }
 
   const coreThreshold = Math.ceil(topBuilds.length * 0.8)
   const coreUnits: string[] = []
-  const flexUnitStats: Array<{ unit: string, count: number, avgRank: number }> = []
+  const flexUnitStats: Array<{ unit: string, count?: number, avgRank?: number }> = []
 
   for (const [unit, stats] of unitStats) {
     if (stats.count >= coreThreshold) {
@@ -84,13 +90,13 @@ export function analyzeFinalComp(builds: ParsedBuild[]): FinalCompAnalysis {
     else {
       flexUnitStats.push({
         unit,
-        count: stats.weightedCount,
-        avgRank: stats.totalAvg / stats.weightedCount,
+        count: stats.hasCount ? stats.weightedCount : undefined,
+        avgRank: stats.averageCount > 0 ? stats.totalAvg / stats.averageCount : undefined,
       })
     }
   }
 
-  flexUnitStats.sort((a, b) => b.count - a.count)
+  flexUnitStats.sort((a, b) => (b.count ?? -1) - (a.count ?? -1))
 
   const flexSlots: FlexSlot[] = flexUnitStats.length > 0 ? [{ options: flexUnitStats }] : []
 
@@ -108,7 +114,7 @@ export function calculateTraits(
 ): Array<{ traitId: string, level: number, count: number }> {
   const traitCounts = new Map<string, number>()
 
-  for (const unitId of units) {
+  for (const unitId of new Set(units)) {
     const unit = unitsById[unitId]
     if (!unit?.traits)
       continue

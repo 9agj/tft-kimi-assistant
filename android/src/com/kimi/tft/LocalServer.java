@@ -52,12 +52,22 @@ public final class LocalServer {
             if (p.startsWith("/api/")) {
                 String name = p.substring(5);
                 if (name.equals("manifest.json")) bytes = data.status().getBytes("UTF-8");
-                else {
+                else if (data.loading()) {
+                    // 加载中：业务文档 503（不是 404），让前端把「正在校验资格」与「没有合格包」分开。
+                    reply(client, 503, "application/json",
+                            "{\"success\":false,\"message\":\"数据资格校验中，请稍候\",\"reason\":\"SNAPSHOT_LOADING\"}"
+                                    .getBytes("UTF-8"), false);
+                    return;
+                } else {
                     if (name.equals("unit-items")) name = "unitItems";
                     if (!name.endsWith(".json")) name += ".json";
                     bytes = data.readApi(name);
                 }
                 resolved = name.endsWith(".json") ? name : name + ".json";
+            } else if (p.startsWith("/tools/")) {
+                // 外站工具镜像（如 /tools/hezo/index.html）：直接取 APK assets 同名路径，不进 www。
+                String asset = p.substring(1);
+                bytes = readAsset(asset);
             } else {
                 String asset = p.startsWith("/cdn/") || p.startsWith("/art/") ? p.substring(1) : "www" + p;
                 bytes = readAsset(asset);

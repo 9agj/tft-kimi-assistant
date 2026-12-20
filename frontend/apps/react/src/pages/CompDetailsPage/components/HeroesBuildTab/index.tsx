@@ -1,49 +1,44 @@
-import type { Build } from 'types'
+import type { Build, Comp } from 'types'
 import { memo } from 'react'
-import { Champion, EmptyState, Item } from '@/components'
+import { Champion, Item, MetricValue, StatePanel } from '@/components'
+import { LookupCardBadge, LookupField } from '@/components/common/SourceStamp'
 import { useGlobalStore } from '@/store/globalStore'
+import { sourceLabel, unitAppearance } from '@/utils/presentation'
+import { finiteNumber, rosterEntries } from '../../detailModel'
 
 export interface HeroesBuildTabProps {
   builds: Build[]
+  units?: string[]
+  stars?: string[]
+  stars4?: string[]
+  unitInstances?: Comp['unitInstances']
+  source?: string
+  equipmentOnly?: boolean
 }
 
-/**
- * dataTFT 阵容的「英雄」页签。
- * dataTFT 只提供「每个英雄穿哪三件」，没有登场率/平均排名这类统计，
- * 所以这里只列英雄与它的成型装备，不编造任何数值。
- */
-export const HeroesBuildTab = memo(({ builds }: HeroesBuildTabProps) => {
+export const HeroesBuildTab = memo(({ builds, units = [], stars = [], stars4 = [], unitInstances, source, equipmentOnly }: HeroesBuildTabProps) => {
   const unitsById = useGlobalStore(s => s.lookupsIndex.unitsById)
-
-  const rows = (builds ?? []).filter(b => b?.unit && Array.isArray(b.buildName) && b.buildName.length > 0)
-
-  if (rows.length === 0)
-    return <EmptyState message="dataTFT 未提供英雄装备数据" />
-
-  return (
-    <div className="flex flex-col gap-2 px-1 py-2">
-      <div className="px-2 py-2 bg-white/5 rounded-lg border border-white/10 text-[10px] sm:text-xs text-gray-400 font-medium">
-        英雄成型装备（来自 dataTFT 阵容，不含登场率统计）
-      </div>
-      {rows.map((b) => {
-        const unit = unitsById[b.unit as string]
-        return (
-          <div
-            key={b.unit}
-            className="flex items-center gap-3 px-2 py-2 rounded-lg bg-white/5 border border-white/10"
-          >
-            <Champion id={b.unit as string} className="size-9 shrink-0" showTooltip />
-            <div className="min-w-0 flex-1">
-              <div className="text-sm text-white/90 truncate">{unit?.name ?? b.unit}</div>
-              <div className="mt-1 flex items-center gap-1">
-                {(b.buildName ?? []).map(itemName => (
-                  <Item key={itemName} id={itemName} className="size-6" showTooltip />
-                ))}
-              </div>
-            </div>
-          </div>
-        )
-      })}
-    </div>
-  )
+  const itemsById = useGlobalStore(s => s.lookupsIndex.itemsById)
+  const snapshot = useGlobalStore(s => s.snapshot)
+  const equipmentList = (ids: string[]) => <ul className="km-build-items">{ids.map((item, index) => <li key={`${item}-${index}`}><Item id={item} className="km-detail-item" /><span>{itemsById[item]?.name || item}<LookupCardBadge snapshot={snapshot} table="items" id={item} /></span></li>)}</ul>
+  const rows = rosterEntries(units.length ? units : builds.flatMap(build => build.unit ? [build.unit] : []), builds, [], unitInstances)
+  if (!rows.length) return <StatePanel kind="partial" title="暂无阵容英雄" description={`${sourceLabel(source)} 当前未提供英雄构成。`} />
+  return <section className="km-details-section"><header className="km-section-heading"><h2>{equipmentOnly ? '成型装备' : '英雄与成型装备'}</h2><span>{sourceLabel(source)} · 常见推荐</span></header>
+    <p className="km-details-note">按源站阵容顺序展示；同名英雄的不同副本独立保留。装备推荐与战绩统计分别标注。</p>
+    <div className="km-hero-builds">{rows.map(({ unit: id, ordinal, occurrence, build }) => {
+      const unit = unitsById[id]
+      const { stars: star, items: equipment } = unitAppearance({ units, unitInstances, source, stars, stars_4: stars4, builds }, id, ordinal)
+      const recommendation = build?.buildName ?? []
+      const separate = !!recommendation.length && (equipment.length !== recommendation.length || equipment.some((value, i) => value !== recommendation[i]))
+      const duplicate = rows.filter(row => row.unit === id).length > 1
+      return <article className="km-hero-build" key={`${id}-${ordinal}`} data-unit-id={id} data-unit-ordinal={ordinal} data-unit-stars={star} data-unit-items={equipment.join(',')}>
+        <div className="km-hero-build-heading"><Champion id={id} className="km-detail-portrait" unitOrdinal={ordinal} starTier={star} items={equipment} /><div><h3>{unit?.name || id}{duplicate && <span className="km-unit-copy">副本 {occurrence + 1}</span>}</h3><p className="km-details-note"><LookupField snapshot={snapshot} table="units" id={id} field="cost">{unit?.cost != null ? `${unit.cost} 费` : '费用未知'}</LookupField>{!star && ' · 星级暂缺'}</p><LookupCardBadge snapshot={snapshot} table="units" id={id} /></div></div>
+        {!!equipment.length && equipmentList(equipment)}
+        {separate && <><p className="km-details-note">{finiteNumber(build?.avg) || finiteNumber(build?.count) ? '出装统计' : '成型推荐'} · 独立配置</p>{equipmentList(recommendation)}</>}
+        {!equipment.length && !separate && <p className="km-details-note">该英雄暂缺成型装备推荐。</p>}
+        {(finiteNumber(build?.avg) || finiteNumber(build?.count)) && <div className="km-build-metrics"><MetricValue value={build?.avg} format="rank" label="此配置平均排名" /><MetricValue value={build?.count} format="count" label="此配置样本量" /></div>}
+      </article>
+    })}</div>
+  </section>
 })
+HeroesBuildTab.displayName = 'HeroesBuildTab'

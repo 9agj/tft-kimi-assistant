@@ -48,7 +48,20 @@ public final class OverlayService extends Service {
         try {
             runtime = AppRuntime.get(this);
             String comp = intent == null ? prefs.getString("comp", "") : intent.getStringExtra("compId");
-            if (comp == null || !comp.matches("comp_19_[0-9]+_[0-9]+_(pbe|ranked)")) { stopSelf(); return START_NOT_STICKY; }
+            if (!CompIds.isValid(comp)) {
+                // 错误新 intent 只反馈，不关闭已存在的有效悬浮窗、不改 prefs。
+                android.util.Log.w("KimiOverlay", "阵容 ID 无效");
+                android.widget.Toast.makeText(this, "阵容 ID 无效", android.widget.Toast.LENGTH_LONG).show();
+                if (panel == null) stopSelf();
+                return START_NOT_STICKY;
+            }
+            String blocked = runtime.data.compGateReason(comp);
+            if (blocked != null) {
+                android.util.Log.w("KimiOverlay", blocked);
+                android.widget.Toast.makeText(this, blocked, android.widget.Toast.LENGTH_LONG).show();
+                if (panel == null) stopSelf();
+                return START_NOT_STICKY;
+            }
             prefs.edit().putString("comp", comp).apply();
             if (panel == null) buildPanel();
             if (collapsed) expand();
@@ -68,26 +81,26 @@ public final class OverlayService extends Service {
         params.alpha = Math.max(.45f, Math.min(1f, prefs.getFloat("alpha", 1f)));
         panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setBackground(background(0xff111722, 16));
+        panel.setBackground(background(0xff101816, 16));
         panel.setElevation(dp(12));
         panel.setClipToOutline(true);
 
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setPadding(dp(10), dp(4), dp(4), dp(4));
-        header.setBackgroundColor(0xff223047);
+        header.setBackgroundColor(0xff22302a);
         ImageView cat = cat();
         header.addView(cat, new LinearLayout.LayoutParams(dp(30), dp(30)));
         cat.setContentDescription("收起为哈基米悬浮球");
         cat.setOnClickListener(v -> collapse());
-        TextView title = label("S19 · 阵容窗", 13, 0xfff1f5fb);
+        TextView title = label("S19 · 阵容窗", 13, 0xfff3f2e9);
         title.setPadding(dp(8), 0, 0, 0);
         header.addView(title, new LinearLayout.LayoutParams(0, dp(36), 1));
-        TextView hide = label("－", 22, 0xffc9d9ee);
+        TextView hide = label("－", 22, 0xffb6c5bc);
         hide.setContentDescription("收起悬浮窗");
         header.addView(hide, new LinearLayout.LayoutParams(dp(36), dp(36)));
         hide.setOnClickListener(v -> collapse());
-        TextView close = label("×", 24, 0xffffb6b1);
+        TextView close = label("×", 24, 0xfff2aba4);
         close.setContentDescription("关闭悬浮窗");
         header.addView(close, new LinearLayout.LayoutParams(dp(36), dp(36)));
         close.setOnClickListener(v -> stopSelf());
@@ -96,7 +109,7 @@ public final class OverlayService extends Service {
         panel.addView(header, new LinearLayout.LayoutParams(-1, dp(44)));
 
         web = new WebView(this);
-        web.setBackgroundColor(0xff111722);
+        web.setBackgroundColor(0xff101816);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setAllowFileAccess(false);
@@ -112,22 +125,22 @@ public final class OverlayService extends Service {
 
         LinearLayout footer = new LinearLayout(this);
         footer.setGravity(Gravity.CENTER_VERTICAL);
-        footer.setBackgroundColor(0xff223047);
+        footer.setBackgroundColor(0xff22302a);
         footer.setPadding(dp(10), 0, dp(3), 0);
-        TextView opacity = label("透明度", 11, 0xffc9d9ee);
+        TextView opacity = label("透明度", 11, 0xffb6c5bc);
         footer.addView(opacity, new LinearLayout.LayoutParams(dp(48), dp(32)));
         SeekBar alpha = new SeekBar(this);
         alpha.setMax(55);
         alpha.setProgress(Math.round(params.alpha * 100) - 45);
-        alpha.setProgressTintList(android.content.res.ColorStateList.valueOf(0xff75cfbf));
-        alpha.setThumbTintList(android.content.res.ColorStateList.valueOf(0xff75cfbf));
+        alpha.setProgressTintList(android.content.res.ColorStateList.valueOf(0xff8de0bc));
+        alpha.setThumbTintList(android.content.res.ColorStateList.valueOf(0xff8de0bc));
         alpha.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onStartTrackingTouch(SeekBar view) {}
             public void onStopTrackingTouch(SeekBar view) { remember(); }
             public void onProgressChanged(SeekBar view, int progress, boolean user) { if (user) { params.alpha = (45 + progress) / 100f; update(panel); } }
         });
         footer.addView(alpha, new LinearLayout.LayoutParams(0, dp(32), 1));
-        TextView resize = label("↘", 22, 0xffa5d9ee);
+        TextView resize = label("↘", 22, 0xffb7d8ee);
         resize.setContentDescription("拖动调整悬浮窗大小");
         resize.setOnTouchListener(new View.OnTouchListener() {
             float downX, downY; int width, height;
@@ -170,7 +183,7 @@ public final class OverlayService extends Service {
         windows.removeView(panel);
         params.width = dp(54); params.height = dp(54);
         ball = cat();
-        ball.setBackground(background(0xff223047, 27));
+        ball.setBackground(background(0xff22302a, 27));
         ball.setPadding(dp(4), dp(4), dp(4), dp(4));
         ball.setElevation(dp(9));
         ball.setContentDescription("哈基米悬浮球，点击展开阵容");
@@ -191,12 +204,12 @@ public final class OverlayService extends Service {
     private void updateBounds() { android.util.DisplayMetrics metrics = getResources().getDisplayMetrics(); screenWidth = metrics.widthPixels; screenHeight = metrics.heightPixels; }
     @Override public void onConfigurationChanged(android.content.res.Configuration configuration) { super.onConfigurationChanged(configuration); updateBounds(); if (params != null) { if (!collapsed) { params.width = Math.min(params.width, screenWidth - dp(8)); params.height = Math.min(params.height, screenHeight - dp(36)); } clamp(); update(collapsed ? ball : panel); } }
     private int dp(int n) { return Math.round(n * getResources().getDisplayMetrics().density); }
-    private GradientDrawable background(int color, int radius) { GradientDrawable bg = new GradientDrawable(); bg.setColor(color); bg.setCornerRadius(dp(radius)); bg.setStroke(dp(1), 0xff52657f); return bg; }
+    private GradientDrawable background(int color, int radius) { GradientDrawable bg = new GradientDrawable(); bg.setColor(color); bg.setCornerRadius(dp(radius)); bg.setStroke(dp(1), 0xff3e5448); return bg; }
     private TextView label(String text, int size, int color) { TextView view = new TextView(this); view.setText(text); view.setTextSize(size); view.setTextColor(color); view.setGravity(Gravity.CENTER_VERTICAL | Gravity.CENTER_HORIZONTAL); return view; }
     private ImageView cat() {
         ImageView image = new ImageView(this); image.setScaleType(ImageView.ScaleType.CENTER_CROP);
         try (InputStream input = getAssets().open("art/hachimi.png")) { image.setImageBitmap(BitmapFactory.decodeStream(input)); } catch (Exception ignored) {}
-        image.setBackground(background(0xff223047, 12)); image.setClipToOutline(true); return image;
+        image.setBackground(background(0xff22302a, 12)); image.setClipToOutline(true); return image;
     }
     @Override public void onDestroy() {
         if (params != null) remember();

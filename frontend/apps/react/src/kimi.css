@@ -1,220 +1,148 @@
+@import './tokens.css';
+
+/* DS-20261204-01 · 应用映射与语义组件。游戏费用/强化材质保持独立。 */
 html.kimi-theme {
-  color-scheme: dark;
-  --paper: #111722;
-  --surface: #1b2636;
-  --ink: #f1f5fb;
-  --text-secondary: #b7c4d6;
-  --line: #35455b;
-  --accent: #75cfbf;
-  --background: #111722;
-  --foreground: #f1f5fb;
-  --card: #1b2636;
-  --card-foreground: #f1f5fb;
-  --popover: #1b2636;
-  --popover-foreground: #f1f5fb;
-  --primary: #75cfbf;
-  --primary-foreground: #0e1d24;
-  --secondary: #253349;
-  --secondary-foreground: #f1f5fb;
-  --muted: #253349;
-  --muted-foreground: #b7c4d6;
-  --accent-foreground: #10242c;
-  --border: #35455b;
-  --input: #35455b;
-  --ring: #91d8ed;
-  font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --paper: var(--km-bg); --surface: var(--km-surface); --ink: var(--km-text); --text-secondary: var(--km-text-secondary); --line: var(--km-border);
+  --background: var(--km-bg); --foreground: var(--km-text); --card: var(--km-surface); --card-foreground: var(--km-text);
+  --popover: var(--km-surface-raised); --popover-foreground: var(--km-text); --primary: var(--km-accent); --primary-foreground: var(--km-on-accent);
+  --secondary: var(--km-surface-raised); --secondary-foreground: var(--km-text); --muted: var(--km-surface-raised); --muted-foreground: var(--km-text-secondary);
+  --accent: var(--km-surface-selected); --accent-foreground: var(--km-text); --border: var(--km-border); --input: var(--km-border-control); --ring: var(--km-focus);
+  font-family: var(--km-font); color-scheme: dark;
 }
-html, body, #root { height: 100%; margin: 0; background: var(--paper); color: var(--ink); }
-button, input { font: inherit; }
+html, body, #root { height: 100%; margin: 0; background: var(--km-bg); color: var(--km-text); }
+button, input, select { font: inherit; }
 button { cursor: pointer; touch-action: manipulation; }
-button:disabled { opacity: .6; cursor: wait; }
-button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid #91d8ed; outline-offset: 3px; }
-.kimi-app { position: relative; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; isolation: isolate; }
-.kimi-wallpaper { position: absolute; inset: 0; z-index: -1; background-position: center; background-size: cover; }
-.kimi-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 12px; flex-shrink: 0; }
-.kimi-brand { display: flex; gap: 12px; align-items: center; }
-.kimi-avatar { width: 46px; height: 46px; object-fit: cover; border-radius: 15px; border: 2px solid #516077; }
-.kimi-brand h1 { font-size: 20px; margin: 0 0 4px; font-weight: 650; letter-spacing: -.4px; color: var(--ink); }
-.kimi-brand p { font-size: 12px; color: var(--text-secondary); margin: 0; }
-.kimi-icon-button { display: flex; align-items: center; justify-content: center; background: #223047; border: 1px solid var(--line); border-radius: 12px; width: 40px; height: 40px; color: #d8e4f4; flex-shrink: 0; }
-.kimi-status-strip { display: flex; gap: 10px; align-items: center; font-size: 11px; color: var(--text-secondary); padding: 4px 20px 14px; flex-shrink: 0; }
-.kimi-season { color: #a5e4d8; background: #203c42; border: 1px solid #3a646b; border-radius: 7px; padding: 4px 7px; display: flex; gap: 5px; align-items: center; font-weight: 600; }
-.kimi-season i { width: 5px; height: 5px; background: #8ddbc9; border-radius: 50%; }
-.kimi-updated { margin-left: auto; white-space: nowrap; }
-.kimi-main { flex: 1; min-height: 0; padding: 0 10px; overflow: hidden; }
+button:disabled { opacity: var(--km-disabled-opacity); cursor: default; }
+:where(button, a, input, summary, select):focus-visible { outline: 2px solid var(--km-focus); outline-offset: 3px; }
+.kimi-app { height: 100dvh; min-width: 320px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; overflow: hidden; }
+.kimi-header { display: flex; justify-content: space-between; align-items: center; padding: max(8px, env(safe-area-inset-top)) 12px 6px; gap: 8px; }
+.kimi-brand { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.kimi-avatar { width: 32px; height: 32px; object-fit: cover; border: 1px solid var(--km-border-control); border-radius: 10px; }
+.kimi-brand h1 { font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: -.4px; }
+.kimi-brand p { color: var(--km-text-secondary); font-size: 12px; line-height: 18px; }
+.kimi-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: 0 0 44px; border: 1px solid var(--km-border); border-radius: var(--km-radius-control); background: var(--km-surface); color: var(--km-text-secondary); }
+.kimi-icon-button[aria-pressed='true'] { color: var(--km-accent); border-color: var(--km-accent); background: var(--km-surface-selected); }
+.kimi-status-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 0 12px 6px; font-size: 12px; color: var(--km-text-secondary); line-height: 18px; }
+.kimi-season { color: var(--km-brand); font-weight: 650; }
+.kimi-updated { margin-left: auto; overflow-wrap: anywhere; }
+.kimi-main { min-height: 0; min-width: 0; overflow: hidden; padding: 0 12px; }
 .kimi-page { height: 100%; min-height: 0; flex-direction: column; }
 .kimi-page > div { min-height: 0; }
-.kimi-page > div:has(>[data-slot='scroll-area']) { height: 100%; }
-.kimi-page [data-slot='scroll-area'] { flex: 1; min-height: 0; height: auto !important; }
-.kimi-page .virtual-scrollbar { min-height: 0; }
-.kimi-nav { display: flex; flex-shrink: 0; padding: 8px 14px max(12px, env(safe-area-inset-bottom)); gap: 4px; border-top: 1px solid var(--line); background: #162031; }
-.kimi-nav button { display: flex; gap: 5px; align-items: center; justify-content: center; flex-direction: column; flex: 1; padding: 8px 4px; border: 0; background: none; border-radius: 12px; color: #b7c4d6; font-size: 11px; }
-.kimi-nav button[aria-current='page'] { background: #26424b; color: #b4f0e4; font-weight: 650; }
-.kimi-comp-card { margin-bottom: 4px; border-radius: 15px !important; background: #1b2636 !important; padding: 14px 12px !important; border-color: var(--line) !important; box-shadow: 0 2px 9px #0002 !important; }
-.kimi-comp-card h3 { font-size: 14px !important; line-height: 1.5; }
-.kimi-comp-card .opacity-0 { opacity: 1; }
-.kimi-comp-card .pointer-events-none { opacity: 0 !important; }
-.kimi-comp-card [class*='gap-y-3'] { row-gap: 19px; padding-top: 4px; padding-bottom: 7px; }
-.kimi-comp-card button { min-width: 28px; min-height: 28px; }
-.kimi-comp-card [style*='text-shadow'], [data-slot='drawer-content'] [style*='text-shadow'] { text-shadow: none !important; }
-.kimi-comp-card [class*='text-[7px]'] { font-size: 9px; }
-:is(.kimi-app,[data-slot='drawer-content'],[data-slot='popover-content'],[data-slot='tooltip-content']) [class*='text-white'] { color: var(--ink) !important; }
-:is(.kimi-app,[data-slot='drawer-content'],[data-slot='popover-content']) :is([class*='text-gray-'],[class*='text-zinc-']) { color: #b7c4d6 !important; }
-:is(.kimi-app,[data-slot='drawer-content']) [class*='border-white'] { border-color: var(--line) !important; }
-:is(.kimi-app,[data-slot='drawer-content']) :is([class*='bg-white/5'],[class*='bg-black/30'],[class*='bg-black/20']) { background: #223047 !important; }
-:is(.kimi-app,[data-slot='drawer-content']) [class*='from-white/'] { background: #1b2636 !important; border-color: var(--line) !important; box-shadow: none !important; }
-:is(.kimi-app,[data-slot='drawer-content']) [class*='from-green-'] { background: none !important; color: #a4e2b4 !important; }
-:is(.kimi-app,[data-slot='drawer-content']) [class*='from-yellow-'] { background: none !important; color: #f7d789 !important; }
-:is(.kimi-app,[data-slot='drawer-content']) [class*='text-emerald-'] { color: #a4e2b4 !important; }
-:is(.kimi-app,[data-slot='drawer-content']) [class*='text-blue-'] { color: #afcff5 !important; }
-:is(.kimi-app,[data-slot='drawer-content']) [class*='text-yellow-'] { color: #f7d789 !important; }
-.kimi-app input, [data-slot='drawer-content'] input { color: var(--ink) !important; }
-.kimi-app input::placeholder { color: #b7c4d6 !important; }
-.kimi-app input[type='text'], .kimi-app input[type='search'] { min-height: 36px; font-size: 13px !important; }
-.kimi-app [data-slot='tabs-trigger'], [data-slot='drawer-content'] [data-slot='tabs-trigger'] { min-height: 32px; padding: 6px 10px; font-size: 12px; }
-.kimi-page [data-slot='tabs-list'] { height: 38px !important; }
-.kimi-page [data-slot='tabs-trigger'][data-state='active'] { background: #3a506b !important; color: #fff !important; }
-[data-slot='popover-content'], [data-slot='tooltip-content'] { background: #1b2636 !important; color: var(--ink) !important; border-color: #4a5a72 !important; box-shadow: 0 8px 30px #0006 !important; }
-[data-slot='popover-content'] { max-height: 70dvh; overflow: auto; }
-[data-slot='drawer-content'] { background: var(--paper) !important; background-image: none !important; height: 100dvh !important; min-height: 0 !important; width: 100vw !important; max-width: 100vw !important; border: 0 !important; border-radius: 0 !important; display: flex !important; flex-direction: column !important; }
-[data-slot='drawer-content'] [data-slot='tabs'] { min-height: 0; }
-[data-slot='drawer-content'] [data-slot='tabs'] > .relative.overflow-hidden { flex: 1; min-height: 0; height: auto; }
-[data-slot='drawer-content'] [data-slot='tabs-list'] { height: 40px !important; }
-[data-slot='drawer-content'] [data-slot='tabs-trigger'][data-state='active'] { background: #3a506b !important; color: #fff !important; }
-.kimi-detail-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 12px; gap: 8px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
-.kimi-detail-toolbar span { font-size: 12px; color: var(--text-secondary); }
-.kimi-detail-toolbar button { border: 0; background: none; display: flex; align-items: center; gap: 4px; font-size: 13px; color: #dce7f6; padding: 9px; border-radius: 9px; }
-.kimi-detail-toolbar .kimi-overlay-button { background: #315953; color: #d3fbf2; }
-.kimi-modal-backdrop { position: fixed; inset: 0; background: #02060bb3; z-index: 100; display: flex; align-items: flex-end; justify-content: center; backdrop-filter: blur(4px); }
-.kimi-settings { max-width: 560px; width: 100%; background: #182335; border: 1px solid var(--line); border-radius: 24px 24px 0 0; padding: 22px 22px 26px; max-height: 90dvh; overflow: auto; box-shadow: 0 -10px 60px #0005; }
-.kimi-sheet-heading { display: flex; justify-content: space-between; align-items: center; }
-.kimi-sheet-heading h2 { margin: 0; font-size: 22px; font-weight: 600; }
-.kimi-settings-copy { font-size: 13px; line-height: 1.8; color: var(--text-secondary); margin: 14px 0; }
-.kimi-data-card { display: grid; grid-template-columns: 90px 1fr; gap: 10px; background: #202e43; border: 1px solid var(--line); border-radius: 14px; padding: 16px; font-size: 12px; margin-bottom: 16px; line-height: 1.6; }
-.kimi-data-card span { color: var(--text-secondary); }
-.kimi-data-card strong { font-weight: 500; color: #eef4fc; word-break: break-word; }
-.kimi-primary { width: 100%; display: flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 12px; background: #75cfbf; color: #0e1d24; padding: 13px; font-size: 14px; font-weight: 650; }
-.kimi-help-card { display: flex; gap: 12px; margin: 20px 0 14px; color: #a6dfd3; }
-.kimi-help-card svg { flex-shrink: 0; }
-.kimi-help-card strong { font-size: 14px; font-weight: 600; }
-.kimi-help-card p { font-size: 12px; color: var(--text-secondary); line-height: 1.8; margin: 5px 0; }
-.kimi-footnote, .kimi-catalog-note { font-size: 11px; color: #b7c4d6; line-height: 1.8; margin: 8px 0; }
-.kimi-sync-message { color: #b3e5bd; font-size: 12px; display: flex; gap: 6px; align-items: center; }
-.kimi-traits-page { display: flex; flex-direction: column; height: 100%; gap: 10px; padding: 0 8px; }
-.kimi-search-panel, .kimi-page .catalog-search { flex-shrink: 0; background: #223047; border: 1px solid var(--line); border-radius: 12px; padding: 9px; }
-.kimi-scroll-content { overflow: auto; flex: 1; min-height: 0; padding-bottom: 12px; }
-.kimi-trait-card { border: 1px solid var(--line); border-radius: 14px; background: #1b2636; margin-bottom: 10px; padding: 14px; }
-.kimi-trait-card summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; list-style: none; }
-.kimi-trait-card summary > span { color: var(--text-secondary); font-size: 11px; }
-.kimi-trait-card summary > .kimi-trait-heading { display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 600; color: var(--ink); }
-.kimi-trait-card p { font-size: 13px; line-height: 1.8; color: #d0daea; white-space: pre-line; }
-.kimi-breakpoints { display: flex; gap: 6px; flex-wrap: wrap; }
-.kimi-breakpoints span { background: #293952; color: #dfebfc; font-size: 11px; padding: 5px 8px; border-radius: 6px; }
-.kimi-trait-units { display: flex; gap: 12px; flex-wrap: wrap; margin: 15px 0 9px; }
-.kimi-catalog-tools { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: #bdc9da; font-size: 11px; padding: 2px 4px; }
-.kimi-catalog-tools button { border: 1px solid #495d74; border-radius: 7px; padding: 6px 8px; color: #b4ecdf; background: #23404a; font-size: 11px; }
-.kimi-empty-note { padding: 9px 12px; margin: 6px 0; border-radius: 8px; border: 1px solid var(--line); background: #202e43; font-size: 12px; line-height: 1.7; color: #d3dfee; }
-.kimi-unit-ability { font-size: 12px; color: #eff5fd; line-height: 1.8; margin: 7px 0; text-align: left; }
-.kimi-unit-ability p, .kimi-item-description { white-space: pre-line; line-height: 1.8; font-size: 12px; color: #d0dcec; text-align: left; }
-.kimi-unit-ability input[type='range'] { width: 100%; }
-.kimi-item-icon { position: relative; overflow: hidden; flex-shrink: 0; background: #0b111a; border: 1px solid #58667a; border-radius: 4px; }
-.kimi-augment-icon { position:relative; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
-.augment-material { display:inline-block; width:100%; height:100%; line-height:0; background-image:var(--augment-tier-fill); background-size:100% 100%; filter:url(#kimi-augment-key) drop-shadow(0 0 2px var(--augment-tier-glow)); }
-.augment-material > .augment-glyph { display:block; width:100%; height:100%; object-fit:contain; filter:url(#kimi-augment-glyph); mix-blend-mode:multiply; }
-.augment-fallback { font-size:28px; color:currentColor; }
-[data-rarity='Silver'] { --rarity-color:#d3e3f7; --rarity-line:#7390b0; --rarity-bg:#24364d; }
-[data-rarity='Gold'] { --rarity-color:#ffe39a; --rarity-line:#af934e; --rarity-bg:#3d3522; }
-[data-rarity='Prismatic'] { --rarity-color:#e0d7ff; --rarity-line:#aa92d4; --rarity-bg:#342b49; }
-.augment-source-note { color:#c8d5e8; font-size:12px; margin:6px 0 2px; }
-.augment-tier-filter { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding-bottom:4px; }
-.augment-tier-filter button { display:flex; align-items:center; justify-content:center; gap:5px; min-height:40px; border:1px solid #4a5b73; border-radius:9px; background:#1e2a3d; color:#d0dcec; font-size:12px; padding:6px 4px; }
-.augment-tier-filter button[aria-selected='true'] { background:var(--rarity-bg,#345363); border-color:var(--rarity-line,#85c9d4); color:var(--rarity-color,#effbff); font-weight:650; }
-.rarity-dot { width:7px; height:7px; border-radius:50%; background:var(--rarity-color,#cfdeef); flex-shrink:0; }
-[data-rarity='Prismatic'] > .rarity-dot, [data-rarity='Prismatic'] .rarity-dot { background:linear-gradient(135deg,#a5e7fa,#d4c1ff,#f4bfdd); }
-.rarity-count { font-size:10px; color:inherit; opacity:.95; }
-.augment-groups { padding-bottom:15px; display:flex; flex-direction:column; gap:18px; }
-.augment-group-heading { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:650; color:var(--rarity-color); padding:8px 2px; margin:0 0 7px; border-bottom:1px solid var(--rarity-line); }
-.group-count { font-size:11px; color:#c5d1e2; font-weight:400; margin-left:auto; }
-.augment-card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
-.kimi-augment-card { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:9px; padding:12px 7px 10px; min-height:142px; background:#1b2636; border:1px solid var(--rarity-line); border-radius:12px; text-align:center; color:#f1f5fb; }
-.kimi-augment-card:hover, .kimi-augment-card[data-state='open'] { background:#253249; }
-.augment-card-icon { width:48px!important; height:48px!important; }
-.augment-card-name { font-size:13px; line-height:1.55; font-weight:600; min-height:40px; width:100%; overflow-wrap:anywhere; }
-.augment-variant { color:#bacbe2; font-size:11px; line-height:1.5; }
-.augment-ranking-note { color:#b9cbe3; font-size:11px; line-height:1.7; margin:0 0 4px; }
-.augment-stage-filter { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
-.augment-stage-filter button { min-height:36px; border:1px solid #4a5b73; border-radius:8px; background:#1e2a3d; color:#d0dcec; font-size:12px; padding:5px 4px; }
-.augment-stage-filter button[aria-pressed='true'] { background:#315b59; color:#d6fbef; border-color:#76bfb0; }
-.augment-grade-group > .augment-group-heading { color:#e5edf9; border-bottom-color:#4a607e; }
-.kimi-augment-card { position:relative; }
-.augment-grade-badge { position:absolute; top:6px; left:6px; width:22px; height:22px; font-size:11px; }
-.comp-tier[data-tier='Unrated'] { color:#c7d3e5; border-color:#667990; background:#2d3b4e; }
-.augment-rarity-badge { display:inline-flex; color:var(--rarity-color); background:var(--rarity-bg); border:1px solid var(--rarity-line); border-radius:5px; font-size:10px; line-height:1.6; padding:2px 7px; margin-top:auto; white-space:nowrap; }
-.augment-description { width:min(320px,90vw); padding:15px!important; }
-.augment-description-heading { display:flex; align-items:center; gap:11px; }
-.augment-description-heading > div { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
-.augment-description-heading strong { color:#f1f5fb; font-size:15px; }
-.augment-description > p { color:#d0dcec; font-size:13px; line-height:1.9; white-space:pre-line; margin:12px 0 0; }
-@media(min-width:700px) { .augment-card-grid { grid-template-columns:repeat(5,minmax(0,1fr)); } }
-@media(max-width:340px) { .augment-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .augment-tier-filter button { flex-wrap:wrap; gap:3px; font-size:11px; } }
-.kimi-item-icon > .item-image { width: 100%; height: 100%; object-fit: cover; display: block; }
-.kimi-item-icon[data-item-frame='Radiant'] { border-color: #efc66e; box-shadow: 0 0 0 .5px #efc66e; }
-.kimi-item-icon > .radiant-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; z-index: 2; }
-.comp-tier { display: inline-flex; align-items: center; justify-content: center; width: 27px; height: 27px; flex-shrink: 0; border: 1px solid; border-radius: 7px; font-size: 14px; font-weight: 800; }
-.comp-tier[data-tier='S'] { color: #ffb6b1; border-color: #ab6766; background: #503139; }
-.comp-tier[data-tier='A'] { color: #ffe298; border-color: #9c8652; background: #493f29; }
-.comp-tier[data-tier='B'] { color: #b7e9c9; border-color: #64846e; background: #284333; }
-.comp-tier[data-tier='C'] { color: #bddbff; border-color: #647fa3; background: #2b3d58; }
-.comp-tier[data-tier='D'] { color: #d0d9e8; border-color: #69768a; background: #323e50; }
-@media(min-width:700px) { .kimi-main { max-width: 960px; width: 100%; margin: auto; } .kimi-header, .kimi-status-strip { width: min(960px, 100%); align-self: center; } .kimi-nav { justify-content: center; } .kimi-nav button { flex: 0 1 150px; } }
-@media(max-width:380px) { .kimi-header { padding: 14px 16px 9px; } .kimi-brand h1 { font-size: 18px; } .kimi-status-strip { padding-left: 16px; padding-right: 16px; gap: 8px; font-size: 10px; } .kimi-updated { font-size: 10px; } .kimi-comp-card { padding: 12px 9px !important; } }
+.kimi-nav { display: flex; padding: 4px 8px max(4px, env(safe-area-inset-bottom)); background: var(--km-surface); border-top: 1px solid var(--km-border); gap: 4px; min-height: 56px; }
+.kimi-nav button { display: flex; flex: 1; flex-direction: column; justify-content: center; align-items: center; gap: 2px; min-height: 44px; padding: 4px; border: 0; border-radius: var(--km-radius-control); background: transparent; color: var(--km-text-secondary); font-size: 12px; min-width: 44px; line-height: 18px; }
+.kimi-nav button > svg { width: 18px; height: 18px; }
+.kimi-nav button[aria-current='page'] { background: var(--km-surface-selected); color: var(--km-accent); font-weight: 700; }
+.km-button, .kimi-primary { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--km-border-control); border-radius: var(--km-radius-control); font-size: 14px; font-weight: 600; background: var(--km-surface-raised); color: var(--km-text); }
+.kimi-primary { width: 100%; background: var(--km-accent); color: var(--km-on-accent); border-color: var(--km-accent); }
+.km-eyebrow { font-size: 12px; line-height: 18px; color: var(--km-brand); letter-spacing: .08em; margin-bottom: 4px; }
+.km-page-heading { display: flex; gap: 12px; justify-content: space-between; align-items: flex-end; padding: 8px 4px; }
+.km-page-heading h2 { font-size: 18px; line-height: 24px; font-weight: 700; }
+.km-result-count { flex-shrink: 0; color: var(--km-text-secondary); font-size: 12px; padding-bottom: 3px; }
+.km-inline-note { color: var(--km-text-muted); font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }
+/* 设置是模态原生 dialog：焦点锁定、Esc 和背景点击关闭。 */
+.kimi-settings { position: fixed; inset: auto 0 0; margin: 0 auto; width: min(560px, 100%); max-width: 100%; max-height: 90dvh; padding: 16px 16px max(16px, env(safe-area-inset-bottom)); border: 1px solid var(--km-border); border-radius: 18px 18px 0 0; background: var(--km-surface); color: var(--km-text); box-shadow: var(--km-shadow); overflow: auto; }
+.kimi-settings::backdrop { background: var(--km-scrim); backdrop-filter: blur(3px); }
+.kimi-sheet-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.kimi-sheet-heading h2 { font-size: 20px; line-height: 28px; font-weight: 700; }
+.km-settings-section { margin: 0 0 16px; }
+.km-settings-section h3 { font-size: 15px; line-height: 22px; font-weight: 650; }
+.km-settings-section p, .kimi-settings-copy { font-size: 13px; line-height: 21px; color: var(--km-text-secondary); margin: 6px 0 10px; }
+.kimi-data-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px 10px; background: var(--km-surface-raised); padding: 12px; border: 1px solid var(--km-border); border-radius: var(--km-radius-card); margin: 10px 0; font-size: 12px; line-height: 19px; }
+.kimi-data-card dt { color: var(--km-text-secondary); }.kimi-data-card dd { overflow-wrap: anywhere; }
+.kimi-help-card { display: flex; gap: 10px; border-top: 1px solid var(--km-border); padding-top: 12px; }.kimi-help-card > svg { color: var(--km-accent); flex-shrink: 0; }
+.kimi-update-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; background: var(--km-surface-raised); border-radius: var(--km-radius-card); }
+.kimi-feedback-links { display: flex; flex-wrap: wrap; gap: 8px; }.kimi-feedback-links a { display: inline-flex; min-height: 44px; padding: 10px 12px; align-items: center; justify-content: center; flex: 1 1 auto; border: 1px solid var(--km-border-control); border-radius: var(--km-radius-control); font-size: 13px; color: var(--km-accent); line-height: 20px; }
+.kimi-footnote { font-size: 12px; line-height: 19px; color: var(--km-text-muted); }.kimi-sync-message { border-left: 3px solid var(--km-info); padding-left: 10px; font-size: 13px; line-height: 21px; overflow-wrap: anywhere; }
+/* 跨页面共享语义组件 */
+.km-search { display: flex; min-width: 0; flex: 1; align-items: center; gap: 8px; min-height: 44px; padding-left: 10px; border: 1px solid var(--km-border-control); border-radius: var(--km-radius-control); background: var(--km-surface); color: var(--km-text-secondary); }
+.km-search input { width: 100%; min-width: 0; min-height: 44px; background: transparent; border: 0; color: var(--km-text); font-size: 13px; line-height: 20px; }.km-search input::placeholder { color: var(--km-text-muted); }.km-search-clear { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.km-filter-bar { display: flex; flex-direction: column; gap: 6px; }.km-filter-container { padding: 12px; background: var(--km-surface); border: 1px solid var(--km-border); border-radius: var(--km-radius-card); }
+.km-filter-group { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; min-width: 0; }.km-filter-label { font-size: 12px; color: var(--km-text-secondary); flex-shrink: 0; }.km-filter-options { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.km-filter-options button { display: inline-flex; gap: 4px; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 8px 10px; border-radius: var(--km-radius-control); font-size: 12px; color: var(--km-text-secondary); background: transparent; border: 1px solid transparent; }
+.km-filter-options button[aria-pressed='true'] { background: var(--km-surface-selected); color: var(--km-accent); border-color: var(--km-accent); }
+.km-state-panel { display: flex; align-items: flex-start; gap: 12px; margin: 12px 0; padding: 20px 16px; background: var(--km-surface); border: 1px solid var(--km-border); border-radius: var(--km-radius-card); color: var(--km-text-secondary); font-size: 14px; line-height: 23px; }.km-state-panel > svg { flex-shrink: 0; color: var(--km-accent); margin-top: 2px; }.km-state-panel strong { color: var(--km-text); font-size: 16px; }.km-state-panel p { margin-top: 6px; overflow-wrap: anywhere; }.km-state-panel .km-button { margin-top: 12px; }.km-state-panel[data-kind='error'] > svg { color: var(--km-error); }.km-state-panel[data-kind='partial'] > svg { color: var(--km-warning); }
+.km-source-stamp { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: 12px; line-height: 19px; color: var(--km-text-muted); overflow-wrap: anywhere; }.km-source-label { color: var(--km-text-secondary); font-weight: 600; }.km-patch-label { display: inline-block; max-width: 100%; padding: 2px 6px; border: 1px solid var(--km-border); border-radius: 4px; color: var(--km-text-secondary); background: var(--km-surface-raised); font-size: 12px; line-height: 18px; white-space: normal; overflow-wrap: anywhere; }.km-source-time { min-width: 0; overflow-wrap: anywhere; }
+.km-metric { display: inline-flex; flex-direction: column; gap: 3px; font-variant-numeric: tabular-nums; min-width: 0; }.km-metric-label { font-size: 12px; color: var(--km-text-secondary); }.km-metric-value { font-size: 16px; line-height: 23px; font-weight: 700; color: var(--km-text); }
+.km-asset-fallback { display: inline-flex; align-items: center; justify-content: center; background: var(--km-surface-raised); color: var(--km-text-secondary); font-size: 12px; line-height: 16px; border: 1px dashed var(--km-border-control); overflow: hidden; }
+.km-copy-control { display: inline-flex; position: relative; }.km-copy-button { display: inline-flex; gap: 6px; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }.km-copy-error { position: absolute; z-index: 20; top: 100%; right: 0; width: 200px; padding: 10px; color: var(--km-error); background: var(--km-surface); border: 1px solid var(--km-error); font-size: 12px; line-height: 18px; border-radius: 8px; }
+.km-app-tabs { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }.km-tab-toolbar { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }.km-tab-scroller { min-width: 0; overflow-x: auto; flex: 1; scrollbar-width: thin; scroll-padding-inline: 8px; }.km-tab-list { display: inline-flex; width: max-content; min-width: 100%; gap: 4px; height: auto; padding: 2px; background: var(--km-surface); border-radius: 0; }.km-tab-trigger { flex: 1 0 auto; min-width: 60px; min-height: 44px; padding: 6px 10px; color: var(--km-text-secondary); font-size: 13px; border: 1px solid transparent; border-radius: var(--km-radius-control); line-height: 20px; }.km-tab-trigger[data-state='active'] { color: var(--km-accent); background: var(--km-surface-selected); border-color: var(--km-accent); }.km-tab-panels, .km-tab-panel { flex: 1; min-width: 0; min-height: 0; }.km-tab-panels { overflow: hidden; }.km-tab-panel { height: 100%; flex-direction: column; margin: 0; }
+/* 游戏实体：名称在自然流，缺图仍保留位置与可读名称。 */
+.km-champion { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }.km-champion-portrait { position: relative; flex-shrink: 0; overflow: hidden; border-radius: 6px; background: var(--km-surface-raised); }.km-champion-image { display: block; width: 100%; height: 100%; object-fit: cover; }.km-champion-name { font-size: 12px; line-height: 18px; text-align: center; overflow-wrap: anywhere; color: var(--km-text); max-width: 100%; }
+.kimi-item-icon { position: relative; display: inline-flex; flex-shrink: 0; overflow: hidden; background: var(--km-bg); border: 1px solid var(--km-border-control); border-radius: 4px; }.kimi-item-icon > .item-image { width: 100%; height: 100%; object-fit: cover; display: block; }.kimi-item-icon[data-item-frame='Radiant'] { border-color: #efc66e; box-shadow: 0 0 0 .5px #efc66e; }.kimi-item-icon > .radiant-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; z-index: 2; }
+.km-entity-button { min-height: 44px; min-width: 44px; }.km-trait { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; line-height: 18px; border: 1px solid var(--km-border); border-radius: 8px; padding: 5px 8px; background: var(--km-surface-raised); color: var(--km-text-secondary); }.km-trait-image { width: 20px; height: 20px; object-fit: contain; }.km-trait-count { font-variant-numeric: tabular-nums; color: var(--km-text); font-weight: 700; }
+.kimi-augment-icon { position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }.km-augment-wrapper { display: inline-flex; flex-direction: column; align-items: center; }.augment-material { display: inline-block; width: 100%; height: 100%; line-height: 0; background-image: var(--augment-tier-fill); background-size: 100% 100%; filter: url(#kimi-augment-key) drop-shadow(0 0 2px var(--augment-tier-glow)); }.augment-material > .augment-glyph { display: block; width: 100%; height: 100%; object-fit: contain; filter: url(#kimi-augment-glyph); mix-blend-mode: multiply; }.augment-fallback { width: 100%; height: 100%; }
+[data-rarity='Silver'] { --rarity-color: var(--km-rarity-silver); --rarity-line: #7390b0; --rarity-bg: var(--km-rarity-silver-bg); }[data-rarity='Gold'] { --rarity-color: var(--km-rarity-gold); --rarity-line: #af934e; --rarity-bg: var(--km-rarity-gold-bg); }[data-rarity='Prismatic'] { --rarity-color: var(--km-rarity-prismatic); --rarity-line: #aa92d4; --rarity-bg: var(--km-rarity-prismatic-bg); }
+/* 阵容：完整英雄流、常驻动作、四项真实统计。 */
+.km-comps-page { display: flex; flex-direction: column; height: 100%; min-height: 0; }.km-comps-controls { flex-shrink: 0; padding: 0 4px 8px; }.km-search-row { display: flex; gap: 6px; margin-bottom: 6px; }.km-favorites { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 8px; font-size: 12px; border: 1px solid var(--km-border-control); border-radius: var(--km-radius-control); background: var(--km-surface); color: var(--km-text-secondary); min-width: 44px; }.km-favorites[aria-pressed='true'] { color: var(--km-accent); border-color: var(--km-accent); background: var(--km-surface-selected); }
+.km-comps-controls .km-filter-group { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 6px; }.km-comps-controls .km-filter-label { width: auto; }.km-comps-controls .km-filter-options { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; }.km-comps-controls .km-filter-options button { flex-shrink: 0; }.km-filter-toolbar { display: flex; align-items: center; gap: 6px; }.km-filter-toggle, .km-filter-reset { display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex-shrink: 0; min-height: 44px; min-width: 44px; padding: 8px; border: 1px solid var(--km-border-control); border-radius: var(--km-radius-control); background: var(--km-surface); color: var(--km-text-secondary); font-size: 12px; white-space: nowrap; }.km-filter-toggle[aria-expanded='true'] { color: var(--km-accent); border-color: var(--km-accent); background: var(--km-surface-selected); }.km-filter-chevron { transition: transform .15s ease; }.km-filter-toggle[aria-expanded='true'] .km-filter-chevron { transform: rotate(180deg); }.km-filter-summary { flex: 1; min-width: 0; margin: 0; font-size: 12px; line-height: 18px; color: var(--km-text-secondary); overflow-wrap: anywhere; }.km-filter-panel { max-height: min(40dvh, 240px); overflow-y: auto; overscroll-behavior: contain; margin-top: 6px; padding: 8px; border: 1px solid var(--km-border); border-radius: var(--km-radius-control); background: var(--km-surface); }.km-filter-panel[hidden] { display: none; }.km-filter-panel > .km-inline-note { margin-top: 8px; }.km-comps-list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }.km-comp-row { padding: 0 4px 8px; }.kimi-comp-card { border: 1px solid var(--km-border); border-radius: var(--km-radius-card); background: var(--km-surface); padding: 12px; }.km-comp-heading { display: flex; align-items: flex-start; gap: 8px; }.km-comp-title { min-width: 0; flex: 1; }.km-comp-open { display: flex; width: 100%; min-height: 44px; gap: 8px; align-items: center; text-align: left; color: var(--km-text); }.km-comp-open h3 { font-size: 15px; font-weight: 700; line-height: 22px; overflow-wrap: anywhere; flex: 1; }.km-comp-open > svg { flex-shrink: 0; color: var(--km-text-muted); }.km-comp-actions { display: flex; gap: 4px; }.km-comp-tags { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 12px; line-height: 18px; color: var(--km-text-secondary); }.kimi-comp-card > .km-source-stamp { margin-top: 8px; }.km-comp-roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); align-items: start; gap: 8px 6px; margin: 12px 0 8px; }.km-roster-portrait { width: 40px; height: 40px; }.km-comp-traits { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }.km-comp-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; border-top: 1px solid var(--km-border); padding-top: 8px; }.km-comp-stats .km-metric-value { font-size: 15px; line-height: 22px; }.kimi-comp-card > .km-inline-note { margin-top: 8px; }
+.comp-tier { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; min-width: 32px; min-height: 32px; padding: 4px; flex-shrink: 0; border: 1px solid var(--km-border-control); border-radius: 7px; font-size: 14px; line-height: 20px; font-weight: 800; margin-top: 4px; color: var(--km-text-secondary); background: var(--km-surface-raised); }.comp-tier[data-tier='S'] { color: var(--km-grade-s); border-color: #ab6766; background: var(--km-grade-s-bg); }.comp-tier[data-tier='A'] { color: var(--km-grade-a); border-color: #9c8652; background: var(--km-grade-a-bg); }.comp-tier[data-tier='B'] { color: var(--km-grade-b); border-color: #64846e; background: var(--km-grade-b-bg); }.comp-tier[data-tier='C'] { color: var(--km-grade-c); border-color: #647fa3; background: var(--km-grade-c-bg); }.comp-tier[data-tier='D'] { color: var(--km-grade-d); border-color: #69768a; background: var(--km-grade-d-bg); }.comp-tier[data-tier='source'] { color: var(--km-info); }.comp-tier[data-tier='Unrated'] { font-size: 12px; }
+.km-low-pickrate { border: 1px solid var(--km-border); border-radius: var(--km-radius-card); padding: 8px; }.km-low-pickrate > button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 8px; color: var(--km-text-secondary); font-size: 14px; }.km-low-pickrate-list { display: grid; gap: 8px; margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .km-filter-chevron { transition: none; } }
+@media (min-width: 400px) { .km-comp-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 600px) { .kimi-header, .kimi-status-strip, .kimi-main { width: min(100%, 760px); justify-self: center; }.kimi-nav { justify-content: center; }.kimi-nav button { flex: 0 1 144px; }.kimi-settings { inset: 50% auto auto 50%; transform: translate(-50%, -50%); border-radius: 18px; }.km-comp-roster { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); }.km-roster-portrait { width: 44px; height: 44px; } }
+@media (min-width: 840px) { .kimi-app { grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }.kimi-header, .kimi-status-strip, .kimi-main { grid-column: 2; width: min(100%, 1280px); padding-left: 20px; padding-right: 20px; }.kimi-main { padding-bottom: 8px; }.kimi-nav { grid-column: 1; grid-row: 1 / 4; flex-direction: column; justify-content: flex-start; align-items: stretch; padding: max(12px, env(safe-area-inset-top)) 8px 12px; border-top: 0; border-right: 1px solid var(--km-border); gap: 8px; }.kimi-nav button { flex: 0 0 52px; }.km-comp-roster { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); }.km-comps-controls .km-filter-bar { flex-direction: row; flex-wrap: wrap; column-gap: 20px; }.km-page-heading { padding-top: 8px; padding-bottom: 8px; } }
+@media (max-width: 399px) { .kimi-header { padding-left: 12px; padding-right: 12px; }.kimi-brand h1 { font-size: 18px; }.kimi-updated { margin-left: 0; }.km-page-heading h2 { font-size: 18px; }.kimi-comp-card { padding: 12px; }.km-comp-heading { flex-wrap: wrap; gap: 8px; }.km-comp-actions { margin-left: auto; }.km-comp-title { flex-basis: calc(100% - 50px); }.km-filter-label { width: 100%; }.km-filter-options { gap: 2px; }.km-filter-options button { padding-left: 8px; padding-right: 8px; } }
 
-.kimi-feedback-card { border: 1px solid var(--line); border-radius: 14px; background: #1b2636; padding: 14px; margin: 4px 0 14px; }
-.kimi-feedback-card strong { font-size: 14px; font-weight: 600; color: #a6dfd3; }
-.kimi-feedback-card p { font-size: 12px; color: var(--text-secondary); line-height: 1.8; margin: 6px 0 10px; }
-.kimi-feedback-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.kimi-feedback-links a { flex: 1 1 auto; min-width: 96px; text-align: center; padding: 9px 12px; border-radius: 10px; border: 1px solid #35455b; background: #223047; color: #f1f5fb; font-size: 13px; text-decoration: none; }
-.kimi-feedback-links a:active { background: #2b3c56; }
-
-.kimi-update-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: #1b2636;
-  border-radius: 14px;
-  padding: 14px 16px;
+/* UI-R5: 星装落入头像框下沿的独立两行；装备缺失和星级未知不借值。 */
+.km-comps-controls { padding: 8px 4px; }
+.km-comp-row[data-last='true'] { padding-bottom: 16px; }
+.km-comp-heading { margin-bottom: 4px; }
+.km-comp-open h3 { font-size: 16px; line-height: 23px; overflow-wrap: anywhere; }
+.km-comp-roster { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; margin: 8px 0; }
+.km-comp-stats { gap: 8px 6px; padding: 6px 0; border-block: 1px solid var(--km-border); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.km-comp-stats .km-metric-label { font-size: 12px; line-height: 18px; }
+.km-champion-portrait { --star-size: 10px; --gear-size: 14px; --star-row: 0px; --gear-row: 0px; position: relative; }
+.km-champion-portrait[data-stars] { --star-row: calc(var(--star-size) + 1px); }
+.km-champion-portrait[data-equipped='true'] { --gear-row: calc(var(--gear-size) + 1px); }
+.km-champion-portrait[data-instance], .km-roster-portrait { width: 50px; height: 64px; border-width: 1px; border-radius: 7px; }
+.km-champion-portrait.km-detail-portrait[data-instance] { width: 50px; height: 64px; }
+.km-champion-face { position: absolute; inset: 0 0 max(0px, calc(var(--gear-row) + var(--star-row) - 3px)); display: block; overflow: hidden; }
+.km-champion-face .km-champion-image { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.km-champion-stars { position: absolute; left: 0; right: 0; bottom: var(--gear-row); display: flex; justify-content: center; align-items: center; gap: 1px; height: var(--star-row); font-size: 0; line-height: 0; color: #FFE58D; background: var(--km-star-scrim); }
+.km-champion-stars svg { display: block; width: var(--star-size); height: var(--star-size); flex: 0 0 var(--star-size); }
+.km-champion-items { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 1px; height: var(--gear-row); }
+.km-champion-items > .km-item-wrapper { flex: 0 0 14px; width: 14px; height: 14px; line-height: 0; }
+.km-carried-item { width: 14px; height: 14px; }
+.km-champion-items .km-asset-fallback, .km-board-items .km-asset-fallback { font-size: 0; line-height: 0; border: 0; background: linear-gradient(135deg, transparent 42%, var(--km-text-secondary) 43% 57%, transparent 58%) var(--km-surface-raised); }
+.km-lookup { margin: 12px 0; padding-left: 8px; border-left: 2px solid var(--km-accent); }
+.km-lookup-note { min-width: 0; padding: 8px 10px; border: 1px solid var(--km-border); border-radius: var(--km-radius-control); background: var(--km-surface); color: var(--km-text-secondary); font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }
+.km-lookup-note > strong { display: block; color: var(--km-text); font-size: 13px; line-height: 20px; }
+.km-lookup-note p { margin-top: 4px; }
+.km-lookup-note small, .km-lookup-summary small { display: block; margin-top: 4px; color: var(--km-text-muted); font-size: 12px; line-height: 18px; }
+.km-lookup-badge { display: inline-flex; align-items: baseline; gap: 3px; max-width: 100%; overflow-wrap: anywhere; color: var(--km-success); font-size: 12px; line-height: 18px; font-weight: 600; }
+.km-lookup-badge > svg, .km-lookup-conflict > svg { display: inline-block; flex: none; vertical-align: text-bottom; align-self: flex-start; margin-top: 2px; }
+.km-lookup-field, .km-lookup-conflict { font-size: 12px; line-height: 18px; font-weight: 400; white-space: normal; overflow-wrap: anywhere; }
+.km-lookup-field[data-field-state='checked'] { color: var(--km-success); }
+.km-lookup-field[data-field-state='unchecked'],
+.km-lookup-conflict { color: var(--km-warning); }
+.km-lookup-summary { margin-top: 8px; padding: 10px; border: 1px solid var(--km-border); border-radius: var(--km-radius-control); background: var(--km-surface-raised); color: var(--km-text-secondary); font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }
+.km-lookup-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding: 10px; font-size: 12px; line-height: 18px; }
+.km-lookup-counts > div { display: contents; }
+.km-lookup-counts strong, .km-lookup-counts span { display: block; overflow-wrap: anywhere; }
+.km-lookup-counts strong { color: var(--km-text); }
+.km-lookup-counts span { color: var(--km-text-secondary); text-align: right; font-variant-numeric: tabular-nums; }
+.km-lookup-summary { margin-bottom: 12px; }
+.km-lookup-summary summary { min-height: 44px; padding: 12px 0; cursor: pointer; color: var(--km-accent); }
+.km-lookup-summary p { margin: 3px 0; font-size: 12px; line-height: 18px; }
+.km-lookup-provider, .km-lookup-breakdown, .km-lookup-breakdown li { border-top: 1px solid var(--km-border); padding-block: 4px; }
+.km-lookup-breakdown strong { color: var(--km-text); }
+.km-lookup-breakdown ul { padding: 0; list-style: none; }
+.kimi-main:has(> .km-state-panel) { overflow-y: auto; }
+.km-search:focus-within { outline: 2px solid var(--km-focus); outline-offset: 3px; }
+.km-search input:focus-visible { outline: none; }
+.kimi-nav button[aria-current='page'] span, .km-tab-trigger[data-state='active'] { font-weight: 700; text-decoration: underline 2px; text-underline-offset: 3px; }
+.km-tab-scroller .km-tab-trigger:focus-visible, .km-filter-options button:focus-visible { outline-offset: -2px; }
+.kimi-theme :is(button, a, summary, .km-search) { transition: background-color 120ms ease-out, border-color 120ms ease-out; }
+@media (hover: hover) {
+  .kimi-theme :is(button:enabled, a[href], summary):hover { background-color: var(--km-surface-raised); color: var(--km-text); box-shadow: inset 0 0 0 1px var(--km-border-control); }
+  .kimi-theme :is(.kimi-primary, .km-details-overlay):enabled:hover { background-color: var(--km-focus); color: var(--km-on-accent); }
 }
-.kimi-update-card p { margin: 4px 0 0; color: #b7c4d6; font-size: 13px; }
-.kimi-update-btn {
-  flex: 0 0 auto;
-  min-width: 96px;
-  padding: 8px 14px;
-  border-radius: 10px;
-  border: 1px solid #35455b;
-  background: #223047;
-  color: #f1f5fb;
-  font-size: 13px;
-  cursor: pointer;
+.kimi-theme :is(button:enabled, a[href], summary):active { background-color: var(--km-surface-selected); color: var(--km-text); box-shadow: inset 0 0 0 2px var(--km-accent); }
+.kimi-theme :is(.kimi-primary, .km-details-overlay):enabled:active { background-color: var(--km-info); color: var(--km-on-accent); box-shadow: inset 0 0 0 2px var(--km-border-control); }
+@media (prefers-reduced-motion: reduce) {
+  .kimi-theme *, .kimi-theme *::before, .kimi-theme *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
-.kimi-update-btn:active { background: #2b3b55; }
-
-/* ===== dataTFT 攻略页签 ===== */
-.kimi-guide-tab { color: #b7c4d6; font-size: 13px; line-height: 1.6; }
-.kimi-guide-tier {
-  display: inline-block; padding: 1px 8px; border-radius: 999px;
-  background: #223047; border: 1px solid #35455b; color: #75cfbf; font-size: 12px;
-}
-.kimi-guide-tag {
-  display: inline-block; padding: 1px 8px; border-radius: 999px;
-  background: #1b2636; border: 1px solid #2b3b55; color: #7a889c; font-size: 12px;
-}
-.kimi-guide-stat {
-  display: flex; flex-direction: column; gap: 2px; padding: 8px 10px;
-  background: #1b2636; border: 1px solid #2b3b55; border-radius: 10px;
-}
-.kimi-guide-stat span { color: #7a889c; font-size: 12px; }
-.kimi-guide-stat strong { color: #f1f5fb; font-size: 15px; font-weight: 600; }
-.kimi-guide-section { background: #1b2636; border: 1px solid #2b3b55; border-radius: 12px; padding: 10px 12px; }
-.kimi-guide-section h4 { margin: 0 0 4px; color: #f1f5fb; font-size: 13px; font-weight: 600; }
-.kimi-guide-section p { margin: 0; color: #b7c4d6; font-size: 13px; white-space: pre-wrap; }
+.kimi-nav button:focus-visible { outline: 2px solid var(--km-focus); outline-offset: -2px; }
+@media (min-width: 840px) { .km-comps-controls { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 6px; }.km-search-row { grid-column: 1; grid-row: 1 / span 2; }.km-filter-toolbar, .km-filter-panel { grid-column: 2; } }
+@media (min-width: 600px) { .km-roster-portrait { width: 50px; height: 64px; } }
+@media (min-width: 840px) { .km-roster-portrait { width: 50px; height: 64px; } }

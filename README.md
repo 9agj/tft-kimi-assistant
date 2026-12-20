@@ -28,7 +28,7 @@ A native Android shell around a React interface: browse the current set's comps,
 
 | | |
 |---|---|
-| **Comp tier list** | 60 comps rated S/A/B/C/D, same algorithm in the main list and the overlay |
+| **Comp tier list** | v1.2.12 baseline: 75 comps (60 MetaTFT + 15 dataTFT-exclusive); counts vary by snapshot, with source-specific tiers shared by the main list and overlay |
 | **Comp detail** | Positioning, item builds, transitions, variants, unit & trait stats |
 | **Units** | Purchasable and special units with cost, ability and recommended items |
 | **Items** | Including radiant-item frames |
@@ -41,8 +41,11 @@ A native Android shell around a React interface: browse the current set's comps,
 Grab the latest APK from **[Releases](https://github.com/9agj/tft-kimi-assistant/releases)**. Release notes live in [CHANGELOG.md](CHANGELOG.md) — every version and its changelog are published here on GitHub.
 
 - Package: `com.kimi.tft`
-- Current: **v1.2.5** (versionCode 8), minSdk 26 / targetSdk 34
-- The APK is signed with the same key across releases, so upgrades install over the old version
+- Published baseline: **v1.2.12** (versionCode 15), minSdk 26 / targetSdk 34
+- Current source candidate: **v1.3.0** (versionCode 16). Final-2 has a verified same-key build, embedded-byte checks and all 47 scoped real-browser checks passing. The two source-label correction screenshots passed bounded visual review; broader visual/accessibility gaps remain. Unreleased and awaiting Android installation/runtime verification. Screenshots on this page show the historical baseline.
+- The candidate adds separate OP.GG editorial and statistical comps and redesigns the complete “Kimi Tactical Handbook” UI, four catalogs, six detail tabs and standalone overlay. See the [design contract (Chinese)](<docs/OPGG与战术手册设计.md>).
+- Exact build/APK identity, targeted tests, device coverage and rollout status are tracked in [Build and delivery (Chinese)](<docs/v1.3.0构建与交付.md>). Production still uses the previous data pipeline: a later cloud snapshot can replace the candidate's bundled OP.GG snapshot. Cloud rollout is a separate step.
+- Upgrades retain the existing signing key; the candidate's actual signature and on-device upgrade behavior are verified separately.
 
 ## Architecture
 
@@ -69,30 +72,24 @@ Three independent pieces:
 
 ### Android APK
 
-Requires JDK 17+ and an Android SDK (build-tools 34/35, platform android-34).
+This candidate was built on the confirmed AWS host using JDK, Python3, zip and Android SDK build-tools 35.0.0 / platform android-34. Pair the source archive with its offline-assets archive: packaging the supplied assets skips prepare; rebuilding Web first requires restoring the source asset input. Follow the executable sequence, signing setup and isolated outputs in [Build and delivery §§3.3–3.5 (Chinese)](<docs/v1.3.0构建与交付.md#3-构建边界与真实入口>). The two lines below apply only to an existing project with all source assets, Web output and snapshot inputs already present:
 
 ```bash
-node tools/prepare_assets.mjs   # assemble assets from the current snapshot + frontend dist
-bash android/build.sh           # compile, dex, sign → out/tft基米助手-v<version>.apk
+# First set KIMI_ROOT, DATA_ROOT, DIST_ROOT, ASSETS_ROOT,
+# WORK_ROOT, OUT_ROOT and the confirmed HTTPS KIMI_CLOUD_URL.
+node "$KIMI_ROOT/tools/prepare_assets.mjs"
+bash "$KIMI_ROOT/android/build.sh"
 ```
 
-The signing password never lives in the source tree — supply it through the environment or a `signing/signing.env` file:
-
-```bash
-export KIMI_STORE_PASS='...'                          # or put it in signing/signing.env
-export KIMI_CLOUD_URL='https://<your-host>/tft-kimi/' # optional: bake in another cloud endpoint
-```
+Keep signing credentials in the protected `signing/signing.env` file or the file selected by `KIMI_SIGNING_ENV`; the variable is `KIMI_STORE_PASS`. Reuse the existing keystore in place. Public source/delivery bundles exclude signing secrets. `KIMI_CLOUD_URL` is required by the current build script.
 
 The keystore is **PKCS#12** (`-storetype PKCS12`), so the key password follows the store password and cannot be changed separately.
 
 ### Frontend
 
-```bash
-cd frontend
-pnpm install --ignore-scripts --no-frozen-lockfile
-pnpm run build:packages
-pnpm run build:react            # output: frontend/apps/react/dist
-```
+A freshly unpacked source tree first needs lockfile-aligned dependencies in `frontend/` and `pnpm run build:packages` to produce workspace-package dist files, followed by strict TypeScript and Vite. Follow [Build and delivery §3.4 (Chinese)](<docs/v1.3.0构建与交付.md#34-从源码重新构建web并组装新apk>); the default `build:react` writes the normal dist and is not a read-only check.
+
+This AWS run reused installed dependencies and rebuilt only the four affected packages: types/utils/bridge/api-client. Fresh dependency installation and the complete packages build remain recipient-side steps, rather than an observed fresh-environment result.
 
 ### Tools
 
@@ -103,6 +100,8 @@ npm --prefix tools ci
 ```
 
 ## Deploy the data service
+
+This is a generic template, not a record of this candidate being deployed. `/opt/tft-kimi` is the historical default: explicitly verify the actual service WorkingDirectory and `KIMI_ROOT` before an authorized rollout. See [Build and delivery (Chinese)](<docs/v1.3.0构建与交付.md#1-先区分四种状态>) for the current separation.
 
 ```bash
 install -d /opt/tft-kimi
@@ -165,8 +164,6 @@ Bugs, wrong data, or feature ideas — all welcome in [Issues](https://github.co
 The same three entries live inside the app under **Settings → 问题反馈与建议**, next to **版本与更新**, which checks GitHub Releases and offers the download page when a newer build exists:
 
 <img src="docs/screenshots/settings.png" width="230" alt="Settings panel">
-
-The same entry points exist inside the app under **Settings → Feedback**.
 
 ## License
 

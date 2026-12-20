@@ -1,6 +1,5 @@
-import type { FilterGroup } from '@/components'
 import { memo } from 'react'
-import { FilterBar } from '@/components'
+import { CatalogFilter } from './CatalogControls'
 
 export type ChampionCostFilter = 'all' | '1' | '2' | '3' | '4' | '5'
 export type ChampionSortField = 'composite' | 'matches' | 'avgPlace' | 'top4Rate' | 'firstPlaceRate'
@@ -12,40 +11,13 @@ interface ChampionFilterProps {
   onSortFieldChange: (field: ChampionSortField) => void
 }
 
-/**
- * 英雄过滤器组件
- * 支持费用筛选和排序，排序方向固定（平均排名升序，其他降序）
- */
-export const ChampionFilter = memo((props: ChampionFilterProps) => {
-  const filterGroups: FilterGroup[] = [
-    {
-      value: props.costFilter.toString(),
-      options: [
-        { value: 'all', label: '全部' },
-        { value: '1', label: '1' },
-        { value: '2', label: '2' },
-        { value: '3', label: '3' },
-        { value: '4', label: '4' },
-        { value: '5', label: '5+' },
-      ],
-      onChange: (value) => {
-        props.onCostFilterChange(value as ChampionCostFilter)
-      },
-    },
-    {
-      value: props.sortField,
-      options: [
-        { value: 'composite', label: '综合' },
-        { value: 'matches', label: '登场' },
-        { value: 'avgPlace', label: '影响' },
-      ],
-      onChange: (value) => {
-        props.onSortFieldChange(value as ChampionSortField)
-      },
-    },
-  ]
-
-  return <FilterBar groups={filterGroups} />
-})
-
+export const ChampionFilter = memo(({ costFilter, onCostFilterChange, sortField, onSortFieldChange }: ChampionFilterProps) => <>
+  <CatalogFilter label="英雄费用" value={costFilter} onChange={onCostFilterChange} options={[
+    { value: 'all', label: '全部' }, { value: '1', label: '1费' }, { value: '2', label: '2费' },
+    { value: '3', label: '3费' }, { value: '4', label: '4费' }, { value: '5', label: '5费+' },
+  ]} />
+  <CatalogFilter label="英雄排序" value={sortField} onChange={onSortFieldChange} options={[
+    { value: 'composite', label: '综合' }, { value: 'matches', label: '登场' }, { value: 'avgPlace', label: '影响' },
+  ]} />
+</>)
 ChampionFilter.displayName = 'ChampionFilter'

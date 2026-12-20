@@ -8,14 +8,37 @@ import {
 } from './constants'
 
 /**
- * 数据源（dataTFT）自带档位：有就照抄，没有才用我们的百分位结果。
+ * OP.GG 等来源把原始评级写成对象（如 { tier: 'S', rank: 4 }）。
+ * 展示层只接受字符串档位：这里统一取出 tier 文本，取不到时返回 null（未评级）。
+ */
+export function sourceTierText(raw: unknown): string | null {
+  if (typeof raw === 'string') return raw.trim() ? raw.trim() : null
+  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+    const record = raw as Record<string, unknown>
+    for (const key of ['tier', 'grade', 'label', 'text']) {
+      const value = record[key]
+      if (typeof value === 'string' && value.trim()) return value.trim()
+    }
+  }
+  return null
+}
+
+/** 把 comp.sourceTier 规范成字符串；已是字符串/null 时原样返回同一个对象。 */
+export function normalizeCompTier<T extends Comp>(comp: T): T {
+  const tier = sourceTierText(comp.sourceTier)
+  if (tier === (comp.sourceTier ?? null)) return comp
+  return { ...comp, sourceTier: tier }
+}
+
+/**
+ * dataTFT 独立使用站点档位；缺失档位保持未评级，不进入 MetaTFT 百分位池。
  * 用户要求「和大数据网站一样的分级，不擅自分级」。
  */
 function siteTierOf(comp: Comp): CompTier | null {
   // 只有 dataTFT 抓来的阵容才用站点档位；MetaTFT 阵容仍按我们自己的百分位
   if (comp.source !== 'datatft')
     return null
-  const raw = comp.datatftTier ?? comp.tier
+  const raw = comp.sourceTier ?? comp.datatftTier ?? comp.tier
   if (!raw)
     return null
   const t = String(raw).toUpperCase()
@@ -37,18 +60,20 @@ type CompCategory = 'normal' | 'low_pickrate'
  */
 export interface EnhancedCompData extends Comp {
   /** 计算后的评级 */
-  calculatedTier: CompTier
+  calculatedTier: string
+  /** 评级来源独立于展示数据，OP 等档位原样保留 */
+  ratingSource: 'metatft' | 'datatft' | 'opgg' | 'unknown'
   /** 阵容类型（普通/低出场率） */
   category: CompCategory
   /** 综合得分 */
-  score: number
+  score: number | null
 }
 
 /**
  * 分组后的阵容数据
  */
 export interface GroupedComps {
-  tier: CompTier
+  tier: string
   normal: EnhancedCompData[]
   lowPickrate: EnhancedCompData[]
 }
@@ -221,154 +246,72 @@ function isLowPickrateComp(comp: Comp): boolean {
  * @returns 增强后的阵容数据
  */
 function enhanceComps(comps: Comp[]): EnhancedCompData[] {
-  // 1. 分离低出场率阵容和普通阵容
-  const lowPickrateComps: Comp[] = []
-  const normalComps: Comp[] = []
-
-  comps.forEach((comp) => {
-    if (isLowPickrateComp(comp)) {
-      lowPickrateComps.push(comp)
+  const normal: Comp[] = []
+  const lowPickrate: Comp[] = []
+  const independent: EnhancedCompData[] = []
+  for (const comp of comps.map(normalizeCompTier)) {
+    // 调用方先经同一 handle 资格门；缺 source 仅识别真实 ranked ID，不再兼容 _pbe。
+    const isMeta = comp.source === 'metatft' || (comp.source === undefined && /^comp_19_[0-9]+_[0-9]+_ranked$/.test(comp.compId ?? '') && !comp.sourceKind)
+    const hasStats = comp.statsAvailable !== false && [comp.avg, comp.top4Rate, comp.firstRate].every(value => typeof value === 'number' && Number.isFinite(value))
+    if (isMeta && hasStats) {
+      ;(isLowPickrateComp(comp) ? lowPickrate : normal).push(comp)
+      continue
     }
-    else {
-      normalComps.push(comp)
-    }
-  })
-
-  // 2. 对普通阵容进行评分、排序和评级
-  const normalCompsWithScores = normalComps.map((comp) => {
-    const score = calculateCompScore(comp)
-    return { comp, score }
-  })
-
-  // 按得分降序排序
-  normalCompsWithScores.sort((a, b) => b.score - a.score)
-
-  // 计算百分位并分配评级
-  const normalTotal = normalCompsWithScores.length
-  const enhancedNormalComps: EnhancedCompData[] = normalCompsWithScores.map((item, index) => {
-    const percentile = (index + 1) / normalTotal
-    const calculatedTier = getCompTier(item.score, percentile)
-
-    // dataTFT 独有阵容用站点自己的档位，不按我们的百分位重算（数据源给什么就显示什么）
-    const tier = siteTierOf(item.comp) ?? calculatedTier
-
-    return {
-      ...item.comp,
-      calculatedTier: tier,
+    const ratingSource = comp.source === 'opgg' ? 'opgg' : comp.source === 'datatft' ? 'datatft' : 'unknown'
+    independent.push({
+      ...comp,
+      calculatedTier: ratingSource === 'opgg' ? (comp.sourceTier || 'Unrated') : siteTierOf(comp) ?? 'Unrated',
+      ratingSource,
       category: 'normal',
-      score: item.score,
-    }
-  })
-
-  // 3. 对低出场率阵容进行评分、排序和评级
-  const lowPickrateCompsWithScores = lowPickrateComps.map((comp) => {
-    const score = calculateCompScore(comp)
-    return { comp, score }
-  })
-
-  // 按得分降序排序
-  lowPickrateCompsWithScores.sort((a, b) => b.score - a.score)
-
-  // 计算百分位并分配评级
-  const lowPickrateTotal = lowPickrateCompsWithScores.length
-  const enhancedLowPickrateComps: EnhancedCompData[] = lowPickrateCompsWithScores.map((item, index) => {
-    const percentile = (index + 1) / lowPickrateTotal
-    const calculatedTier = getCompTier(item.score, percentile)
-
-    const tier = siteTierOf(item.comp) ?? calculatedTier
-
-    return {
-      ...item.comp,
-      calculatedTier: tier,
-      category: 'low_pickrate',
-      score: item.score,
-    }
-  })
-
-  // 4. 合并所有阵容
-  return [...enhancedNormalComps, ...enhancedLowPickrateComps]
+      score: null,
+    })
+  }
+  const grade = (rows: Comp[], category: CompCategory): EnhancedCompData[] => rows
+    .map(comp => ({ comp, score: calculateCompScore(comp) }))
+    .sort((a, b) => b.score - a.score)
+    .map(({ comp, score }, index) => ({
+      ...comp,
+      ...(comp.source === undefined && /^comp_19_[0-9]+_[0-9]+_ranked$/.test(comp.compId ?? '') ? { source: 'metatft' } : {}),
+      score, category, ratingSource: 'metatft',
+      calculatedTier: getCompTier(score, (index + 1) / rows.length),
+    }))
+  return [...grade(normal, 'normal'), ...grade(lowPickrate, 'low_pickrate'), ...independent]
 }
 
-type CompSortField = 'composite' | 'rank' | 'matches'
+export type CompSortField = 'composite' | 'rank' | 'matches' | 'source'
 
-/**
- * 按评级分组阵容
- *
- * @param comps 增强后的阵容数据
- * @param sortField 排序字段
- * @returns 分组后的阵容数据
- */
+/** 缺失值始终排在真实值之后，0 是有效统计。 */
+function compareMetric(a: number | null | undefined, b: number | null | undefined, descending = false) {
+  const hasA = typeof a === 'number' && Number.isFinite(a)
+  const hasB = typeof b === 'number' && Number.isFinite(b)
+  if (!hasA || !hasB) return hasA ? -1 : hasB ? 1 : 0
+  return descending ? b - a : a - b
+}
+
 function groupCompsByTier(comps: EnhancedCompData[], sortField: CompSortField = 'composite'): GroupedComps[] {
-  const getSortFn = (field: CompSortField) => {
-    switch (field) {
-      case 'rank':
-        return (a: EnhancedCompData, b: EnhancedCompData) =>
-          (a.avg ?? DEFAULT_AVG_PLACE) - (b.avg ?? DEFAULT_AVG_PLACE)
-      case 'matches':
-        return (a: EnhancedCompData, b: EnhancedCompData) =>
-          (b.pickRate ?? 0) - (a.pickRate ?? 0)
-      default:
-        return (a: EnhancedCompData, b: EnhancedCompData) => b.score - a.score
-    }
+  const sort = (a: EnhancedCompData, b: EnhancedCompData) => {
+    if (sortField === 'rank') return compareMetric(a.avg, b.avg)
+    if (sortField === 'matches') return compareMetric(a.pickRate, b.pickRate, true)
+    if (sortField === 'source') return (a.source || 'metatft').localeCompare(b.source || 'metatft')
+    return compareMetric(a.score, b.score, true)
   }
-
-  const sortFn = getSortFn(sortField)
-
-  // ========== 特殊处理：按排名排序时，所有阵容一起排序 ==========
-  if (sortField === 'rank') {
-    // 全局排序
-    const sorted = [...comps].sort(sortFn)
-
-    const normal: EnhancedCompData[] = []
-    const lowPickrate: EnhancedCompData[] = []
-
-    sorted.forEach((comp) => {
-      if (comp.category === 'low_pickrate') {
-        lowPickrate.push(comp)
-      }
-      else {
-        normal.push(comp)
-      }
-    })
-
-    const group: GroupedComps = {
-      tier: 'S', // 这里只是占位，前端实际按卡片上的 tier 徽章展示
-      normal,
-      lowPickrate,
-    }
-
-    return group.normal.length > 0 || group.lowPickrate.length > 0 ? [group] : []
+  if (sortField !== 'composite') {
+    const sorted = [...comps].sort(sort)
+    return sorted.length ? [{ tier: 'all', normal: sorted, lowPickrate: [] }] : []
   }
-
-  // ========== 默认行为：先按 tier 分组，再在组内排序 ==========
-  const groups: Record<CompTier, GroupedComps> = {
-    S: { tier: 'S', normal: [], lowPickrate: [] },
-    A: { tier: 'A', normal: [], lowPickrate: [] },
-    B: { tier: 'B', normal: [], lowPickrate: [] },
-    C: { tier: 'C', normal: [], lowPickrate: [] },
-    D: { tier: 'D', normal: [], lowPickrate: [] },
+  const order = ['S', 'A', 'B', 'C', 'D', 'Unrated']
+  const groups = new Map<string, GroupedComps>()
+  for (const comp of comps) {
+    // OP.GG 的 OP/S 等站点原始档位是独立分组，和 MetaTFT/dataTFT 的 S-D 无等价关系。
+    const key = comp.ratingSource === 'opgg' ? `OP.GG ${comp.calculatedTier}` : comp.calculatedTier
+    const group = groups.get(key) ?? { tier: key, normal: [], lowPickrate: [] }
+    ;(comp.category === 'low_pickrate' ? group.lowPickrate : group.normal).push(comp)
+    groups.set(key, group)
   }
-
-  // 分组
-  comps.forEach((comp) => {
-    const group = groups[comp.calculatedTier]
-    if (comp.category === 'low_pickrate') {
-      group.lowPickrate.push(comp)
-    }
-    else {
-      group.normal.push(comp)
-    }
-  })
-
-  Object.values(groups).forEach((group) => {
-    group.normal.sort(sortFn)
-    group.lowPickrate.sort(sortFn)
-  })
-
-  // 返回有数据的分组，按 S -> A -> B -> C -> D 顺序
-  return (['S', 'A', 'B', 'C', 'D'] as CompTier[])
-    .map(tier => groups[tier])
-    .filter(group => group.normal.length > 0 || group.lowPickrate.length > 0)
+  return [...groups.values()].sort((a, b) => {
+    const ai = order.indexOf(a.tier), bi = order.indexOf(b.tier)
+    return (ai < 0 ? order.length : ai) - (bi < 0 ? order.length : bi)
+  }).map(group => ({ ...group, normal: group.normal.sort(sort), lowPickrate: group.lowPickrate.sort(sort) }))
 }
 
 /**

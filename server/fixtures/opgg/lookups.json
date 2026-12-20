@@ -1,0 +1,2334 @@
+{
+  "_metadata": {
+    "set": "TFTSet19",
+    "setName": "Set 19",
+    "patch": "pbe",
+    "generated": "2026-11-25T02:44:20.370Z",
+    "coreHash": "e90741dda4defe9774c1c27ee6860be54a2dba1e",
+    "release": "rls-19.1.0.6028987.Set19.Shipping.pbe",
+    "manifest": "8988AD9C3EFDA6FD",
+    "tooltips": "curvetable",
+    "seededFrom": "pbe"
+  },
+  "units": [
+    {
+      "apiName": "TFT_GoldenEgg",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "DA_TheTower_TrainingDummy",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "TFT_BlueGolem",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "DA_TrainingDummy",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "DA_19_Ahri",
+      "traitApiNames": [
+        "DA_KDA19",
+        "DA_Choreographer19"
+      ]
+    },
+    {
+      "apiName": "DA_AkaliKDA19",
+      "traitApiNames": [
+        "DA_KDA19"
+      ]
+    },
+    {
+      "apiName": "DA_Akali_TrueDamage19",
+      "traitApiNames": [
+        "DA_TrueDamage19",
+        "DA_Akali_TrueDamage19_UniqueTrait"
+      ]
+    },
+    {
+      "apiName": "DA_Alistar19",
+      "traitApiNames": [
+        "DA_Alistar19_UniqueTrait"
+      ]
+    },
+    {
+      "apiName": "DA_Alune19",
+      "traitApiNames": [
+        "DA_Heartsteel19",
+        "DA_Manager19",
+        "DA_Prodigy19"
+      ]
+    },
+    {
+      "apiName": "DA_Amumu19",
+      "traitApiNames": [
+        "DA_Amumu19_UniqueTrait"
+      ]
+    },
+    {
+      "apiName": "DA_Annie19",
+      "traitApiNames": [
+        "DA_IonicSpark19",
+        "DA_Arcanist19",
+        "DA_Juggernaut19"
+      ]
+    },
+    {
+      "apiName": "DA_Aphelios19",
+      "traitApiNames": [
+        "DA_Heartsteel19"
+      ]
+    },
+    {
+      "apiName": "DA_Ashe19",
+      "traitApiNames": [
+        "DA_OceanSong19",
+        "DA_Swiftstriker19"
+      ]
+    },
+    {
+      "apiName": "DA_Aurora19",
+      "traitApiNames": [
+        "DA_IonicSpark19",
+        "DA_Renegade19"
+      ]
+    },
+    {
+      "apiName": "DA_Bard19",
+      "traitApiNames": [
+        "DA_Jazz19",
+        "DA_Swiftstriker19"
+      ]
+    },
+    {
+      "apiName": "Meep",
+      "traitApiNames": [
+        "DA_Jazz19",
+        "DA_Swiftstriker19"
+      ]
+    },
+    {
+      "apiName": "DA_BaronNashor19_Accordian",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "TFT19_BaronNashor_Accordion",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "DA_BaronNashor19_Banjo",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "TFT19_BaronNashor_Banjo",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "DA_BaronNashor19",
+      "traitApiNames": [
+        "DA_BaronNashor19_UniqueTrait"
+      ]
+    },
+    {
+      "apiName": "DA_BaronNashor19_Drum",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "TFT19_BaronNashor_Drum",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "DA_BaronNashor19_RiftHerald",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "TFT19_BaronNashor_RiftHerald",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "DA_BaronNashor19_Trumpet",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "TFT19_BaronNashor_Trumpet",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "DA_Braum19",
+      "traitApiNames": [
+        "DA_Illbeats19",
+        "DA_Juggernaut19"
+      ]
+    },
+    {
+      "apiName": "DA_Briar19",
+      "traitApiNames": [
+        "DA_IonicSpark19",
+        "DA_Mosher19"
+      ]
+    },
+    {
+      "apiName": "DA_Camille19",
+      "traitApiNames": [
+        "DA_DemonVision19",
+        "DA_Mosher19"
+      ]
+    },
+    {
+      "apiName": "TFT19_Chogath",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "DA_Draven19",
+      "traitApiNames": [
+        "DA_Illbeats19",
+        "DA_Trickshot19"
+      ]
+    },
+    {
+      "apiName": "DA_DrMundo19",
+      "traitApiNames": [
+        "DA_DrMundo19_UniqueTrait",
+        "DA_Manager19"
+      ]
+    },
+    {
+      "apiName": "DA_Ekko19",
+      "traitApiNames": [
+        "DA_TrueDamage19",
+        "DA_Juggernaut19",
+        "DA_Prodigy19"
+      ]
+    },
+    {
+      "apiName": "TFT19_Elise",
+      "traitApiNames": [
+        "DA_IonicSpark19",
+        "DA_Frontman19"
+      ]
+    },
+    {
+      "apiName": "DA_Elise19",
+      "traitApiNames": [
+        "DA_IonicSpark19",
+        "DA_Frontman19"
+      ]
+    },
+    {
+      "apiName": "DA_Evelynn19",
+      "traitApiNames": [
+        "DA_KDA19",
+        "DA_Renegade19"
+      ]
+    },
+    {
+      "apiName": "DA_Ezreal19",
+      "traitApiNames": [
+        "DA_Heartsteel19",
+        "DA_Encore19"
+      ]
+    },
+    {
+      "apiName": "DA_Galio19",
+      "traitApiNames": [
+        "DA_Jazz19",
+        "DA_Frontman19"
+      ]
+    },
+    {
+      "apiName": "DA_Garen19",
+      "traitApiNames": [
+        "DA_Garen19_UniqueTrait",
+        "DA_Choreographer19"
+      ]
+    },
+    {
+      "apiName": "DA_Gnar19",
+      "traitApiNames": [
+        "DA_Pentakill19",
+        "DA_Trickshot19"
+      ]
+    },
+    {
+      "apiName": "DA_Gragas19",
+      "traitApiNames": [
+        "DA_KDA19",
+        "DA_Juggernaut19"
+      ]
+    },
+    {
+      "apiName": "DA_Graves19",
+      "traitApiNames": [
+        "DA_OceanSong19",
+        "DA_Renegade19"
+      ]
+    },
+    {
+      "apiName": "DA_Gwen19",
+      "traitApiNames": [
+        "DA_IonicSpark19",
+        "DA_Gwen19_UniqueTrait"
+      ]
+    },
+    {
+      "apiName": "DA_Illaoi19",
+      "traitApiNames": [
+        "DA_Illbeats19",
+        "DA_Frontman19"
+      ]
+    },
+    {
+      "apiName": "DA_Janna19",
+      "traitApiNames": [
+        "DA_Janna19_UniqueTrait",
+        "DA_Heavenscale19",
+        "DA_Prodigy19"
+      ]
+    },
+    {
+      "apiName": "DA_Jax19",
+      "traitApiNames": [
+        "DA_EDM19",
+        "DA_Bodyguard19",
+        "DA_Swiftstriker19"
+      ]
+    },
+    {
+      "apiName": "DA_Jhin19",
+      "traitApiNames": [
+        "DA_Virtuosos19",
+        "DA_Encore19"
+      ]
+    },
+    {
+      "apiName": "DA_Jinx19",
+      "traitApiNames": [
+        "DA_IonicSpark19",
+        "DA_Hitmaker19"
+      ]
+    },
+    {
+      "apiName": "DA_Kaisa19",
+      "traitApiNames": [
+        "DA_KDA19",
+        "DA_Trickshot19"
+      ]
+    },
+    {
+      "apiName": "DA_Karthus19",
+      "traitApiNames": [
+        "DA_Pentakill19",
+        "DA_Arcanist19"
+      ]
+    },
+    {
+      "apiName": "DA_Katarina19",
+      "traitApiNames": [
+        "DA_Virtuosos19",
+        "DA_Mosher19"
+      ]
+    },
+    {
+      "apiName": "DA_Kayle19",
+      "traitApiNames": [
+        "DA_Pentakill19",
+        "DA_Swiftstriker19"
+      ]
+    },
+    {
+      "apiName": "DA_Kayn19",
+      "traitApiNames": [
+        "DA_Heartsteel19",
+        "DA_Mosher19"
+      ]
+    },
+    {
+      "apiName": "DA_Kennen19",
+      "traitApiNames": [
+        "DA_TrueDamage19",
+        "DA_Bodyguard19"
+      ]
+    },
+    {
+      "apiName": "DA_Kobuko19",
+      "traitApiNames": [
+        "DA_GlitterBomb19",
+        "DA_Frontman19"
+      ]
+    },
+    {
+      "apiName": "DA_KSante19",
+      "traitApiNames": [
+        "DA_Heartsteel19",
+        "DA_Bodyguard19"
+      ]
+    },
+    {
+      "apiName": "DA_LeeSin19",
+      "traitApiNames": [
+        "DA_Heavenscale19"
+      ]
+    },
+    {
+      "apiName": "DA_Leona19",
+      "traitApiNames": [
+        "DA_KDA19",
+        "DA_Bodyguard19",
+        "DA_Manager19"
+      ]
+    },
+    {
+      "apiName": "DA_Lillia19",
+      "traitApiNames": [
+        "DA_KDA19",
+        "DA_Bodyguard19"
+      ]
+    },
+    {
+      "apiName": "DA_Locke19",
+      "traitApiNames": [
+        "DA_DemonVision19",
+        "DA_Swiftstriker19"
+      ]
+    },
+    {
+      "apiName": "DA_Lucian19",
+      "traitApiNames": [
+        "DA_Jazz19",
+        "DA_Hitmaker19",
+        "DA_Encore19"
+      ]
+    },
+    {
+      "apiName": "DA_Lulu19",
+      "traitApiNames": [
+        "DA_GlitterBomb19",
+        "DA_Choreographer19"
+      ]
+    },
+    {
+      "apiName": "DA_Lux19",
+      "traitApiNames": [
+        "DA_IonicSpark19",
+        "DA_Prodigy19"
+      ]
+    },
+    {
+      "apiName": "DA_Malzahar19",
+      "traitApiNames": [
+        "DA_Malzahar19_UniqueTrait",
+        "DA_Prodigy19"
+      ]
+    },
+    {
+      "apiName": "DA_Mel19",
+      "traitApiNames": [
+        "DA_RnB19",
+        "DA_Arcanist19"
+      ]
+    },
+    {
+      "apiName": "DA_MissFortune19",
+      "traitApiNames": [
+        "DA_MissFortune19_UniqueTrait",
+        "DA_Hitmaker19"
+      ]
+    },
+    {
+      "apiName": "DA_Mordekaiser19",
+      "traitApiNames": [
+        "DA_Pentakill19"
+      ]
+    },
+    {
+      "apiName": "DA_Nasus19",
+      "traitApiNames": [
+        "DA_Virtuosos19",
+        "DA_Bodyguard19"
+      ]
+    },
+    {
+      "apiName": "DA_Neeko19",
+      "traitApiNames": [
+        "DA_KDA19",
+        "DA_Encore19",
+        "DA_Prodigy19"
+      ]
+    },
+    {
+      "apiName": "DA_Nidalee19",
+      "traitApiNames": [
+        "DA_Nidalee19_UniqueTrait",
+        "DA_Choreographer19"
+      ]
+    },
+    {
+      "apiName": "TFT19_Nidalee_Cougar",
+      "traitApiNames": [
+        "DA_Nidalee19_UniqueTrait",
+        "DA_Choreographer19"
+      ]
+    },
+    {
+      "apiName": "DA_Nunu19",
+      "traitApiNames": [
+        "DA_Nunu19_UniqueTrait",
+        "DA_Frontman19"
+      ]
+    },
+    {
+      "apiName": "DA_Olaf19",
+      "traitApiNames": [
+        "DA_Pentakill19",
+        "DA_DemonVision19",
+        "DA_Juggernaut19"
+      ]
+    },
+    {
+      "apiName": "TFT19_Demonvision_InfernalIdol",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "DA_Pyke19",
+      "traitApiNames": [
+        "DA_DemonVision19",
+        "DA_Renegade19"
+      ]
+    },
+    {
+      "apiName": "DA_Qiyana19",
+      "traitApiNames": [
+        "DA_TrueDamage19",
+        "DA_Renegade19"
+      ]
+    },
+    {
+      "apiName": "DA_Rakan19",
+      "traitApiNames": [
+        "DA_Rakan19_UniqueTrait",
+        "DA_Choreographer19"
+      ]
+    },
+    {
+      "apiName": "DA_Rakan19_UniqueTraitHistoryOverride",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "DA_Rell19",
+      "traitApiNames": [
+        "DA_RnB19",
+        "DA_Rell19_UniqueTrait"
+      ]
+    },
+    {
+      "apiName": "DA_RenataGlasc19",
+      "traitApiNames": [
+        "DA_Virtuosos19",
+        "DA_Choreographer19"
+      ]
+    },
+    {
+      "apiName": "DA_Renekton19",
+      "traitApiNames": [
+        "DA_OceanSong19",
+        "DA_Frontman19"
+      ]
+    },
+    {
+      "apiName": "DA_Samira19",
+      "traitApiNames": [
+        "DA_Virtuosos19",
+        "DA_Renegade19",
+        "DA_Trickshot19"
+      ]
+    },
+    {
+      "apiName": "DA_Senna19",
+      "traitApiNames": [
+        "DA_TrueDamage19",
+        "DA_Hitmaker19"
+      ]
+    },
+    {
+      "apiName": "DA_Seraphine19_Indie",
+      "traitApiNames": [
+        "DA_Seraphine19_IndieTrait"
+      ]
+    },
+    {
+      "apiName": "TFT19_Seraphine",
+      "traitApiNames": [
+        "DA_Seraphine19_RisingStarTrait"
+      ]
+    },
+    {
+      "apiName": "DA_Sett19",
+      "traitApiNames": [
+        "DA_Heartsteel19",
+        "DA_Frontman19"
+      ]
+    },
+    {
+      "apiName": "DA_Shyvana19",
+      "traitApiNames": [
+        "DA_IonicSpark19",
+        "DA_Frontman19"
+      ]
+    },
+    {
+      "apiName": "TFT_Shyvana19",
+      "traitApiNames": [
+        "DA_IonicSpark19",
+        "DA_Frontman19"
+      ]
+    },
+    {
+      "apiName": "DA_Smeech19",
+      "traitApiNames": [
+        "DA_Jazz19",
+        "DA_Mosher19"
+      ]
+    },
+    {
+      "apiName": "DA_Sona19",
+      "traitApiNames": [
+        "DA_Sona19_UniqueTrait",
+        "DA_Collab19"
+      ]
+    },
+    {
+      "apiName": "DA_Sona19_UniqueTraitHistoryOverride",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "DA_Swain19",
+      "traitApiNames": [
+        "DA_DemonVision19",
+        "DA_Arcanist19",
+        "DA_Frontman19"
+      ]
+    },
+    {
+      "apiName": "DA_Syndra19",
+      "traitApiNames": [
+        "DA_OceanSong19",
+        "DA_Choreographer19"
+      ]
+    },
+    {
+      "apiName": "DA_Taliyah19",
+      "traitApiNames": [
+        "DA_OceanSong19",
+        "DA_Encore19"
+      ]
+    },
+    {
+      "apiName": "DA_Taric19",
+      "traitApiNames": [
+        "DA_OceanSong19",
+        "DA_Juggernaut19"
+      ]
+    },
+    {
+      "apiName": "DA_Teemo19",
+      "traitApiNames": [
+        "DA_GlitterBomb19",
+        "DA_Teemo19_UniqueTrait"
+      ]
+    },
+    {
+      "apiName": "DA_Thresh19",
+      "traitApiNames": [
+        "DA_Virtuosos19",
+        "DA_Frontman19"
+      ]
+    },
+    {
+      "apiName": "DA_Tibbers19",
+      "traitApiNames": [
+        "DA_IonicSpark19",
+        "DA_Bodyguard19"
+      ]
+    },
+    {
+      "apiName": "DA_Tristana19",
+      "traitApiNames": [
+        "DA_GlitterBomb19",
+        "DA_Hitmaker19"
+      ]
+    },
+    {
+      "apiName": "DA_TwistedFate19",
+      "traitApiNames": [
+        "DA_TwistedFate19_UniqueTrait",
+        "DA_Trickshot19"
+      ]
+    },
+    {
+      "apiName": "DA_Varus19",
+      "traitApiNames": [
+        "DA_DemonVision19",
+        "DA_Encore19"
+      ]
+    },
+    {
+      "apiName": "DA_Vayne19",
+      "traitApiNames": [
+        "DA_DemonVision19",
+        "DA_Trickshot19"
+      ]
+    },
+    {
+      "apiName": "DA_Vi19",
+      "traitApiNames": [
+        "DA_EDM19",
+        "DA_Juggernaut19"
+      ]
+    },
+    {
+      "apiName": "DA_Viego19",
+      "traitApiNames": [
+        "DA_Pentakill19",
+        "DA_Choreographer19",
+        "DA_Mosher19"
+      ]
+    },
+    {
+      "apiName": "DA_Vladimir19",
+      "traitApiNames": [
+        "DA_Virtuosos19",
+        "DA_Arcanist19"
+      ]
+    },
+    {
+      "apiName": "DA_Wukong19",
+      "traitApiNames": [
+        "DA_Heavenscale19"
+      ]
+    },
+    {
+      "apiName": "DA_Xayah19",
+      "traitApiNames": [
+        "DA_Heavenscale19",
+        "DA_Hitmaker19"
+      ]
+    },
+    {
+      "apiName": "DA_Yasuo19",
+      "traitApiNames": [
+        "DA_TrueDamage19",
+        "DA_Mosher19"
+      ]
+    },
+    {
+      "apiName": "DA_Yone19",
+      "traitApiNames": [
+        "DA_Heartsteel19",
+        "DA_Mosher19"
+      ]
+    },
+    {
+      "apiName": "DA_Yorick19",
+      "traitApiNames": [
+        "DA_Pentakill19",
+        "DA_Juggernaut19"
+      ]
+    },
+    {
+      "apiName": "DA_Yunara19",
+      "traitApiNames": [
+        "DA_IonicSpark19",
+        "DA_Swiftstriker19"
+      ]
+    },
+    {
+      "apiName": "DA_Yuumi19",
+      "traitApiNames": [
+        "DA_Illbeats19",
+        "DA_Encore19"
+      ]
+    },
+    {
+      "apiName": "DA_Zac19",
+      "traitApiNames": [
+        "DA_OceanSong19",
+        "DA_Juggernaut19"
+      ]
+    },
+    {
+      "apiName": "DA_Zeri19",
+      "traitApiNames": [
+        "DA_Zeri19_UniqueTrait",
+        "DA_Swiftstriker19"
+      ]
+    },
+    {
+      "apiName": "DA_Ziggs19",
+      "traitApiNames": [
+        "DA_GlitterBomb19",
+        "DA_Arcanist19",
+        "DA_Swiftstriker19"
+      ]
+    },
+    {
+      "apiName": "DA_Zoe19",
+      "traitApiNames": [
+        "DA_OceanSong19",
+        "DA_Arcanist19"
+      ]
+    },
+    {
+      "apiName": "DA_19_IonicSparkFan",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "TFT19_Bongos",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "TFT19_Maracas",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "TFT19_Panflute",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "TFT19_Rainstick",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "TFT19_Steeldrum",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "TFT19_Ukelele",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "DA_19_Pentakill_Ghoul",
+      "traitApiNames": []
+    },
+    {
+      "apiName": "DA_19_Pentakill_Maiden",
+      "traitApiNames": []
+    }
+  ],
+  "items": [
+    {
+      "apiName": "DA_ChaliceOfPower"
+    },
+    {
+      "apiName": "DA_RanduinsOmen"
+    },
+    {
+      "apiName": "DA_ZekesHerald"
+    },
+    {
+      "apiName": "DA_ZZRotPortal"
+    },
+    {
+      "apiName": "DA_AdaptiveHelm"
+    },
+    {
+      "apiName": "DA_AdaptiveHelm_Radiant"
+    },
+    {
+      "apiName": "DA_ArchangelsStaff"
+    },
+    {
+      "apiName": "DA_ArchangelsStaffRadiant"
+    },
+    {
+      "apiName": "DA_Artifact_AegisOfDawn"
+    },
+    {
+      "apiName": "DA_Artifact_AegisOfDusk"
+    },
+    {
+      "apiName": "DA_Artifact_BlightingJewel"
+    },
+    {
+      "apiName": "DA_Artifact_CappaJuice"
+    },
+    {
+      "apiName": "DA_Artifact_Dawncore"
+    },
+    {
+      "apiName": "DA_Artifact_DeathsDefiance"
+    },
+    {
+      "apiName": "DA_Artifact_EternalPact"
+    },
+    {
+      "apiName": "DA_Artifact_Fishbones"
+    },
+    {
+      "apiName": "DA_Artifact_ForbiddenIdol"
+    },
+    {
+      "apiName": "DA_Artifact_GamblersBlade"
+    },
+    {
+      "apiName": "DA_Artifact_GoldCollector"
+    },
+    {
+      "apiName": "DA_Artifact_HellfireHatchet"
+    },
+    {
+      "apiName": "DA_Artifact_HorizonFocus"
+    },
+    {
+      "apiName": "DA_Artifact_Hullcrusher"
+    },
+    {
+      "apiName": "DA_Artifact_InfinityForce"
+    },
+    {
+      "apiName": "DA_Artifact_LichBane"
+    },
+    {
+      "apiName": "DA_Artifact_LightshieldCrest"
+    },
+    {
+      "apiName": "DA_Artifact_LudensTempest"
+    },
+    {
+      "apiName": "DA_Artifact_Manazane"
+    },
+    {
+      "apiName": "DA_Artifact_Mittens"
+    },
+    {
+      "apiName": "DA_Artifact_MogulsMail"
+    },
+    {
+      "apiName": "DA_Artifact_NavoriFlickerblade"
+    },
+    {
+      "apiName": "DA_Artifact_RapidFireCannon"
+    },
+    {
+      "apiName": "DA_Artifact_SeekersArmguard"
+    },
+    {
+      "apiName": "DA_Artifact_SilvermereDawn"
+    },
+    {
+      "apiName": "DA_Artifact_SnipersFocus"
+    },
+    {
+      "apiName": "DA_Artifact_StatikkShiv"
+    },
+    {
+      "apiName": "DA_Item_Artifact_TalismanOfAscension"
+    },
+    {
+      "apiName": "DA_Artifact_TheIndomitable"
+    },
+    {
+      "apiName": "DA_Artifact_TitanicHydra"
+    },
+    {
+      "apiName": "DA_Artifact_VoidGauntlet"
+    },
+    {
+      "apiName": "DA_Artifact_WitsEnd"
+    },
+    {
+      "apiName": "DA_Artifact_ZhonyasParadox"
+    },
+    {
+      "apiName": "DA_Bloodthirster"
+    },
+    {
+      "apiName": "DA_BloodthirsterRadiant"
+    },
+    {
+      "apiName": "DA_BlueBuff"
+    },
+    {
+      "apiName": "DA_BlueBuffRadiant"
+    },
+    {
+      "apiName": "DA_BrambleVest"
+    },
+    {
+      "apiName": "DA_BrambleVestRadiant"
+    },
+    {
+      "apiName": "DA_Component_BFSword"
+    },
+    {
+      "apiName": "DA_Component_ChainVest"
+    },
+    {
+      "apiName": "DA_Component_FryingPan"
+    },
+    {
+      "apiName": "DA_Component_GiantsBelt"
+    },
+    {
+      "apiName": "DA_Component_NeedlesslyLargeRod"
+    },
+    {
+      "apiName": "DA_Component_NegatronCloak"
+    },
+    {
+      "apiName": "DA_Component_RecurveBow"
+    },
+    {
+      "apiName": "DA_Component_SparringGloves"
+    },
+    {
+      "apiName": "DA_Component_Spatula"
+    },
+    {
+      "apiName": "DA_Component_TearOfTheGoddess"
+    },
+    {
+      "apiName": "DA_Crownguard"
+    },
+    {
+      "apiName": "DA_CrownguardRadiant"
+    },
+    {
+      "apiName": "DA_Deathblade"
+    },
+    {
+      "apiName": "DA_DeathbladeRadiant"
+    },
+    {
+      "apiName": "DA_DragonsClaw"
+    },
+    {
+      "apiName": "DA_DragonsClawRadiant"
+    },
+    {
+      "apiName": "DA_EdgeOfNight"
+    },
+    {
+      "apiName": "DA_EdgeOfNightRadiant"
+    },
+    {
+      "apiName": "DA_Evenshroud"
+    },
+    {
+      "apiName": "DA_EvenshroudRadiant"
+    },
+    {
+      "apiName": "DA_GargoyleStoneplate"
+    },
+    {
+      "apiName": "DA_GargoyleStoneplate_Radiant"
+    },
+    {
+      "apiName": "DA_GiantSlayer"
+    },
+    {
+      "apiName": "DA_GiantSlayer_Radiant"
+    },
+    {
+      "apiName": "DA_GuinsoosRageblade"
+    },
+    {
+      "apiName": "DA_GuinsoosRagebladeRadiant"
+    },
+    {
+      "apiName": "DA_HandOfJustice"
+    },
+    {
+      "apiName": "DA_HandOfJusticeRadiant"
+    },
+    {
+      "apiName": "DA_HextechGunblade"
+    },
+    {
+      "apiName": "DA_HextechGunbladeRadiant"
+    },
+    {
+      "apiName": "DA_InfinityEdge"
+    },
+    {
+      "apiName": "DA_InfinityEdgeRadiant"
+    },
+    {
+      "apiName": "DA_IonicSpark"
+    },
+    {
+      "apiName": "DA_IonicSparkRadiant"
+    },
+    {
+      "apiName": "DA_JeweledGauntlet"
+    },
+    {
+      "apiName": "DA_JeweledGauntletRadiant"
+    },
+    {
+      "apiName": "DA_KrakensFury"
+    },
+    {
+      "apiName": "DA_KrakensFury_Radiant"
+    },
+    {
+      "apiName": "DA_LastWhisper"
+    },
+    {
+      "apiName": "DA_LastWhisperRadiant"
+    },
+    {
+      "apiName": "DA_LuckyItemChest"
+    },
+    {
+      "apiName": "DA_RadiantLuckyItemChest"
+    },
+    {
+      "apiName": "DA_MasterworkUpgrade"
+    },
+    {
+      "apiName": "DA_Morellonomicon"
+    },
+    {
+      "apiName": "DA_MorellonomiconRadiant"
+    },
+    {
+      "apiName": "DA_NashorsTooth"
+    },
+    {
+      "apiName": "DA_NashorsToothRadiant"
+    },
+    {
+      "apiName": "DA_ProtectorsVow"
+    },
+    {
+      "apiName": "DA_ProtectorsVowRadiant"
+    },
+    {
+      "apiName": "DA_Quicksilver"
+    },
+    {
+      "apiName": "DA_QuicksilverRadiant"
+    },
+    {
+      "apiName": "DA_RabadonsDeathcap"
+    },
+    {
+      "apiName": "DA_RabadonsDeathcap_Radiant"
+    },
+    {
+      "apiName": "DA_RedBuff"
+    },
+    {
+      "apiName": "DA_RedBuffRadiant"
+    },
+    {
+      "apiName": "DA_ScissorSalvager"
+    },
+    {
+      "apiName": "DA_SpearOfShojin"
+    },
+    {
+      "apiName": "DA_SpearOfShojinRadiant"
+    },
+    {
+      "apiName": "DA_SpiritVisage"
+    },
+    {
+      "apiName": "DA_SpiritVisage_Radiant"
+    },
+    {
+      "apiName": "DA_SteadfastHeart"
+    },
+    {
+      "apiName": "DA_SteadfastHeartRadiant"
+    },
+    {
+      "apiName": "DA_SteraksGage"
+    },
+    {
+      "apiName": "DA_SteraksGageRadiant"
+    },
+    {
+      "apiName": "DA_StrikersFlail"
+    },
+    {
+      "apiName": "DA_StrikersFlailRadiant"
+    },
+    {
+      "apiName": "DA_SunfireCape_Radiant"
+    },
+    {
+      "apiName": "DA_SunfireCape"
+    },
+    {
+      "apiName": "DA_TacticiansCape"
+    },
+    {
+      "apiName": "DA_TacticiansCrown"
+    },
+    {
+      "apiName": "DA_TacticiansShield"
+    },
+    {
+      "apiName": "DA_ThiefsGloves"
+    },
+    {
+      "apiName": "DA_ThiefsGlovesRadiant"
+    },
+    {
+      "apiName": "DA_TitansResolve"
+    },
+    {
+      "apiName": "DA_TitansResolve_Radiant"
+    },
+    {
+      "apiName": "DA_VoidStaff"
+    },
+    {
+      "apiName": "DA_VoidStaffRadiant"
+    },
+    {
+      "apiName": "DA_WarmogsArmor"
+    },
+    {
+      "apiName": "DA_WarmogsArmorRadiant"
+    },
+    {
+      "apiName": "DA_Bard19_UniqueItem"
+    },
+    {
+      "apiName": "TFT19_MundoUnique_Contract"
+    },
+    {
+      "apiName": "DA_Arcanist19_Emblem"
+    },
+    {
+      "apiName": "DA_Bodyguard19_Emblem"
+    },
+    {
+      "apiName": "DA_Choreographer19_Emblem"
+    },
+    {
+      "apiName": "DA_DemonVision19_Emblem"
+    },
+    {
+      "apiName": "DA_Frontman19_Emblem"
+    },
+    {
+      "apiName": "DA_GlitterBomb19_Emblem"
+    },
+    {
+      "apiName": "DA_Heartsteel19_Emblem"
+    },
+    {
+      "apiName": "DA_Heartsteel19_PrismaticQuestItem"
+    },
+    {
+      "apiName": "TFT19_Heartsteel19_Selector1"
+    },
+    {
+      "apiName": "TFT19_Heartsteel19_Selector2"
+    },
+    {
+      "apiName": "DA_Heavenscale19_DangerousItem"
+    },
+    {
+      "apiName": "DA_Heavenscale19_HeavenlyPrayer"
+    },
+    {
+      "apiName": "DA_Hitmaker19_Emblem"
+    },
+    {
+      "apiName": "DA_IllBeats19_Emblem"
+    },
+    {
+      "apiName": "DA_IonicSpark19_Emblem"
+    },
+    {
+      "apiName": "DA_IonicSpark19_PrismaticQuestItem"
+    },
+    {
+      "apiName": "DA_Jazz19_Emblem"
+    },
+    {
+      "apiName": "DA_Juggernaut19_Emblem"
+    },
+    {
+      "apiName": "DA_KDA19_Emblem"
+    },
+    {
+      "apiName": "DA_KDA19_PrismaticQuestItem"
+    },
+    {
+      "apiName": "DA_Manager19_Emblem"
+    },
+    {
+      "apiName": "DA_Mosher19_Emblem"
+    },
+    {
+      "apiName": "DA_Oceansong19_Emblem"
+    },
+    {
+      "apiName": "DA_Pentakill19_Emblem"
+    },
+    {
+      "apiName": "DA_Pentakill19_PrismaticQuestItem"
+    },
+    {
+      "apiName": "TFT_Emblem_CHANGEME"
+    },
+    {
+      "apiName": "DA_Renegade19_Emblem"
+    },
+    {
+      "apiName": "DA_Swiftstriker19_Emblem"
+    },
+    {
+      "apiName": "DA_TrueDamage19_Emblem"
+    },
+    {
+      "apiName": "DA_TrueDamage19_PrismaticQuestItem"
+    },
+    {
+      "apiName": "DA_Virtuosos19_Emblem"
+    }
+  ],
+  "traits": [
+    {
+      "apiName": "DA_Akali_TrueDamage19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Alistar19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Amumu19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_BaronNashor19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_DrMundo19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Garen19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Gwen19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Janna19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Malzahar19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_MissFortune19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Nidalee19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Nunu19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Rakan19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Rell19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Seraphine19_IndieTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Seraphine19_RisingStarTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Seraphine19_SuperstarTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Sona19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1000,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Teemo19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1000,
+          "style": 6,
+          "desc": "每当一个【高能流行】弈子造成<TFTCurveTable row=\"DamageDealtPerHype\" column=\"0\"/>伤害或受到<TFTCurveTable row=\"DamageTakenPerHype\" column=\"0\"/>伤害时，都会为【高能流行】额外储存1【热度】。\r\n\r\n<Rules>本场对战已储存【热度】：</><TFTAttribute style=\"rules\" attributeID=\"TFTTraitAttributes.Stack\"/>",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_TwistedFate19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Zeri19_UniqueTrait",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 300,
+          "style": 6,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Arcanist19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"NonArcanistAP\" column=\"1\" format=\"percent\" icon=\"Icon.AP\"/>，【法师】获得<TFTCurveTable row=\"ArcanistAP\" column=\"1\" format=\"percent\" icon=\"Icon.AP\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3,
+          "desc": "(4)<TFTCurveTable row=\"NonArcanistAP\" column=\"2\" format=\"percent\" icon=\"Icon.AP\"/>，【法师】获得<TFTCurveTable row=\"ArcanistAP\" column=\"2\" format=\"percent\" icon=\"Icon.AP\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(6)<TFTCurveTable row=\"NonArcanistAP\" column=\"3\" format=\"percent\" icon=\"Icon.AP\"/>，【法师】获得<TFTCurveTable row=\"ArcanistAP\" column=\"3\" format=\"percent\" icon=\"Icon.AP\"/>",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Bodyguard19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"TooltipBodyguardExtraDefenses\" column=\"1\" icon=\"icon.Armor, icon.MR\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3,
+          "desc": "(4)<TFTCurveTable row=\"TooltipBodyguardExtraDefenses\" column=\"2\" icon=\"icon.Armor, icon.MR\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(6)<TFTCurveTable row=\"TooltipBodyguardExtraDefenses\" column=\"3\" icon=\"icon.Armor, icon.MR\"/>",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Choreographer19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 2,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"Shield\" column=\"1\"/>护盾值；<TFTCurveTable row=\"DamageAmp\" column=\"1\" format=\"percent\" icon=\"icon.DamageAmp\"/> ",
+          "variables": {}
+        },
+        {
+          "minUnits": 3,
+          "maxUnits": 3,
+          "style": 3,
+          "desc": "(3)<TFTCurveTable row=\"Shield\" column=\"2\"/>护盾值；<TFTCurveTable row=\"DamageAmp\" column=\"2\" format=\"percent\" icon=\"icon.DamageAmp\"/> ",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 4,
+          "style": 3,
+          "desc": "(4)<TFTCurveTable row=\"Shield\" column=\"3\"/>护盾值；<TFTCurveTable row=\"DamageAmp\" column=\"3\" format=\"percent\" icon=\"icon.DamageAmp\"/>  ",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(5)<TFTCurveTable row=\"Shield\" column=\"4\"/>护盾值；<TFTCurveTable row=\"DamageAmp\" column=\"4\" format=\"percent\" icon=\"icon.DamageAmp\"/> ",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Collab19",
+      "effects": [
+        {
+          "minUnits": 3,
+          "maxUnits": 4,
+          "style": 1,
+          "desc": "(3)<TFTCurveTable row=\"CollabInspiredADAP\" format=\"percent\" icon=\"icon.AD, icon.AP\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(5)<TFTCurveTable row=\"CollabInspiredADAP\" icon=\"icon.AD, icon.AP\" format=\"percent\" column=\"2\"/>",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_DemonVision19",
+      "effects": [
+        {
+          "minUnits": 3,
+          "maxUnits": 3,
+          "style": 1,
+          "desc": "(3)召唤【地狱偶像】。 ",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 4,
+          "style": 3,
+          "desc": "(4)他会治疗相当于【摇滚恶魔】弈子<TFTCurveTable format=\"p\" row=\"HealPercent\"/>造成伤害的生命值。",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 6,
+          "style": 3,
+          "desc": "(5)施放技能时，他会向最大的敌群发射一道巨型冲击波！",
+          "variables": {}
+        },
+        {
+          "minUnits": 7,
+          "maxUnits": 300,
+          "style": 4,
+          "desc": "(7)他每存活<TFTCurveTable row=\"DamageRepeatDuration\"/>秒，就会向附近的敌人射出<TFTCurveTable row=\"DamageRepeatNumTargets\"/>道飞弹，造成相当于【摇滚恶魔】弈子<TFTCurveTable format=\"p\" row=\"DamageRepeatPercent\"/>造成伤害的魔法伤害。",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_EDM19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 300,
+          "style": 4,
+          "desc": "(2)【电子舞曲】技能变得更硬核、更强劲、更快速、更有力。",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Encore19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"RecastEffectiveness\" column=\"1\" format=\"percent\"/>效能",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(4)<TFTCurveTable row=\"RecastEffectiveness\" column=\"2\" format=\"percent\"/>效能",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Frontman19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"TitanPreCast\" format=\"percent\" column=\"1\" icon=\"icon.Health\"/>，提升至<TFTCurveTable row=\"TitanPostCast\" format=\"percent\" column=\"1\" icon=\"icon.Health\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3,
+          "desc": "(4)<TFTCurveTable row=\"TitanPreCast\" format=\"percent\" column=\"2\" icon=\"icon.Health\"/>，提升至<TFTCurveTable row=\"TitanPostCast\" format=\"percent\" column=\"2\" icon=\"icon.Health\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(6)<TFTCurveTable row=\"TitanPreCast\" format=\"percent\" column=\"3\" icon=\"icon.Health\"/>，提升至<TFTCurveTable row=\"TitanPostCast\" format=\"percent\" column=\"3\" icon=\"icon.Health\"/>",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_GlitterBomb19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 2,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"BaseHealth\" column=\"1\" icon=\"icon.Health\"/>，<TFTCurveTable row=\"BaseAttackSpeed\" column=\"1\" format=\"percent\" icon=\"icon.AS\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 3,
+          "maxUnits": 3,
+          "style": 3,
+          "desc": "(3)<TFTCurveTable row=\"BaseHealth\" column=\"2\" icon=\"icon.Health\"/>，<TFTCurveTable row=\"BaseAttackSpeed\" column=\"2\" format=\"percent\" icon=\"icon.AS\"/>，<TFTCurveTable row=\"HypeMult\" column=\"2\"/>×【热度】",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 4,
+          "style": 3,
+          "desc": "(4)<TFTCurveTable row=\"BaseHealth\" column=\"3\" icon=\"icon.Health\"/>，<TFTCurveTable row=\"BaseAttackSpeed\" column=\"3\" format=\"percent\" icon=\"icon.AS\"/>，<TFTCurveTable row=\"HypeMult\" column=\"3\"/>×【热度】",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(5)<TFTCurveTable row=\"BaseHealth\" column=\"4\" icon=\"icon.Health\"/>，<TFTCurveTable row=\"BaseAttackSpeed\" column=\"4\" format=\"percent\" icon=\"icon.AS\"/>，<TFTCurveTable row=\"HypeMult\" column=\"4\"/>×【热度】",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Heartsteel19",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 2,
+          "style": 1,
+          "desc": "(1)【心之钢】成员为你的队伍提供加成。",
+          "variables": {}
+        },
+        {
+          "minUnits": 3,
+          "maxUnits": 4,
+          "style": 3,
+          "desc": "(3)选择1个【本命】，升级其技能。",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 6,
+          "style": 3,
+          "desc": "(5)选择第2个【本命】。",
+          "variables": {}
+        },
+        {
+          "minUnits": 7,
+          "maxUnits": 6,
+          "style": 4,
+          "desc": "(7)【心之钢】弈子额外获得<TFTCurveTable row=\"StanIncreaseTooltip1\" format=\"percent\"/>已激活的【心之钢】加成。",
+          "variables": {}
+        },
+        {
+          "minUnits": 7,
+          "maxUnits": 300,
+          "style": 5,
+          "desc": "(7)【心之钢】弈子额外获得<TFTCurveTable row=\"StanIncreaseTooltip1\" format=\"percent\"/>已激活的【心之钢】加成。\r\n<colorRadiant>棱彩：</>准备好——【心之钢】大势回归！",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Heavenscale19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 2,
+          "style": 1,
+          "desc": "(2)每级：<TFTCurveTable row=\"HeavenscaleStats\" column=\"1\"/>% <img id=\"icon.AD\"/><img id=\"icon.AP\"/>和<TFTCurveTable row=\"HeavenscaleStats\" column=\"1\"/> <img id=\"icon.Armor\"/><img id=\"icon.MR\"/>。",
+          "variables": {}
+        },
+        {
+          "minUnits": 3,
+          "maxUnits": 3,
+          "style": 3,
+          "desc": "(3)以及每级：<TFTCurveTable row=\"HeavenscaleHPPercent\" column=\"2\" format=\"percent\"/> <img id=\"icon.Health\"/>。",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 300,
+          "style": 4,
+          "desc": "(4)在2份【绘卷】中选择1份，【绘卷】能够由【国风】弈子携带。其中1份【绘卷】会开辟通往11级的<colorStatReduced>艰苦卓绝</>之路——如临深渊，如履薄冰。",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Hitmaker19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"NumHitmakers\" column=\"1\"/>个【金曲制作人】，<TFTCurveTable row=\"BonusAD\" format=\"percent\" icon=\"icon.AD\" column=\"1\"/> ",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(4)<TFTCurveTable row=\"NumHitmakers\" column=\"2\"/>个【金曲制作人】，<TFTCurveTable row=\"BonusAD\" format=\"percent\" icon=\"icon.AD\" column=\"2\"/>",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Illbeats19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 2,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"Remix\" column=\"1\"/>分贝",
+          "variables": {}
+        },
+        {
+          "minUnits": 3,
+          "maxUnits": 3,
+          "style": 3,
+          "desc": "(3)<TFTCurveTable row=\"Remix\" column=\"2\"/>分贝",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 300,
+          "style": 4,
+          "desc": "(4)<TFTCurveTable row=\"Remix\" column=\"3\"/>分贝。混音加成提升<TFTCurveTable row=\"StatMult\" column=\"3\" format=\"percentMinusOne\"/>。",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_IonicSpark19",
+      "effects": [
+        {
+          "minUnits": 3,
+          "maxUnits": 4,
+          "style": 1,
+          "desc": "(3)<TFTCurveTable row=\"BonusHealth\" column=\"1\" icon=\"icon.Health\"/>；可以回复<TFTCurveTable row=\"LetterHealPercent\" column=\"1\" format=\"percent\"/>生命值和提供<TFTCurveTable row=\"LetterASGain\" icon=\"icon.AS\" column=\"1\" format=\"percent\"/>的【信封】",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 6,
+          "style": 3,
+          "desc": "(5)<TFTCurveTable row=\"BonusHealth\" column=\"2\" icon=\"icon.Health\"/>；可以提供<TFTCurveTable row=\"PersonalGiftAD\" icon=\"icon.AD\" format=\"percent\"/>或<TFTCurveTable row=\"PersonalGiftAP\" icon=\"icon.AP\" format=\"percent\"/>的【专属礼物】",
+          "variables": {}
+        },
+        {
+          "minUnits": 7,
+          "maxUnits": 9,
+          "style": 4,
+          "desc": "(7)<TFTCurveTable row=\"BonusHealth\" column=\"3\" icon=\"icon.Health\"/>；每过<TFTCurveTable row=\"PerformanceNumRounds\" column=\"1\"/>场玩家对战，就会获得金币和1个消耗品！",
+          "variables": {}
+        },
+        {
+          "minUnits": 10,
+          "maxUnits": 1000,
+          "style": 5,
+          "desc": "(10)粉丝们冲上舞台！",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Jazz19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 2,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"JazzHealthPercent\" column=\"1\" format=\"percent\"/> <img id=\"Icon.Health\"/>，<TFTCurveTable row=\"JazzDamageAmp\" column=\"1\" format=\"percent\"/> <img id=\"Icon.DamageAmp\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 3,
+          "maxUnits": 3,
+          "style": 3,
+          "desc": "(3)<TFTCurveTable row=\"JazzHealthPercent\" column=\"2\" format=\"percent\"/> <img id=\"Icon.Health\"/>，<TFTCurveTable row=\"JazzDamageAmp\" column=\"2\" format=\"percent\"/> <img id=\"Icon.DamageAmp\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 300,
+          "style": 4,
+          "desc": "(4)<TFTCurveTable row=\"JazzHealthPercent\" column=\"3\" format=\"percent\"/> <img id=\"Icon.Health\"/>，<TFTCurveTable row=\"JazzDamageAmp\" column=\"3\" format=\"percent\"/> <img id=\"Icon.DamageAmp\"/>",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Juggernaut19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"MinFrontmanDurability\" format=\"percent\" column=\"1\" icon=\"icon.Dura\"/>至<TFTCurveTable row=\"MaxFrontmanDurability\" format=\"percent\" column=\"1\" icon=\"icon.Dura\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3,
+          "desc": "(4)<TFTCurveTable row=\"MinFrontmanDurability\" format=\"percent\" column=\"2\" icon=\"icon.Dura\"/>至<TFTCurveTable row=\"MaxFrontmanDurability\" format=\"percent\" column=\"2\" icon=\"icon.Dura\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(6)<TFTCurveTable row=\"MinFrontmanDurability\" format=\"percent\" column=\"3\" icon=\"icon.Dura\"/>至<TFTCurveTable row=\"MaxFrontmanDurability\" format=\"percent\" column=\"3\" icon=\"icon.Dura\"/>",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_KDA19",
+      "effects": [
+        {
+          "minUnits": 3,
+          "maxUnits": 4,
+          "style": 1,
+          "desc": "(3<img id=\"icon.Star\"/>)《POP/STARS》：施放技能所消耗的法力值降低<TFTCurveTable row=\"ManaReduction\" format=\"p\"/>。",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 6,
+          "style": 3,
+          "desc": "(5<img id=\"icon.Star\"/>)《DRUM GO DUM》：<TFTCurveTable row=\"MaxHealthShield\" format=\"p\"/> <img id=\"icon.Health\"/>护盾值，持续<TFTCurveTable row=\"ShieldDuration\"/>秒。",
+          "variables": {}
+        },
+        {
+          "minUnits": 7,
+          "maxUnits": 9,
+          "style": 3,
+          "desc": "(7<img id=\"icon.Star\"/>)《VILLAIN》：在<TFTCurveTable row=\"ASDuration\"/>秒内衰减的<TFTCurveTable row=\"DecayingAS\" format=\"p\"/> <img id=\"icon.AS\"/>。",
+          "variables": {}
+        },
+        {
+          "minUnits": 10,
+          "maxUnits": 12,
+          "style": 3,
+          "desc": "(10<img id=\"icon.Star\"/>)《I'LL SHOW YOU》：之前的所有效果提升<TFTCurveTable row=\"PreviousTraitBoost\" format=\"minus1\"/>。",
+          "variables": {}
+        },
+        {
+          "minUnits": 13,
+          "maxUnits": 14,
+          "style": 3,
+          "desc": "(13<img id=\"icon.Star\"/>)《登场(WATCH ME)》：晕眩所有敌人<TFTCurveTable row=\"StunDuration\"/>秒。",
+          "variables": {}
+        },
+        {
+          "minUnits": 15,
+          "maxUnits": 20,
+          "style": 4,
+          "desc": "(15<img id=\"icon.Star\"/>)《燃(FIRESTARTER)》：敌人在<TFTCurveTable row=\"DamageOverSeconds\"/>秒内受到相当于<TFTCurveTable row=\"PercentMaxHealthDamage\" format=\"p\"/>最大生命值的魔法伤害。",
+          "variables": {}
+        },
+        {
+          "minUnits": 21,
+          "maxUnits": 300,
+          "style": 5,
+          "desc": "(21<img id=\"icon.Star\"/>)《女孩儿(GIRLS)》：【K/DA】成员跃升至4星。 ",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Manager19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 2,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"ADAP\" icon=\"icon.AD, icon.AP\" column=\"1\" format=\"p\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 3,
+          "maxUnits": 3,
+          "style": 4,
+          "desc": "(3)以及<TFTCurveTable row=\"Mana\" column=\"2\"/>法力值",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(4) <TFTCurveTable row=\"NumHexes\" column=\"3\"/>个聚光灯格，<TFTCurveTable row=\"HealthPercent\" column=\"3\" icon=\"icon.Health\" format=\"percent\"/>",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Mosher19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"AttackSpeed\" column=\"1\" format=\"percent\" icon=\"Icon.AS\"/>，<TFTCurveTable row=\"Omnivamp\" column=\"1\" format=\"percent\" icon=\"Icon.Omnivamp\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3,
+          "desc": "(4)<TFTCurveTable row=\"AttackSpeed\" column=\"2\" format=\"percent\" icon=\"Icon.AS\"/>，<TFTCurveTable row=\"Omnivamp\" column=\"2\" format=\"percent\" icon=\"Icon.Omnivamp\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(6)<TFTCurveTable row=\"AttackSpeed\" column=\"3\" format=\"percent\" icon=\"Icon.AS\"/>，<TFTCurveTable row=\"Omnivamp\" column=\"3\" format=\"percent\" icon=\"Icon.Omnivamp\"/>",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_MysticInstrument19",
+      "effects": [
+        {
+          "minUnits": 0,
+          "maxUnits": 300,
+          "style": 1,
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_OceanSong19",
+      "effects": [
+        {
+          "minUnits": 0,
+          "maxUnits": 300,
+          "style": 1,
+          "desc": "Placeholder so validation lets me chuck it in",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Pentakill19",
+      "effects": [
+        {
+          "minUnits": 3,
+          "maxUnits": 4,
+          "style": 1,
+          "desc": "(3)<TFTCurveTable row=\"ADAP\" column=\"1\" format=\"p\"/> <img id=\"icon.AD\"/><img id=\"icon.AP\"/>，<TFTCurveTable row=\"NumGhouls\" column=\"1\"/>个敌人",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 6,
+          "style": 3,
+          "desc": "(5)<TFTCurveTable row=\"ADAP\" column=\"2\" format=\"p\"/> <img id=\"icon.AD\"/><img id=\"icon.AP\"/>，<TFTCurveTable row=\"NumGhouls\" column=\"2\"/>个敌人",
+          "variables": {}
+        },
+        {
+          "minUnits": 7,
+          "maxUnits": 6,
+          "style": 4,
+          "desc": "(7)<TFTCurveTable row=\"ADAP\" column=\"3\" format=\"p\"/> <img id=\"icon.AD\"/><img id=\"icon.AP\"/>，<TFTCurveTable row=\"NumGhouls\" column=\"3\"/>个敌人。第一个阵亡的敌人转而在原地召唤【铁娘子】。",
+          "variables": {}
+        },
+        {
+          "minUnits": 7,
+          "maxUnits": 1000,
+          "style": 5,
+          "desc": "(7)<TFTCurveTable row=\"ADAP\" column=\"3\" format=\"p\"/> <img id=\"icon.AD\"/><img id=\"icon.AP\"/>。开始狂舞！！！！！！！",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Prodigy19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 2,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"ProdigyBonusManaRegen\" column=\"1\" icon=\"icon.ManaRegen\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 3,
+          "maxUnits": 3,
+          "style": 3,
+          "desc": "(3)<TFTCurveTable row=\"ProdigyBonusManaRegen\" column=\"2\" icon=\"icon.ManaRegen\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 4,
+          "style": 3,
+          "desc": "(4)<TFTCurveTable row=\"ProdigyBonusManaRegen\" column=\"3\" icon=\"icon.ManaRegen\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(5)<TFTCurveTable row=\"ProdigyBonusManaRegen\" column=\"4\" icon=\"icon.ManaRegen\"/>；生命值最低的友军治疗自身生命值，治疗量相当于【天才】造成的技能伤害的<TFTCurveTable row=\"PercentDamageAllyHeal\" format=\"p\" column=\"4\"/>。",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Renegade19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 2,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"CritChance\" format=\"p\" column=\"1\" icon=\"Icon.Critchance\"/>，<TFTCurveTable row=\"CritDamage\" format=\"p\" column=\"1\" icon=\"Icon.Critdmg\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 3,
+          "maxUnits": 3,
+          "style": 3,
+          "desc": "(3)<TFTCurveTable row=\"CritChance\" format=\"p\" column=\"2\" icon=\"Icon.Critchance\"/>，<TFTCurveTable row=\"CritDamage\" format=\"p\" column=\"2\" icon=\"Icon.Critdmg\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 4,
+          "style": 3,
+          "desc": "(4)<TFTCurveTable row=\"CritChance\" format=\"p\" column=\"3\" icon=\"Icon.Critchance\"/>，<TFTCurveTable row=\"CritDamage\" format=\"p\" column=\"3\" icon=\"Icon.Critdmg\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(5)<TFTCurveTable row=\"CritChance\" format=\"p\" column=\"4\" icon=\"Icon.Critchance\"/>，<TFTCurveTable row=\"CritDamage\" format=\"p\" column=\"4\" icon=\"Icon.Critdmg\"/> 此外，【非主流】获得<TFTCurveTable row=\"Durability\" format=\"p\" column=\"4\"/>伤害减免。",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_RnB19",
+      "effects": [
+        {
+          "minUnits": 1,
+          "maxUnits": 1,
+          "style": 1,
+          "desc": "(1)己方弈子沉浸在R&B(节奏蓝调)的歌声之中，你的队伍受到的技能伤害减少<TFTCurveTable row=\"AbilityDamageBlocked\" format=\"p\" column=\"1\"/>。",
+          "variables": {}
+        },
+        {
+          "minUnits": 2,
+          "maxUnits": 300,
+          "style": 4,
+          "desc": "(2)你最强大的那个【梅尔】和【芮尔】会将彼此灵魂相连。【梅尔】受到伤害的<TFTCurveTable row=\"DamageRedirection\" format=\"p\" column=\"1\"/>会转移给【芮尔】。【芮尔】治疗相当于【梅尔】<TFTCurveTable row=\"MelGunblade\" format=\"p\" column=\"1\"/>造成伤害的生命值。",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Swiftstriker19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 2,
+          "style": 1,
+          "desc": "(2)每层<TFTCurveTable row=\"SwiftieAS\" column=\"1\" format=\"percent\" icon=\"Icon.AS\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 3,
+          "maxUnits": 3,
+          "style": 3,
+          "desc": "(3)每层<TFTCurveTable row=\"SwiftieAS\" column=\"2\" format=\"percent\" icon=\"Icon.AS\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 4,
+          "style": 3,
+          "desc": "(4)每层<TFTCurveTable row=\"SwiftieAS\" column=\"3\" format=\"percent\" icon=\"Icon.AS\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(5)每层<TFTCurveTable row=\"SwiftieAS\" column=\"4\" format=\"percent\" icon=\"Icon.AS\"/>",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Trickshot19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 2,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"NumRichochets\" column=\"1\"/>次弹射；造成前一次伤害的<TFTCurveTable row=\"RichochetDamage\" format=\"percent\" column=\"1\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 3,
+          "maxUnits": 3,
+          "style": 3,
+          "desc": "(3)<TFTCurveTable row=\"NumRichochets\" column=\"2\"/>次弹射；造成前一次伤害的<TFTCurveTable row=\"RichochetDamage\" format=\"percent\" column=\"2\"/>",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 300,
+          "style": 4,
+          "desc": "(4)<TFTCurveTable row=\"NumRichochets\" column=\"3\"/>次弹射；造成前一次伤害的<TFTCurveTable row=\"RichochetDamage\" format=\"percent\" column=\"3\"/>",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_TrueDamage19",
+      "effects": [
+        {
+          "minUnits": 3,
+          "maxUnits": 2,
+          "style": 1,
+          "desc": "<Bright>A面：胜利</>\r\n3)【真实伤害】成员造成<TFTCurveTable row=\"SideB_BonusTDPercent\" format=\"p\"/>额外真实伤害。每次击杀获得<TFTCurveTable column=\"2\" row=\"SideB_BlingGainOnKill\"/>【珠光贵气】，赢得对战再+<TFTCurveTable row=\"SideB_BlingGainOnWin\" column=\"2\"/>。",
+          "variables": {}
+        },
+        {
+          "minUnits": 3,
+          "maxUnits": 4,
+          "style": 1,
+          "desc": "\r\n<Bright>B面：失败</>\r\n3)在失败后，获得<TFTCurveTable row=\"SideA_BlingGainOnLoss\"/>+<TFTCurveTable row=\"SideA_RepGainOnLoss\"/>×处于B面时的连败数的【珠光贵气】。如果你胜利了，失去你的<TFTCurveTable row=\"SideA_BlingPercentLossOnWin\" format=\"p\"/>【珠光贵气】。",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 4,
+          "style": 4,
+          "desc": "5)<TFTCurveTable column=\"2\" row=\"SideB_BonusTDPercent\" format=\"p\"/>真实伤害。每次击杀获得<TFTCurveTable column=\"2\" row=\"SideB_BlingGainOnKill\"/>【珠光贵气】，赢得对战再+<TFTCurveTable row=\"SideB_BlingGainOnWin\" column=\"2\"/>。",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 4,
+          "style": 5,
+          "desc": "5)<TFTCurveTable column=\"3\" row=\"SideB_BonusTDPercent\" format=\"p\"/>真实伤害。每次击杀获得<TFTCurveTable column=\"3\" row=\"SideB_BlingGainOnKill\"/>【珠光贵气】，赢得对战再+<TFTCurveTable row=\"SideB_BlingGainOnWin\" column=\"3\"/>。\r\n<colorRadiant>棱彩：</>《以我之名(KNOW MY NAME)》从唱片机中轰然响起！\r\n<rules>【真实伤害】成员造成99%额外真实伤害，并赚取2倍的【珠光贵气】。</>",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 4,
+          "style": 4,
+          "desc": "5)每回合战斗结束后，治疗<TFTCurveTable column=\"2\" row=\"SideA_HealEachRound\"/>玩家生命值，并获得<TFTCurveTable column=\"2\" row=\"SideA_XPGainEachRound\"/>经验值。",
+          "variables": {}
+        },
+        {
+          "minUnits": 5,
+          "maxUnits": 1000,
+          "style": 5,
+          "desc": "5)每回合战斗结束后，治疗<TFTCurveTable column=\"3\" row=\"SideA_HealEachRound\"/>玩家生命值，并获得<TFTCurveTable column=\"3\" row=\"SideA_XPGainEachRound\"/>经验值。\r\n<colorRadiant>棱彩：</>《巨人(GIANTS)》从唱片机中轰然响起！\r\n<rules>【真实伤害】成员造成99%额外真实伤害，且在击杀时掉落金币。</>",
+          "variables": {}
+        }
+      ]
+    },
+    {
+      "apiName": "DA_Virtuosos19",
+      "effects": [
+        {
+          "minUnits": 2,
+          "maxUnits": 3,
+          "style": 1,
+          "desc": "(2)<TFTCurveTable row=\"VirtuosoDA\" format=\"percent\" column=\"1\" icon=\"icon.damageamp\"/>；陷入【沉醉】的敌人造成伤害降低<TFTCurveTable row=\"CaptivateDamageReduction\" format=\"percent\" column=\"1\"/>。",
+          "variables": {}
+        },
+        {
+          "minUnits": 4,
+          "maxUnits": 5,
+          "style": 3,
+          "desc": "(4)<TFTCurveTable row=\"VirtuosoDA\" format=\"percent\" column=\"2\" icon=\"icon.damageamp\"/>；陷入【沉醉】的敌人在阵亡时抛出【玫瑰】，治疗1个【古典乐】弈子<TFTCurveTable row=\"VirtuosoHeal\" icon=\"icon.Health\" column=\"2\" format=\"percent\"/>生命值",
+          "variables": {}
+        },
+        {
+          "minUnits": 6,
+          "maxUnits": 1000,
+          "style": 4,
+          "desc": "(6)<TFTCurveTable row=\"VirtuosoDA\" format=\"percent\" column=\"3\" icon=\"icon.damageamp\"/>；陷入【沉醉】的敌人在阵亡时有<TFTCurveTable row=\"PercentCaptivateToBench\" format=\"percent\" column=\"3\"/>几率加入到你的备战席。",
+          "variables": {}
+        }
+      ]
+    }
+  ]
+}

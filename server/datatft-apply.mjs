@@ -13,10 +13,32 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
+import { fileURLToPath } from 'node:url'
+import { assessSourceEligibility } from '../shared/snapshot-eligibility.mjs'
 import { canonicalUnits, deriveTraits, jaccard, loadLookups, normUnit } from './datatft-merge.mjs'
 import { mapEquipId } from './datatft-equips.mjs'
 
 const JACCARD_MIN = 0.6
+const APPLY_SHA = crypto.createHash('sha256').update(fs.readFileSync(fileURLToPath(import.meta.url))).digest('hex')
+const DATATFT_FAMILIES = ['datatft-list', 'datatft-guide', 'datatft-positions', 'datatft-tips']
+const captureFamily = (c) => {
+  const url = String(c?.request?.url || '')
+  if (url.endsWith('/team/list')) return 'datatft-list'
+  if (url.endsWith('/team/findTips')) return 'datatft-tips'
+  if (url.endsWith('/team/strategy')) return 'datatft-guide'
+  if (url.endsWith('/data/explore')) return 'datatft-positions'
+  return null
+}
+function loadSourceEvidence(dtDir) {
+  const file = path.join(dtDir, 'source-evidence.json')
+  try {
+    const doc = JSON.parse(fs.readFileSync(file, 'utf8'))
+    return { file, doc, captures: Array.isArray(doc?.captures) ? doc.captures : [] }
+  } catch {
+    return { file, doc: null, captures: [] }
+  }
+}
 const key = s => String(s || '').trim().toUpperCase()
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
@@ -188,6 +210,31 @@ export function applyDatatft({ comps, details, lk, root }) {
   const dtDir = path.join(ROOT, 'data/datatft')
   if (!fs.existsSync(dtDir)) return null
 
+  // 来源资格必须在任何 comps/details/guide 就地追加之前完成：dataTFT 的每个族
+  //（列表/攻略/小贴士/positions 码表）都要有独立 HTTP 原件证据，缺证据或身份未知
+  // 时整族拒绝，保留原因，不把 null/缺文件当成“无此来源”或完成。
+  const evidence = loadSourceEvidence(dtDir)
+  const eligibility = {}, rejected = {}
+  for (const family of DATATFT_FAMILIES) {
+    const assessment = assessSourceEligibility({ family, captures: evidence.captures.filter(c => captureFamily(c) === family),
+      relatedSources: {}, converterFacts: [{ id: 'datatft-apply', version: 't36', sha256: APPLY_SHA }] })
+    eligibility[family] = assessment
+    if (assessment.state !== 'verified') {
+      rejected[family] = { reason: 'DATATFT_SOURCE_NOT_VERIFIED', issues: assessment.issues, evidenceIds: assessment.evidence.map(e => e.id) }
+    }
+  }
+  const blockedFamilies = DATATFT_FAMILIES.filter(f => eligibility[f].state !== 'verified')
+  const bindings = Object.fromEntries(DATATFT_FAMILIES.map(f => [f, { comps: [], details: [] }]))
+  const patchRefs = Object.fromEntries(DATATFT_FAMILIES.map(f => [f, eligibility[f].evidence.map(e => e.id)]))
+  if (blockedFamilies.length) {
+    const doc = {
+      success: false, blocked: true, reason: 'DATATFT_SOURCE_UNPROVEN', generatedAt: new Date().toISOString(),
+      families: blockedFamilies, eligibility, rejected, bindings, patchRefs,
+      counts: { guides: 0, extra: 0 }, guides: {}, extra: [],
+    }
+    return { doc, added: 0, guided: 0, ageDays: null, eligibility, rejected, bindings, patchRefs, blocked: true }
+  }
+
   // 只并 S19：S18 的单位/羁绊与当前 lookups 不是同一套，混进来会渲染成空图标
   const rows = loadSeason(dtDir, '19')
   if (rows.length === 0) return null
@@ -245,9 +292,13 @@ export function applyDatatft({ comps, details, lk, root }) {
           won: strategy?.won ?? null,
           place: strategy?.place ?? null,
           matchJaccard: Number(bestScore.toFixed(3)),
+          datatftPatchRef: ['datatft-list', 'datatft-guide'],
           ...guide,
         }
         best.comp.guide = true
+        bindings['datatft-list'].comps.push(compId)
+        bindings['datatft-guide'].comps.push(compId)
+        if (guide.tips) bindings['datatft-tips'].comps.push(compId)
         guided++
       }
       continue
@@ -280,8 +331,13 @@ export function applyDatatft({ comps, details, lk, root }) {
       source: 'datatft',
       stars: starsOf(posEntry, resolve, new Set(units)),
       levelling: null,
+      sourceMeta: { patchRef: ['datatft-list', 'datatft-guide', 'datatft-positions'] },
     })
     details.set(newId, buildDetail(team, strategy, units, traits, posEntry, resolve))
+    bindings['datatft-list'].comps.push(newId)
+    bindings['datatft-guide'].comps.push(newId)
+    bindings['datatft-positions'].details.push(newId)
+    if (guide?.tips) bindings['datatft-tips'].comps.push(newId)
     // 独有阵容的攻略也进 guides：详情页按 compId 查攻略，不查 extra
     if (guide) {
       guides[newId] = {
@@ -296,6 +352,7 @@ export function applyDatatft({ comps, details, lk, root }) {
         won: strategy?.won ?? null,
         place: strategy?.place ?? null,
         matchJaccard: 0,
+        datatftPatchRef: ['datatft-list', 'datatft-guide'],
         ...guide,
       }
     }
@@ -328,6 +385,11 @@ export function applyDatatft({ comps, details, lk, root }) {
     counts: { guides: Object.keys(guides).length, extra: extra.length },
     guides,
     extra,
+    eligibility,
+    rejected,
+    bindings,
+    patchRefs,
+    sourceEvidence: { file: evidence.file, captures: evidence.captures.length },
   }
-  return { doc, added, guided, ageDays }
+  return { doc, added, guided, ageDays, eligibility, rejected, bindings, blocked: false }
 }

@@ -6,10 +6,10 @@ import { ErrorState } from '@/components'
 
 const CompRankingsPage = withErrorBoundary(withSuspense(lazy(() => retryLoadWithFallBack({ fn: () => import('@/pages/CompsPage') }))), {
   errorBoundaryName: 'CompsPage',
-  FallbackComponent: ({ resetErrorBoundary }) => {
+  FallbackComponent: ({ error, resetErrorBoundary }) => {
     return (
       <ErrorState
-        message="阵容数据加载失败"
+        message={`阵容数据加载失败：${(error as Error)?.message ?? error} @${((error as Error)?.stack ?? '').split('\n').slice(1,3).join(' | ').slice(0,220)}`}
         onReload={resetErrorBoundary}
       />
     )

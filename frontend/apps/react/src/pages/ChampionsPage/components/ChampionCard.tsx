@@ -1,45 +1,24 @@
 import type { CatalogUnit } from '@/utils/catalog'
+import { Coins } from 'lucide-react'
 import { memo } from 'react'
-import { Champion, Impact } from '@/components'
+import { Champion } from '@/components'
+import { LookupCardBadge, LookupField } from '@/components/common/SourceStamp'
+import { useGlobalStore } from '@/store/globalStore'
+import { CatalogImpact } from './CatalogControls'
 import { UnitDetailPopover } from './ChampionDetailPopover'
 
-interface UnitCardProps {
-  unit: CatalogUnit
-}
-
-export const UnitCard = memo(({ unit }: UnitCardProps) => {
-  return (
-    <UnitDetailPopover unit={unit}>
-      <div data-unit-id={unit.unit} className="group relative overflow-hidden rounded-lg border border-white/5 bg-linear-to-br from-white/[0.07] to-white/2 p-2 transition-all hover:border-white/10 hover:from-white/12 hover:to-white/5 hover:shadow-lg hover:shadow-black/20 cursor-pointer">
-        <div className="flex justify-center mb-2">
-          <Champion
-            wrapperClassName="flex-col gap-1"
-            className="size-8"
-            id={unit.unit}
-            showTooltip={false}
-            renderExtra={innerChampion => (
-              <div className="flex flex-col items-center justify-center gap-1 w-full">
-                <div className="text-center text-xs font-medium text-white truncate w-full">
-                  {innerChampion.name}
-                </div>
-                {unit.avg !== undefined && (
-                  <div className="leading-2.5">
-                    <span className="text-[10px] text-gray-400">影响: </span>
-                    <Impact avgRank={unit.avg} className="text-[10px]" />
-                  </div>
-                )}
-                {unit.avg === undefined && <span className="kimi-catalog-note">暂无统计</span>}
-              </div>
-            )}
-          />
-        </div>
-
-        <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
-          <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/5 to-transparent" />
-        </div>
-      </div>
-    </UnitDetailPopover>
-  )
+export const UnitCard = memo(({ unit }: { unit: CatalogUnit }) => {
+  const champion = useGlobalStore(s => s.lookupsIndex.unitsById[unit.unit])
+  const name = champion?.name || unit.unit
+  const snapshot = useGlobalStore(s => s.snapshot)
+  return <UnitDetailPopover unit={unit}>
+    <button type="button" className="catalog-card" data-unit-id={unit.unit} data-champion-id={unit.unit} aria-label={`查看${name}图鉴`}>
+      <Champion className="catalog-card-icon" id={unit.unit} showTooltip={false} />
+      <span className="catalog-card-name">{name}</span>
+      <span className="catalog-cost"><Coins size={14} aria-hidden="true" /><LookupField snapshot={snapshot} table="units" id={unit.unit} field="cost">{champion?.cost ?? '—'}费</LookupField></span>
+      <LookupCardBadge snapshot={snapshot} table="units" id={unit.unit} />
+      <CatalogImpact average={unit.avg} />
+    </button>
+  </UnitDetailPopover>
 })
-
 UnitCard.displayName = 'UnitCard'
