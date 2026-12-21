@@ -273,8 +273,6 @@ export async function getLooseSnapshot(): Promise<QualifiedSnapshot> {
 
 /** 每个返回（含 CORE/懒读缓存）前后都核当前承诺；路径不声明就不发业务请求。 */
 export async function readQualifiedDocument(handle: QualifiedSnapshot, path: string): Promise<unknown | null> {
-  // 展开、JSON 或手造对象均不是本模块签发的 handle；返回空交给详情/加载态处理。
-  if (!handleStates.has(handle)) return null
   const state = stateFor(handle)
   if (state.loose) {
     const looseSnapshot = handle as { documents?: Record<string, unknown>, manifest?: unknown }
