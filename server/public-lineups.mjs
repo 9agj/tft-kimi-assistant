@@ -81,6 +81,32 @@ export function dataTftRankings({ heading, cards }) {
   return { source: 'datatft', patch, scope: '钻石及以上 · 近 5 天', entries }
 }
 
+// 页面可能按热度重排；按名称绑定原始记录，不依赖数组顺序。
+export function verifyDataTftList(result, group) {
+  const rows = Array.isArray(result.data) ? result.data : result.data?.list
+  const reject = () => { throw new Error('DataTFT 页面与响应不一致') }
+  if (result.success !== true || !liveSource(result, group.patch) || !Array.isArray(rows)
+    || !rows.length || rows.length !== group.entries.length) reject()
+  for (const count of [result.data.count, result.data.total, result.total]) {
+    if (count != null && Number(count) !== rows.length) reject()
+  }
+  const titleKey = title => typeof title === 'string' ? title.trim().replace(/\s+/g, ' ') : ''
+  const cards = new Map(group.entries.map(entry => [titleKey(entry.title), entry]))
+  const ids = new Set()
+  for (const row of rows) {
+    const title = titleKey(row?.title)
+    const card = cards.get(title)
+    const id = String(row?.id)
+    if (!title || !card || !/^[1-9]\d*$/.test(id) || ids.has(id) || !row.tier || row.tier !== card.tier
+      || !Array.isArray(row.heros) || !row.heros.length || row.heros.length !== card.units.length
+      || row.heros.some(hero => !/^919\d+$/.test(String(hero?.id)) || typeof hero?.key !== 'string' || !hero.key.trim())
+      || new Set(row.heros.map(hero => hero.key)).size !== row.heros.length) reject()
+    ids.add(id)
+    cards.delete(title)
+  }
+  return group
+}
+
 // 只读取公开页面呈现的字段，不访问受限接口。没有浏览器时独立保留攻略目录。
 export async function readDataTft() {
   const { createRequire } = await import('node:module')
@@ -121,10 +147,7 @@ export async function readDataTft() {
         ])),
       })),
     })))
-    const rows = Array.isArray(result.data) ? result.data : result.data?.list
-    if (!liveSource(result, group.patch) || !Array.isArray(rows) || rows.length !== group.entries.length)
-      throw new Error('DataTFT 页面与响应不一致')
-    return group
+    return verifyDataTftList(result, group)
   } finally { await browser.close() }
 }
 

@@ -68,7 +68,7 @@ test('scrape rejects the whole manifest before opening the first body or issuing
   }
 })
 
-test('scrape verifies the seal before network, then uses only sealed response bytes and preserves current on failure', async () => {
+test('scrape verifies the seal before network, then uses only sealed response bytes and preserves current on failure', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'tft-lookup-cross-check-'))
   const { data, markerHash } = await makeExistingSnapshot(root)
   const priorFetch = globalThis.fetch
@@ -87,6 +87,21 @@ test('scrape verifies the seal before network, then uses only sealed response by
     await unchanged(data, markerHash)
 
     const sealed = await loadLookupEvidence(fixtureRoot)
+    const original = sealed.captures.find(c => c.record.role === 'datatft-config')
+    // 历史夹具只允许复算；新策略要求它在第一次网络读取之前被拒绝。
+    if (original.doc.platforms.tft.versions['19'] === '19.1c') {
+      await assert.rejects(runScrape({ root, lookupEvidenceRoot: fixtureRoot, retries: 0, icons: false, log() {} }),
+        error => error.name === 'EligibilityError' && error.code === 'PATCH_CONFLICT'
+          && error.issues[0].path === 'lookup/target/patch')
+      assert.deepEqual(calls, [])
+      await unchanged(data, markerHash)
+      const status = JSON.parse(await fs.readFile(path.join(data, 'scrape-status.json'), 'utf8'))
+      assert.equal(status.code, 'PATCH_CONFLICT')
+      assert.equal(status.ok, false)
+      assert.equal(status.running, false)
+      t.skip('已验证拒绝历史 19.1c；缺少当期合格封存，无法运行下游请求顺序断言')
+      return
+    }
     const byUrl = new Map(sealed.captures.map(capture => [capture.record.url, capture]))
     const byId = new Map(sealed.captures.map(c => [c.record.id, c.record.url]))
     const recommended = 'https://op.gg/zh-cn/tft/tier-list'

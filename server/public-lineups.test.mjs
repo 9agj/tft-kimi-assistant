@@ -22,6 +22,19 @@ test('DataTFT 榜单按页面标注读取百分比，不把出场率误当选取
   assert.throws(() => dataTftRankings({...sample, cards:[{...card, metrics:{...card.metrics,前四率:'-1%'}}]}))
 })
 
+test('DataTFT 页面和列表必须逐项对应，拒绝等量替换、截断、重复和混服', async () => {
+  const { verifyDataTftList } = await import('./public-lineups.mjs')
+  const row = { id:'123', title:'护卫 贾克斯', tier:'S', heros:[{ id:'919001', key:'DA_Test19' }] }
+  const group = { patch:'19.2b', entries:[{ title:row.title, tier:row.tier, units:[{ name:'贾克斯' }] }] }
+  const result = { success:true, data:{ list:[row], count:1 } }
+  assert.equal(verifyDataTftList(result,group),group)
+  for (const update of [{title:'其他阵容'}, {tier:'D'}, {heros:[]}, {environment:'PBE'}, {patch:'19.1'}]) {
+    assert.throws(() => verifyDataTftList({success:true,data:[{...row,...update}]},group))
+  }
+  assert.throws(() => verifyDataTftList({success:true,data:{list:[row], total:2}},group))
+  assert.throws(() => verifyDataTftList({success:true,data:[row,row]}, {...group,entries:[...group.entries,...group.entries]}))
+})
+
 test('19.2 公开参考：拒绝旧补丁、未声明版本和嵌套测试服信息', () => {
   for (const patch of ['19.2', '19.2b']) assert.equal(currentPatch(patch), true)
   for (const patch of [undefined, '19.1', '19.1c', '19.20', '19.2a', 'pbe']) assert.equal(currentPatch(patch), false)

@@ -292,6 +292,18 @@ function assertRefused(result, needle) {
   assert.ok(out.includes(needle), `expected output to include ${needle}\n${out}`)
 }
 
+test('最终 meta 只序列化一次，清单和写入内容绑定相同的 UTF-8 字节', async () => {
+  const { encodeSnapshotDocuments } = await import('../server/scrape.mjs')
+  const meta = { patch: '19.2', warnings: ['来源校验'], eligibility: { sources: {}, bindings: {} } }
+  const doc = new Map([['meta.json', meta]])
+  const before = Buffer.from(JSON.stringify(meta))
+  const { files, buffers } = encodeSnapshotDocuments(doc)
+  meta.warnings.push('后续变化')
+  assert.deepEqual(buffers.get('meta.json'), before)
+  assert.deepEqual(files, [{ path: 'api/meta.json', size: before.length, sha256: sha256(before) }])
+  assert.notEqual(sha256(Buffer.from(JSON.stringify(meta))), files[0].sha256)
+})
+
 const fileSnapshot = (file) => ({ size: fs.statSync(file).size, sha256: sha256(fs.readFileSync(file)) })
 
 test('定时发布：损坏 ZIP 或 PBE 候选均不得替换上一份 current', async t => {

@@ -302,6 +302,9 @@ test('recalc: 原件改值（bytes 与清单不符）被拒绝并定位到该原
   const body = path.join(copy, target.path)
   const bytes = fs.readFileSync(body)
   bytes[bytes.length - 1] ^= 0xff
+  // cpSync 继承原件只读权限；只允许改写独立的反例副本。
+  assert.notEqual(fs.realpathSync(body), fs.realpathSync(path.join(SEAL_ROOT, target.path)))
+  fs.chmodSync(body, 0o600)
   fs.writeFileSync(body, bytes)
   const result = await verifySnapshotAt({ root, layout: 'snapshot', lookupEvidenceRoot: copy })
   assert.equal(result.recalc.status, 'invalid')

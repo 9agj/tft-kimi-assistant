@@ -226,25 +226,22 @@ function bindingsFor(docs, comps, details, datatft) {
   return bindings
 }
 
-function filesFromDocuments(documents) {
-  return [...documents].map(([name, doc]) => {
-    const bytes = Buffer.from(JSON.stringify(doc))
-    return { path: `api/${name}`, size: bytes.length, sha256: hash(bytes) }
-  })
-}
-
-function factsFromDocuments(documents) {
-  const facts = {}
+// 资格派生会替换 meta.eligibility。草稿与定稿分开编码，定稿字节同时用于摘要和落盘。
+export function encodeSnapshotDocuments(documents) {
+  const buffers = new Map()
+  const files = []
   for (const [name, doc] of documents) {
     const bytes = Buffer.from(JSON.stringify(doc))
-    facts[`api/${name}`] = { size: bytes.length, sha256: hash(bytes) }
+    buffers.set(name, bytes)
+    files.push({ path: `api/${name}`, size: bytes.length, sha256: hash(bytes) })
   }
-  return facts
+  return { buffers, files }
 }
 
-function snapshotInput(manifest, documents) {
-  return { manifest, documents: Object.fromEntries([...documents].map(([name, doc]) => [`api/${name}`, doc])),
-    fileFacts: factsFromDocuments(documents) }
+function snapshotInput(manifest, documents, buffers) {
+  const fileFacts = {}
+  for (const [name, bytes] of buffers) fileFacts[`api/${name}`] = { size: bytes.length, sha256: hash(bytes) }
+  return { manifest, documents: Object.fromEntries([...documents].map(([name, doc]) => [`api/${name}`, doc])), fileFacts }
 }
 
 // Draft and final documents differ by the summary itself. Never use the result
@@ -283,14 +280,17 @@ export async function finalizeSnapshotEligibility(manifest, documents, acquisiti
   manifest.acquisition = compactAcquisition(acquisition)
   const meta = documents.get('meta.json')
   if (meta) meta.acquisition = acquisition
-  manifest.files = filesFromDocuments(documents)
-  const derived = deriveSnapshotEligibility(snapshotInput(manifest, documents))
+  const draft = encodeSnapshotDocuments(documents)
+  manifest.files = draft.files
+  const derived = deriveSnapshotEligibility(snapshotInput(manifest, documents, draft.buffers))
   if (derived.status !== 'eligible' || derived.issues.length) throw new EligibilityError(derived)
   const { schemaVersion, policy, status, coverage, sources, bindings } = derived
   manifest.eligibility = { schemaVersion, policy, status, coverage }
   documents.get('meta.json').eligibility = { ...manifest.eligibility, sources, bindings }
-  manifest.files = filesFromDocuments(documents)
-  return assertSnapshotEligibility(snapshotInput(manifest, documents))
+  const final = encodeSnapshotDocuments(documents)
+  manifest.files = final.files
+  assertSnapshotEligibility(snapshotInput(manifest, documents, final.buffers))
+  return final.buffers
 }
 
 export async function collectIcons(lk, { download = get, cdnDir = path.join(ROOT, 'android/assets/cdn/file/metatft'), wait = sleep, log = console.log } = {}) {
@@ -637,14 +637,13 @@ export async function runScrape(options = {}) {
       bundle: { path: `snapshots/${version}/data.zip`, size: 1, sha256: '0'.repeat(64) },
     }
 
-    await finalizeSnapshotEligibility(manifest, documents, acquisitions)
+    const buffers = await finalizeSnapshotEligibility(manifest, documents, acquisitions)
 
     // Never reuse a previously published directory, even on two runs in the same second.
     await fs.mkdir(path.dirname(snapshot), { recursive: true })
     await fs.mkdir(snapshot)
     await fs.mkdir(path.join(snapshot, 'api', 'comps'), { recursive: true })
-    for (const [name, doc] of documents) {
-      const bytes = Buffer.from(JSON.stringify(doc))
+    for (const [name, bytes] of buffers) {
       const file = path.join(snapshot, 'api', name)
       await fs.mkdir(path.dirname(file), { recursive: true })
       await fs.writeFile(file, bytes)
@@ -652,7 +651,7 @@ export async function runScrape(options = {}) {
     await zipImpl(snapshot)
     const zipBytes = await fs.readFile(path.join(snapshot, 'data.zip'))
     manifest.bundle = { path: `snapshots/${version}/data.zip`, size: zipBytes.length, sha256: hash(zipBytes) }
-    const computed = assertSnapshotEligibility(snapshotInput(manifest, documents))
+    const computed = assertSnapshotEligibility(snapshotInput(manifest, documents, buffers))
     await atomic(path.join(snapshot, 'manifest.json'), manifest)
 
     await publishVerifiedSnapshot(dataDir, manifest, lookupEvidenceRoot)
