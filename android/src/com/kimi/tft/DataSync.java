@@ -70,6 +70,7 @@ public final class DataSync {
     private final SyncDiagnostics diagnostics = new SyncDiagnostics();
     private volatile SnapshotSelection.Selection selection;
     private volatile Json bundledManifest;
+    private volatile boolean bundledFeedAllowed;
     private volatile boolean loading = true;
     private final List<Runnable> readyListeners = new ArrayList<>();
     private boolean syncing;
@@ -188,7 +189,7 @@ public final class DataSync {
         }
         // 降级读取：仅当「没有任何可用选择」（NONE/未算出）时，才认本包 manifest 申报且 SHA 相符的同一路径。
         // 已选中某包时，未声明的路径一律 null/404，绝不跨包用 APK 旧件补洞（t120-F1）。
-        if (current != null && current.usable()) return null;
+        if (loading || !bundledFeedAllowed || (current != null && current.usable())) return null;
         SnapshotEligibility.FileFact declared = declaredFact(bundledManifest, path);
         // §N1 契约要求 path+size+sha256 三项同时相符；缺 size 或不等一律不服务（t120-F6）。
         if (declared != null && SnapshotEligibility.apiPath(path)) {
@@ -263,7 +264,7 @@ public final class DataSync {
         }
         // 降级展示态只放行本包 manifest 申报、且 comps.json 里
         // 真实存在的阵容；未申报或不在包内的 ID 仍一律拒绝，不跨包补洞。
-        if (!bundledCompIds().contains(compId)) return "该阵容不在当前快照中";
+        if (loading || !bundledFeedAllowed || !bundledCompIds().contains(compId)) return "该阵容不在当前快照中";
         return null;
     }
 
@@ -277,7 +278,7 @@ public final class DataSync {
             if (bundledCompIdsCache != null) return bundledCompIdsCache;
             java.util.LinkedHashSet<String> ids = new java.util.LinkedHashSet<String>();
             try {
-                byte[] raw = readAsset("api/comps.json");
+                byte[] raw = readApi("comps.json");
                 if (raw != null) {
                     Json doc = SnapshotEligibility.parse(new String(raw, UTF8));
                     Json data = doc == null ? null : doc.get("data");
@@ -505,7 +506,10 @@ public final class DataSync {
                 documents.put(path, SnapshotEligibility.parse(new String(data, UTF8)));
                 facts.put(path, new FileFact(data.length, sha(data)));
             }
-            return new Loaded(manifest, SnapshotEligibility.evaluate(manifest, documents, facts));
+            EligibilityResult result = SnapshotEligibility.evaluate(manifest, documents, facts);
+            bundledFeedAllowed = "TFTSet19".equals(manifest.stringOf("set")) && "RANKED_TFT".equals(manifest.stringOf("queue"))
+                    && documents.keySet().containsAll(paths) && SnapshotEligibility.currentFeed(manifest, documents);
+            return new Loaded(manifest, result);
         } catch (Exception e) {
             Log.w(TAG, "bundled manifest unreadable: " + e.getClass().getName());
             return null;

@@ -294,6 +294,26 @@ function assertRefused(result, needle) {
 
 const fileSnapshot = (file) => ({ size: fs.statSync(file).size, sha256: sha256(fs.readFileSync(file)) })
 
+test('定时发布：损坏 ZIP 或 PBE 候选均不得替换上一份 current', async t => {
+  const { publishVerifiedSnapshot } = await import('../server/scrape.mjs')
+  const data = await makeTmp(t)
+  const old = path.join(data, 'snapshots', 'old')
+  await fsp.mkdir(old, { recursive: true })
+  await fsp.writeFile(path.join(old, 'marker'), 'unchanged')
+  await fsp.symlink('snapshots/old', path.join(data, 'current'))
+  const root = path.join(data, 'snapshots', VERSION)
+  const { manifest } = writeSnapshotPack(root, makePack())
+  for (const code of ['SOURCE_PBE', 'CONTENT_BINDING_MISMATCH']) {
+    if (code === 'CONTENT_BINDING_MISMATCH') await fsp.appendFile(path.join(root, 'data.zip'), 'drift')
+    await assert.rejects(publishVerifiedSnapshot(data, manifest, path.join(data, 'lookup-evidence')),
+      error => error.name === 'EligibilityError' && error.issues.some(issue => issue.code === code
+        && (code !== 'CONTENT_BINDING_MISMATCH' || issue.path === 'data.zip')))
+    assert.equal(await fsp.readlink(path.join(data, 'current')), 'snapshots/old')
+    assert.equal(await fsp.readFile(path.join(data, 'current', 'marker'), 'utf8'), 'unchanged')
+    assert.deepEqual((await fsp.readdir(data)).sort(), ['current', 'snapshots'])
+  }
+})
+
 // ---------- 适配器库 API ----------
 
 test('adapter: snapshot 布局读取同原 bytes 并判定 PBE 不合格', async (t) => {

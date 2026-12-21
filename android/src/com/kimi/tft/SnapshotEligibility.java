@@ -1873,6 +1873,55 @@ final class SnapshotEligibility {
         return validate(manifest, documents, fileFacts);
     }
 
+    private static final Set<String> FEED_IDENTITY = new HashSet<String>(Arrays.asList(
+            "patch", "release", "seededFrom", "queue", "queue_id", "channel", "compId", "version",
+            "currentPatch", "set", "tft_set", "season", "url"));
+    private static final Pattern FEED_PBE = Pattern.compile("_latest|(?:^|[\\s./_?&=-])pbe(?:$|[\\s./_?&=-])", Pattern.CASE_INSENSITIVE);
+
+    static boolean currentPatch(String patch) {
+        return "19.2".equals(patch) || "19.2b".equals(patch);
+    }
+
+    // 与 JS 同判。只增加拒绝条件，不把请求别名或基础版本当作精确子补丁。
+    static String feedConflict(Json node, boolean requestIdentity) {
+        if (node == null) return null;
+        if (node.isArr()) {
+            for (Json item : node.arr) {
+                String code = feedConflict(item, false);
+                if (code != null) return code;
+            }
+        } else if (node.isObj()) {
+            for (Map.Entry<String, Json> entry : node.obj.entrySet()) {
+                String key = entry.getKey();
+                Json item = entry.getValue();
+                String value = item.string();
+                if (value != null && FEED_IDENTITY.contains(key) && FEED_PBE.matcher(value).find()) return "SOURCE_PBE";
+                if (("patch".equals(key) || "currentPatch".equals(key)) && !currentPatch(value)
+                        && !(requestIdentity && "patch".equals(key) && "current".equals(value))) return "PATCH_CONFLICT";
+                if ("patchInfo".equals(key)) {
+                    Json base = item.get("base"), sub = item.get("sub");
+                    if ((base != null && !base.isNull() && !"19.2".equals(base.string()))
+                            || (sub != null && !sub.isNull() && !"b".equals(sub.string()))) return "PATCH_CONFLICT";
+                }
+                if ("b_patch_version".equals(key) && !item.isNull() && !"".equals(value) && !"b".equals(value)) return "PATCH_CONFLICT";
+                if (("version".equals(key) || "release".equals(key) || "seededFrom".equals(key)) && value != null
+                        && (value.startsWith("19.") || value.startsWith("rls-19."))
+                        && !value.matches("(?:rls-)?19\\.2b?(?:\\..*)?")) return "PATCH_CONFLICT";
+                if (item.isObj() || item.isArr()) {
+                    String code = feedConflict(item, "identity".equals(key));
+                    if (code != null) return code;
+                }
+            }
+        }
+        return null;
+    }
+
+    static boolean currentFeed(Json manifest, Map<String, Json> documents) {
+        if (manifest == null || !currentPatch(manifest.stringOf("patch")) || feedConflict(manifest, false) != null) return false;
+        for (Json doc : documents.values()) if (feedConflict(doc, false) != null) return false;
+        return true;
+    }
+
     static boolean apiPath(String path) {
         return path != null && (FIXED.contains(path) || API_COMP_DETAIL.matcher(path).matches());
     }
@@ -2581,6 +2630,7 @@ final class SnapshotEligibility {
                 issue(issues, "ELIGIBILITY_INVALID", target[0]);
             }
         }
+        if (issues.isEmpty() && !currentFeed(m, docs)) issue(issues, "PATCH_CONFLICT", "snapshot/feed");
         List<Issue> deduped = dedupe(issues);
         String status = deduped.isEmpty() ? "eligible" : "ineligible";
         return new EligibilityResult(status, coverage, deduped, sources, bindings, compIds);

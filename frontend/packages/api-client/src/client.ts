@@ -2,7 +2,7 @@ import type {
   DeepReadonly, FileFact, Issue, SnapshotEligibilityContext,
 } from '../../../../shared/snapshot-eligibility.mjs'
 import {
-  SNAPSHOT_BOOTSTRAP_PATHS, validateSnapshotBootstrap, validateSnapshotDocument,
+  currentPatch, feedConflict, SNAPSHOT_BOOTSTRAP_PATHS, validateSnapshotBootstrap, validateSnapshotDocument,
 } from '../../../../shared/snapshot-eligibility.mjs'
 
 /** UI 只读展示所需的文档；资格门仍读取并核验完整 CORE8。 */
@@ -149,6 +149,10 @@ async function readBytes(client: AxiosInstance, path: string): Promise<RawRead> 
   const sha256 = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('')
   return { bytes, fact: { size: bytes.byteLength, sha256 } }
 }
+function checkFeed(doc: unknown, path: string): void {
+  const code = feedConflict(doc)
+  if (code) throw new SnapshotReadError(code, [{ code, path }], path)
+}
 function parseBytes(raw: RawRead, path: string): unknown {
   try { return JSON.parse(new TextDecoder().decode(raw.bytes)) as unknown }
   catch (cause) { throw new SnapshotReadError('ELIGIBILITY_INVALID', [{ code: 'ELIGIBILITY_INVALID', path }], cause) }
@@ -215,6 +219,9 @@ export async function getQualifiedSnapshot(): Promise<QualifiedSnapshot> {
   if (result.status !== 'ready') {
     throw new SnapshotReadError(result.issues[0]?.code ?? 'ELIGIBILITY_INVALID', result.issues, result)
   }
+  if (!isRecord(manifest) || !currentPatch(manifest.patch)) throw new SnapshotReadError('PATCH_CONFLICT', [{ code: 'PATCH_CONFLICT', path: 'manifest/patch' }], manifest)
+  checkFeed(manifest, 'manifest')
+  for (const [path, doc] of Object.entries(documents)) checkFeed(doc, path)
   const qualification = result.context
   const core = freezeJson(documents) as QualifiedSnapshot['documents']
   const state: HandleState = {
@@ -239,7 +246,8 @@ export async function getLooseSnapshot(error: unknown): Promise<QualifiedSnapsho
   if (!isRecord(manifest) || !isRecord(manifest.runtime) || manifest.runtime.available !== false
     || manifest.runtime.display !== 'degraded' || manifest.runtime.reason !== 'NO_ELIGIBLE_SNAPSHOT'
     || manifest.runtime.loading === true || manifest.set !== 'TFTSet19' || manifest.queue !== 'RANKED_TFT'
-    || typeof manifest.patch !== 'string' || !/^19\.\d+[a-z]?$/.test(manifest.patch)) throw error
+    || !currentPatch(manifest.patch)) throw error
+  checkFeed(manifest, 'manifest')
   const client = getApiClient(), generation = transportGeneration
   const documents: Record<string, unknown> = Object.create(null)
   const facts = UI_CORE.map(path => ({ path, expected: declaredFact(manifest, path) }))
@@ -247,6 +255,7 @@ export async function getLooseSnapshot(error: unknown): Promise<QualifiedSnapsho
     const raw = await readBytes(client, path)
     assertFact(raw, expected, path)
     documents[path] = parseBytes(raw, path)
+    checkFeed(documents[path], path)
   }))
   const current = await readManifest(client)
   if (generation !== transportGeneration || !isRecord(current) || !isRecord(current.runtime)
@@ -296,7 +305,9 @@ export async function readQualifiedDocument(handle: QualifiedSnapshot, path: str
     try {
       const raw = await readBytes(state.client, path)
       assertFact(raw, expected, path)
-      return freezeJson(parseBytes(raw, path))
+      const document = parseBytes(raw, path)
+      checkFeed(document, path)
+      return freezeJson(document)
     } catch {
       return null
     }
@@ -318,6 +329,7 @@ export async function readQualifiedDocument(handle: QualifiedSnapshot, path: str
         try { assertFact(raw, expected, path) }
         catch (error) { if (error instanceof SnapshotReadError) throw changed(error); throw error }
         const document = parseBytes(raw, path)
+        checkFeed(document, path)
         const result = validateSnapshotDocument({ context: state.qualification, path, document, fileFact: raw.fact })
         if (result.status !== 'verified')
           throw new SnapshotReadError(result.issues[0]?.code ?? 'ELIGIBILITY_INVALID', result.issues, result)

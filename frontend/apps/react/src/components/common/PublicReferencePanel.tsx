@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { currentPatch, feedConflict } from '../../../../../../shared/snapshot-eligibility.mjs'
 import { CompStats } from '@/pages/CompsPage/components/CompStats'
 import { SearchInput } from './SearchInput'
 import AssetImage from './AssetImage'
@@ -24,7 +25,7 @@ function isGroup(value: unknown): value is Group {
   if (!record(value) || typeof value.source !== 'string' || !Object.hasOwn(labels, value.source)
     || typeof value.scope !== 'string' || typeof value.fetchedAt !== 'string' || !Number.isFinite(Date.parse(value.fetchedAt))
     || (value.updated != null && (typeof value.updated !== 'string' || !Number.isFinite(Date.parse(value.updated))))
-    || (value.patch != null && typeof value.patch !== 'string')) return false
+    || !currentPatch(value.patch) || feedConflict(value)) return false
   const origin = origins[value.source as Source]
   return Array.isArray(value.entries) && value.entries.length > 0 && value.entries.length <= 200 && value.entries.every((entry: unknown) => {
     if (!record(entry) || typeof entry.id !== 'string' || typeof entry.title !== 'string' || typeof entry.url !== 'string'

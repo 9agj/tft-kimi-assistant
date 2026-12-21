@@ -48,6 +48,11 @@ public final class SnapshotEligibilityProbe {
         String text = new String(Files.readAllBytes(Paths.get(args[1])), StandardCharsets.UTF_8);
         Json input = SnapshotEligibility.parse(text);
         if ("assess".equals(mode)) out = SnapshotEligibility.assessSourceEligibility(input);
+        else if ("feed".equals(mode)) {
+            java.util.List<Json> rows = new java.util.ArrayList<Json>();
+            for (Json row : input.list()) rows.add(Json.of(SnapshotEligibility.feedConflict(row, false)));
+            out = Json.array(rows);
+        }
         else if ("vectors".equals(mode)) out = vectors(input);
         else if ("package".equals(mode)) out = packageCase(input);
         else if ("selection".equals(mode)) out = selection(input);
@@ -81,6 +86,7 @@ public final class SnapshotEligibilityProbe {
             result.put("loadingDuringQualification", Json.of(loadingDuringQualification));
             result.put("loadingAfterQualification", Json.of(sync.loading()));
             result.put("runtime", status.get("runtime"));
+            result.put("servesLookups", Json.of(sync.readApi("lookups.json") != null));
             return Json.object(result);
         } finally {
             Files.deleteIfExists(files.toPath());

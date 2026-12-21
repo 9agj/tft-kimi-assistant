@@ -11,7 +11,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import zlib from 'node:zlib'
-import { validateSnapshotEligibility } from '../shared/snapshot-eligibility.mjs'
+import { currentPatch, feedConflict, validateSnapshotEligibility } from '../shared/snapshot-eligibility.mjs'
 import { crossCheckLookup, loadLookupEvidence } from './lookup-cross-check.mjs'
 
 const MiB = 1024 * 1024
@@ -714,6 +714,13 @@ export async function verifySnapshotAt(input) {
   issues.push(...recalc.issues)
 
   const core = validateSnapshotEligibility({ manifest, documents, fileFacts })
+  if (core.status === 'eligible') {
+    if (!currentPatch(manifest.patch)) issue(issues, 'PATCH_CONFLICT', 'manifest/patch')
+    for (const [file, doc] of Object.entries({ manifest, ...documents })) {
+      const code = feedConflict(doc)
+      if (code) issue(issues, code, file)
+    }
+  }
   const merged = dedupe([...issues, ...core.issues])
   // 适配器层的成员/SHA/ZIP 问题同样是内容不合格，绝不因纯核单方面 eligible 而放行。
   const status = core.status === 'eligible' && issues.length === 0 ? 'eligible' : 'ineligible'

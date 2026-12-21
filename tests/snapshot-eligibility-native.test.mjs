@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  assessSourceEligibility, assessAcquisition, validateSnapshotEligibility, formatPatchLabel,
+  assessSourceEligibility, assessAcquisition, validateSnapshotEligibility, formatPatchLabel, feedConflict,
 } from '../shared/snapshot-eligibility.mjs'
 
 // t35 定向测试：同一份 shared 共同向量分别由 JS 纯核与真实 Java 类执行，
@@ -81,6 +81,20 @@ let javaVectors = null
 test('Java 纯核与选择类在纯 ASCII 临时目录真实编译（JDK17 --release 8）', () => {
   assert.equal(compiled.status, 0, compiled.stderr)
   javaVectors = probe('vectors', vectorsPath)
+})
+
+test('Android 与 JS 拒绝相同的跨版本、测试服和无效子补丁字段', () => {
+  const file = join(work, 'feed.json')
+  const cases = [
+    { patch: '19.2' }, { patch: '19.2b' }, { request: { identity: { patch: 'current' } } },
+    { patch: '19.1c' }, { patchInfo: { base: '19.1', sub: 'c' } }, { patch: 19.1 },
+    { resolved_patch: { patch: '19.2', b_patch_version: 'a' } }, { release: 'rls-19.1.Set19' },
+    { data: [{ queue: 'PBE' }] }, { seededFrom: '_latest_zh_cn.json' }, { url: 'x?channel=pbe' },
+  ]
+  writeFileSync(file, JSON.stringify(cases))
+  const expected = [null, null, null, ...Array(5).fill('PATCH_CONFLICT'), ...Array(3).fill('SOURCE_PBE')]
+  assert.deepEqual(cases.map(feedConflict), expected)
+  assert.deepEqual(probe('feed', file), expected)
 })
 
 const originalCases = vectors.cases.filter(c => c.input)
@@ -392,6 +406,7 @@ function checkStartup(mode) {
   const actual = JSON.parse(run.stdout)
   assert.equal(actual.loadingDuringQualification, true)
   assert.equal(actual.loadingAfterQualification, false)
+  assert.equal(actual.servesLookups, false)
   assert.equal(actual.runtime.available, false)
   assert.equal(actual.runtime.reason, 'NO_ELIGIBLE_SNAPSHOT')
   assert.equal(actual.runtime.display, 'degraded')

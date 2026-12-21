@@ -1,3 +1,4 @@
+import { currentPatch, feedConflict } from '../shared/snapshot-eligibility.mjs'
 import { transformComps } from './model.mjs'
 import { extractLookupMetadata, extractPage, OPGG_STATS_API } from './opgg.mjs'
 import { OPGG_URLS, transformDesktopStats } from './opgg-model.mjs'
@@ -6,7 +7,6 @@ const META = 'https://api-hc.metatft.com/tft-comps-api/'
 const PLANNER = 'https://op.gg/zh-cn/tft/tools/team-builder'
 const GUIDES = 'https://www.datatft.com/sitemap.xml'
 const PICKS = OPGG_URLS.recommended
-const patch19 = value => /^19\.\d+[a-z]?$/.test(value)
 
 // 同一个攻略 ID 的语言版本共享地址；站点地图的 lastmod 不等于战绩时间。
 export function dataTftGuides(xml) {
@@ -24,7 +24,7 @@ export function dataTftGuides(xml) {
 function planner(html) {
   const { blocks, document } = extractLookupMetadata(html)
   const variants = blocks.map(block => block.pointer.split('/').slice(1).reduce((o,k) => o[k], document))
-    .filter(row => row.season === 19 && row.locale === 'zh-cn' && row.status === 'ready' && !row.revival && patch19(row.version))
+    .filter(row => row.season === 19 && row.locale === 'zh-cn' && row.status === 'ready' && !row.revival && currentPatch(row.version) && !feedConflict(row))
   if (variants.length !== 1) throw new Error('OP.GG 正式赛季词条不明确')
   const { version, champions: units, traits, items } = variants[0]
   return { version, units, traits, items, _metadata: { set: 'TFTSet19' } }
@@ -58,7 +58,8 @@ function nativeIds(keys) {
 const metaPatch = stats => `${stats.resolved_patch?.patch}${stats.resolved_patch?.b_patch_version || ''}`
 export function metaRows(pool, stats, lookup) {
   const patch = metaPatch(stats)
-  if (!patch19(patch) || (lookup && patch !== lookup.version) || pool.cluster_id !== stats.cluster_id) throw new Error('MetaTFT 版本不一致')
+  if (!currentPatch(patch) || feedConflict(pool) || feedConflict(stats) || feedConflict(lookup)
+    || (lookup && patch !== lookup.version) || pool.cluster_id !== stats.cluster_id) throw new Error('MetaTFT 版本不一致')
   const names = lookup ?? nativeIds(Object.values(pool.results.data.cluster_details).flatMap(row => row.units_string.split(',').map(k => k.trim())))
   return rows(transformComps(pool, stats, names), names)
 }
@@ -67,7 +68,7 @@ const DATATFT = 'https://www.datatft.com/comps?season=19'
 
 export function dataTftRankings({ heading, cards }) {
   const patch = heading.match(/版本[：:]\s*(19\.\d+[a-z]?)\s/)?.[1]
-  if (!patch || !heading.includes('最近五天') || !heading.includes('钻石及以上') || /PBE/i.test(heading)) throw new Error('DataTFT 版本或样本口径不符')
+  if (!currentPatch(patch) || !heading.includes('最近五天') || !heading.includes('钻石及以上') || /PBE/i.test(heading)) throw new Error('DataTFT 版本或样本口径不符')
   const entries = cards.flatMap(({ title, tier, units, metrics }) => {
     const percent = text => /^\d+(\.\d+)?%$/.test(text) ? Number(text.slice(0,-1)) : NaN
     const avg = Number(metrics['平均排名']), firstRate = percent(metrics['登顶率']), top4Rate = percent(metrics['前四率'])
@@ -128,7 +129,10 @@ function groupLoaders(fetchImpl, rankings) {
       }),
     () => Promise.all([read(OPGG_STATS_API), namesForBatch()]).then(([body, lk]) => {
       const decks = JSON.parse(body)
+      // archives 是可切换的历史目录，不属于当前统计；在校验和转换前从输入中移除。
+      delete decks.metadata.archives
       const gen = decks.metadata.generation
+      if (!currentPatch(gen.patch) || decks.metadata.active?.patch !== gen.patch || gen.archived !== false || feedConflict(decks)) throw new Error('OP.GG 来源版本冲突')
       if (!['lobby-tiers', 'ranked-all'].includes(gen.population?.scope)) throw new Error('OP.GG 统计范围不明确')
       const names = gen.patch === lk?.version ? lk : nativeIds(decks.data.flatMap(row => row.units.map(u => u.key)))
       const result = transformDesktopStats(decks, names, new Date().toISOString())
@@ -138,7 +142,7 @@ function groupLoaders(fetchImpl, rankings) {
     () => read(GUIDES).then(xml => ({ source: 'datatft', scope: '一图流攻略目录', entries: dataTftGuides(xml) })),
     () => read(PICKS).then(html => {
       const { data } = extractPage(html, 'recommended')
-      if (data.locale !== 'zh-cn' || !patch19(data.patch) || !data.revision?.startsWith(`${data.patch}-`)) throw new Error('推荐榜版本不明')
+      if (data.locale !== 'zh-cn' || !currentPatch(data.patch) || feedConflict(data) || !data.revision?.startsWith(`${data.patch}-`)) throw new Error('推荐榜版本不明')
       const entries = data.comps.filter(c => Number.isSafeInteger(c.id) && c.id > 0 && typeof c.title === 'string').map(c => ({
         id: `opgg_19_recommended_${c.id}`, title: c.title, tier: c.tierLabel, url: `${PICKS}?deckId=${c.id}`,
         units: c.thumbnailChampion?.name ? [{ name: c.thumbnailChampion.name, image: c.thumbnailChampion.imageUrl }] : [],

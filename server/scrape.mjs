@@ -8,8 +8,9 @@ import { transformAugmentRanking, emptyAugmentRanking, AUGMENT_RANKING_URL } fro
 import { applyDatatft } from './datatft-apply.mjs'
 import { collectOpgg } from './opgg.mjs'
 import { appendOpgg, summarizeDetailCoverage } from './opgg-model.mjs'
-import { assessSourceEligibility, assessAcquisition, assertSnapshotEligibility, EligibilityError } from '../shared/snapshot-eligibility.mjs'
+import { currentPatch, assessSourceEligibility, assessAcquisition, assertSnapshotEligibility, EligibilityError } from '../shared/snapshot-eligibility.mjs'
 import { loadLookupEvidence, crossCheckLookup } from './lookup-cross-check.mjs'
+import { SNAPSHOT_LIMITS, verifySnapshotAt } from './snapshot-validation.mjs'
 
 const ROOT = process.env.KIMI_ROOT ?? '/opt/tft-kimi'
 const BASE = 'https://api-hc.metatft.com'
@@ -320,6 +321,28 @@ export async function collectIcons(lk, { download = get, cdnDir = path.join(ROOT
   return { downloaded, failed }
 }
 
+// 定时发布只认实际落盘的包，不能仅凭生成时的内存对象切换 current。
+export async function publishVerifiedSnapshot(dataDir, manifest, lookupEvidenceRoot) {
+  const { version } = manifest
+  if (typeof version !== 'string' || !SNAPSHOT_LIMITS.version.test(version)) throw new Error('Invalid snapshot version')
+  const target = `snapshots/${version}`
+  const root = path.join(dataDir, target)
+  const result = await verifySnapshotAt({ root, layout: 'snapshot', lookupEvidenceRoot })
+  if (result.status !== 'eligible') throw new EligibilityError(result)
+  if (result.recalc.status !== 'verified' || !result.bundle?.checked
+    || result.version !== version || result.manifest.bundle.sha256 !== manifest.bundle.sha256) {
+    throw new EligibilityError({ issues: [{ code: 'CONTENT_BINDING_MISMATCH', path: 'manifest/bundle' }] })
+  }
+  const next = path.join(dataDir, `current.${crypto.randomUUID()}.next`)
+  await fs.symlink(target, next)
+  try {
+    await fs.rename(next, path.join(dataDir, 'current'))
+  } catch (error) {
+    await fs.unlink(next)
+    throw error
+  }
+}
+
 export async function runScrape(options = {}) {
   const root = options.root ?? ROOT
   const fetchImpl = options.fetchImpl ?? fetch
@@ -350,6 +373,9 @@ export async function runScrape(options = {}) {
     // A missing/broken seal fails here, before any transform or network fallback.
     const lookupEvidenceRoot = options.lookupEvidenceRoot ?? process.env.KIMI_LOOKUP_EVIDENCE_ROOT ?? path.join(dataDir, 'lookup-evidence')
     const checkedLookup = crossCheckLookup(await loadLookupEvidence(lookupEvidenceRoot))
+    if (!currentPatch(checkedLookup.crossCheck.target?.patch)) {
+      throw new EligibilityError({ issues: [{ code: 'PATCH_CONFLICT', path: 'lookup/target/patch' }] })
+    }
     const lk = requireSet(checkedLookup.lookup), crossCheck = checkedLookup.crossCheck
     // The declared cross-check must be exactly what the sealed evidence alone recomputes: the
     // document transforms below append comps-level cascades to the live report, so snapshot the
@@ -627,8 +653,7 @@ export async function runScrape(options = {}) {
     const computed = assertSnapshotEligibility(snapshotInput(manifest, documents))
     await atomic(path.join(snapshot, 'manifest.json'), manifest)
 
-    await fs.symlink(`snapshots/${version}`, path.join(dataDir, 'current.next'))
-    await fs.rename(path.join(dataDir, 'current.next'), path.join(dataDir, 'current'))
+    await publishVerifiedSnapshot(dataDir, manifest, lookupEvidenceRoot)
     await atomic(stateFile, { running: false, ok: true, ...manifest, files: undefined, bundle: undefined })
     const saved = (await fs.readdir(path.join(dataDir, 'snapshots'))).sort().reverse()
     for (const old of saved.slice(4)) await fs.rm(path.join(dataDir, 'snapshots', old), { recursive: true, force: true })

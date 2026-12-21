@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { currentPatch, feedConflict } from '../shared/snapshot-eligibility.mjs'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import fs from 'node:fs/promises'
@@ -18,6 +19,20 @@ test('DataTFT 榜单按页面标注读取百分比，不把出场率误当选取
   assert.throws(() => dataTftRankings({...sample, cards:[{...card, metrics:{...card.metrics,前四率:'-1%'}}]}))
 })
 
+test('19.2 公开参考：拒绝旧补丁、未声明版本和嵌套测试服信息', () => {
+  for (const patch of ['19.2', '19.2b']) assert.equal(currentPatch(patch), true)
+  for (const patch of [undefined, '19.1', '19.1c', '19.20', '19.2a', 'pbe']) assert.equal(currentPatch(patch), false)
+  assert.equal(feedConflict({ patch: '19.2', entries: [{ sourceMeta: { patch: '19.1' } }] }), 'PATCH_CONFLICT')
+  assert.equal(feedConflict({ patch: '19.2b', data: { queue: 'PBE' } }), 'SOURCE_PBE')
+  assert.equal(feedConflict({ request: { identity: { patch: 'current' } } }), null)
+  assert.equal(feedConflict({ patch: 'current' }), 'PATCH_CONFLICT')
+  assert.equal(feedConflict({ seededFrom: '_latest_zh_cn.json' }), 'SOURCE_PBE')
+  assert.equal(feedConflict({ patchInfo: { base: '19.1', sub: 'c' } }), 'PATCH_CONFLICT')
+  assert.equal(feedConflict({ patchInfo: { base: '19.2', sub: 'a' } }), 'PATCH_CONFLICT')
+  assert.equal(feedConflict({ patch: 19.1 }), 'PATCH_CONFLICT')
+  assert.equal(feedConflict({ resolved_patch: { patch: '19.2', b_patch_version: 'b' } }), null)
+})
+
 const loc = path => `<url><loc>https://www.datatft.com/comps/tier/${path}</loc><lastmod>2026-12-21T07:29:49Z</lastmod></url>`
 test('公开攻略目录只取本站中文地址，按 ID 去重，不生成战绩', () => {
   const rows = dataTftGuides(loc('16415-合奏十七-娑娜') + loc('16415-名字') + loc('2-other?lang=en') + loc('1-../abc') + '<loc>https://invalid.example/comps/tier/8-其他</loc>')
@@ -35,6 +50,8 @@ test('正式统计和公开词条必须同补丁，不混用 PBE 或其它代次
   assert.equal(rows[0].title, '艾希')
   assert.equal(rows[0].stats.top4Rate, 50)
   for (const version of ['19.1c','pbe',undefined]) assert.throws(() => metaRows(pool, stats, {...lookup, version}))
+  assert.throws(() => metaRows({...pool,channel:'PBE'},stats,lookup))
+  assert.throws(() => metaRows(pool,{...stats,resolved_patch:{patch:'19.1'}},null))
   assert.throws(() => metaRows({...pool,cluster_id:430},stats,lookup))
   assert.equal(metaRows(pool, stats, null)[0].units[0].name, 'DA_Ashe19')
   assert.throws(() => metaRows(pool, {...stats, resolved_patch:{patch:'pbe'}}, null))

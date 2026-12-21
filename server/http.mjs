@@ -3,6 +3,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { createReadStream } from 'node:fs'
 import { publicLineups } from './public-lineups.mjs'
+import { currentPatch, feedConflict } from '../shared/snapshot-eligibility.mjs'
 
 const readPublicLineups = publicLineups()
 
@@ -33,7 +34,7 @@ const server = http.createServer(async (req, res) => {
     let file
     if (p === '/health') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: true, set: 'TFTSet19' })); return }
     if (p === '/public-lineups.json') {
-      const groups = await readPublicLineups()
+      const groups = (await readPublicLineups()).filter(group => currentPatch(group.patch) && !feedConflict(group))
       res.writeHead(groups.length ? 200 : 503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*', 'X-Content-Type-Options': 'nosniff' })
       res.end(req.method === 'HEAD' ? undefined : JSON.stringify(groups))
       return
