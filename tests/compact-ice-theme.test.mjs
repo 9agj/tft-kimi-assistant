@@ -209,12 +209,17 @@ test('六宽几何与 R5 星装尺寸公式，不替代实际 DOM 取证', () =>
   // 小窗250：menu内容不足六个44px按钮同排，auto-fit/wrap必须允许换行。
   const menuInner = 250 - 6 * 2 - 2 - 6 * 2; assert.ok(6 * 44 + 5 * 3 > menuInner); assert.ok(4 * 44 + 3 * 3 <= menuInner);
 });
-test('HTML仅既有overlay theme-color变化，主无meta则不新增、不改入口', () => {
+test('HTML 保留 R5 主题色与入口基线，额外校验唯一的工具标签', () => {
   const main = readFileSync(new URL('frontend/apps/react/index.html', root), 'utf8');
   const overlay = readFileSync(new URL('frontend/apps/react/overlay.html', root), 'utf8');
   assert.doesNotMatch(main, /name=["']theme-color["']/); assert.equal(sha(main), 'e363c55fecf77837811d376fa513af863416a4ff65ae504334e037885aeb5d2a');
   assert.match(overlay, /<meta name="theme-color" content="#0F1724" \/>/);
-  assert.equal(sha(overlay.replace('content="#0F1724"', 'content="#101816"')), 'ca6364d06d89dec33933553d9eac63337616d62669bb6bbff7a450a53fbe9f58');
+  // f8c27a6 的工具入口是 R5 之后唯一允许的新增行。精确验证后复算原始 R5 指纹。
+  const tools = '        <button id="tab-tools" type="button" data-tab="tools" role="tab" aria-controls="content" aria-selected="false" tabindex="-1">工具</button>\n';
+  assert.equal(overlay.split(tools).length, 2);
+  assert.ok(overlay.includes(tools + '      </nav>'));
+  const r5 = overlay.replace(tools, '');
+  assert.equal(sha(r5.replace('content="#0F1724"', 'content="#101816"')), 'ca6364d06d89dec33933553d9eac63337616d62669bb6bbff7a450a53fbe9f58');
   assert.match(overlay, /<script type="module" src="\/src\/overlay\.ts"><\/script>/);
 });
 
