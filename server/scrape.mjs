@@ -8,7 +8,8 @@ import { transformAugmentRanking, emptyAugmentRanking, AUGMENT_RANKING_URL } fro
 import { applyDatatft } from './datatft-apply.mjs'
 import { collectOpgg } from './opgg.mjs'
 import { appendOpgg, summarizeDetailCoverage } from './opgg-model.mjs'
-import { currentPatch } from '../shared/feed-policy.mjs'
+import { currentPatch, publicGroup, cleanIdentity } from '../shared/feed-policy.mjs'
+import { publicLineups, readDataTft } from './public-lineups.mjs'
 import { assessSourceEligibility, assessAcquisition, assertSnapshotEligibility, EligibilityError } from '../shared/snapshot-eligibility.mjs'
 import { loadLookupEvidence, crossCheckLookup } from './lookup-cross-check.mjs'
 import { SNAPSHOT_LIMITS, verifySnapshotAt } from './snapshot-validation.mjs'
@@ -71,7 +72,7 @@ async function fetchCaptured(url, { fetchImpl = fetch, retries = 2, method = 'GE
   for (let attempt = 0; ; attempt++) {
     try {
       const r = await fetchImpl(url, {
-        method,
+        method, redirect: 'error',
         headers: { 'User-Agent': 'tft-kimi-assistant/1.0 (S19 reference data)', Accept: 'application/json', ...headers },
         ...(body === undefined ? {} : { body }),
         signal: AbortSignal.timeout(35000),
@@ -409,7 +410,7 @@ export async function runScrape(options = {}) {
     let rankingCapture = null
     let rankingDoc = null
     try {
-      rankingCapture = await fetchCaptured(AUGMENT_RANKING_URL, { fetchImpl, retries, now })
+      rankingCapture = await captureRanking({ fetchImpl, retries, now })
       rankingDoc = rankingCapture.doc
     } catch (error) {
       warnings.push('Augment ranking fetch failed: ' + error.message)
@@ -671,9 +672,94 @@ export async function runScrape(options = {}) {
   }
 }
 
+async function captureRanking(options) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const capture = await fetchCaptured(AUGMENT_RANKING_URL, options)
+    const doc = capture.doc
+    if (doc?.tft_set === SET && doc.tier_list_set === SET && [1100, '1100'].includes(doc.queue_id)
+      && (doc.patch == null || typeof doc.patch === 'string') && cleanIdentity(doc, doc.patch ?? null)) return capture
+  }
+  throw new Error('RANKING_SOURCE_REJECTED')
+}
+
+// 公开榜单、强化来源与正式包分别落盘。单源通过不能授予整包资格。
+export async function refreshSources(options = {}) {
+  const { root = ROOT, fetchImpl = fetch, now = Date.now, rankings = readDataTft } = options
+  const dir = path.join(root, 'data')
+  const rejected = []
+  const cooldown = path.join(dir, 'datatft-retry.json')
+  let datatft = { until: 0, failures: 0 }
+  async function guardedRankings() {
+    try {
+      const saved = JSON.parse(await fs.readFile(cooldown, 'utf8'))
+      if (!Number.isSafeInteger(saved.until) || !Number.isSafeInteger(saved.failures)) throw new Error('INVALID_STATE')
+      datatft = { until: saved.until, failures: saved.failures, code: [403,429,42000].includes(saved.code) ? saved.code : null }
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error
+    }
+    if (datatft.until > now()) throw new Error('COOLDOWN')
+    try {
+      const group = await rankings()
+      if (!publicGroup(group) || group.source !== 'datatft') throw new Error('INVALID_GROUP')
+      datatft = { until: 0, failures: 0 }
+      await atomic(cooldown, datatft)
+      return group
+    } catch (error) {
+      const failures = Math.min(datatft.failures + 1, 4)
+      const code = [403, 429, 42000].includes(error.code) ? error.code : null
+      const wait = error.retryAfter
+      const specified = /^\d+$/.test(wait) ? now() + Number(wait) * 1000 : Date.parse(wait)
+      const until = Math.max(now() + Math.min(24, 4 * 2 ** (failures - 1)) * 3600000,
+        Number.isSafeInteger(specified) ? specified : 0)
+      datatft = { code, until, failures }
+      await atomic(cooldown, datatft)
+      throw error
+    }
+  }
+  const collect = publicLineups(fetchImpl, now, guardedRankings, (kind, reason) => rejected.push({ kind, reason }), { scheduled: true })
+  const [groups, ranking] = await Promise.all([
+    collect().then(rows => rows.filter(publicGroup)),
+    captureRanking({ fetchImpl, now, retries: 1 }).then(async capture => {
+      const family = 'metatft-ranking'
+      const evidence = evidenceOf(family, AUGMENT_RANKING_URL, capture, observedMeta(family, capture.doc))
+      const converter = { id: 'server/augment-ranking.mjs', version: 't37', sha256: await shaFile(fileURLToPath(new URL('./augment-ranking.mjs', import.meta.url))) }
+      const result = assess(family, [evidence], [converter])
+      if (result.state !== 'verified') throw new Error('RANKING_SOURCE_REJECTED')
+      return { evidence, doc: capture.doc }
+    }).catch(error => {
+      rejected.push({ kind: 'metatft-ranking', reason: error.message === 'RANKING_SOURCE_REJECTED' ? 'INVALID_SOURCE' : 'UNAVAILABLE' })
+      return null
+    }),
+  ])
+  const accepted = []
+  for (const group of groups) {
+    if (byteLength([...accepted, group]) <= 1024 * 1024) accepted.push(group)
+    else rejected.push({ kind: group.kind ?? group.source, reason: 'SIZE_LIMIT' })
+  }
+  await atomic(path.join(dir, 'public-lineups.json'), accepted)
+  await atomic(path.join(dir, 'ranking-source.json'), ranking ?? { available: false })
+  const report = {
+    at: stamp(now), rejected, datatft, ranking: ranking?.evidence.sha256 ?? null,
+    groups: accepted.map(({ source, kind, patch, revision, entries }) => ({ source, kind, patch, revision, count: entries.length })),
+    snapshot: 'blocked',
+  }
+  try {
+    const result = await runScrape(options)
+    report.snapshot = result.status
+    report.version = result.version
+  } catch (error) {
+    report.snapshotError = error.code ?? error.name
+    report.snapshotIssue = error.issues?.[0]?.code ?? (error.path?.endsWith('/lookup-evidence.json') ? 'LOOKUP_EVIDENCE_MISSING' : 'SNAPSHOT_FAILED')
+  }
+  await atomic(path.join(dir, 'source-status.json'), report)
+  return report
+}
+
 async function main() {
-  const result = await runScrape()
-  return result
+  if (process.argv[2] !== '--refresh-sources') return runScrape()
+  const report = await refreshSources()
+  console.log(JSON.stringify(report))
+  if (report.snapshot !== 'eligible') process.exitCode = report.groups.length ? 2 : 1
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main().catch(e => {

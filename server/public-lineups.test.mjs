@@ -16,6 +16,9 @@ test('DataTFT 榜单按页面标注读取百分比，不把出场率误当选取
   assert.equal(group.patch,'19.2b')
   assert.deepEqual(group.entries[0].stats, { avg:4.16, top4Rate:55.7, firstRate:18.8 })
   assert.throws(() => dataTftRankings({...sample, heading:'版本: 18.9'}))
+  assert.throws(() => dataTftRankings({...sample, cards:[card,card]}))
+  assert.throws(() => dataTftRankings({...sample, cards:[card,{...card, units:[]}]}))
+  assert.throws(() => dataTftRankings({...sample, cards:[{...card, environment:'pbe'}]}))
   assert.throws(() => dataTftRankings({...sample, cards:[{...card, metrics:{...card.metrics,前四率:'-1%'}}]}))
 })
 
@@ -31,6 +34,94 @@ test('19.2 公开参考：拒绝旧补丁、未声明版本和嵌套测试服信
   assert.equal(feedConflict({ patchInfo: { base: '19.2', sub: 'a' } }), 'PATCH_CONFLICT')
   assert.equal(feedConflict({ patch: 19.1 }), 'PATCH_CONFLICT')
   assert.equal(feedConflict({ resolved_patch: { patch: '19.2', b_patch_version: 'b' } }), null)
+})
+
+test('OP.GG 两榜独立跟随当前修订；来源失败、归档、PBE 不影响另一榜', async () => {
+  const load = async name => JSON.parse(await fs.readFile(new URL(`./fixtures/opgg/${name}.json`, import.meta.url)))
+  const rec = await load('recommended'), stats = await load('desktop-list')
+  stats.metadata.generation.patch = stats.metadata.active.patch = '19.2b'
+  const read = publicLineups(async url => {
+    if (url.includes('/api/v4/decks?')) return Response.json(stats)
+    if (!url.endsWith('/challenger-picks')) throw new Error('单源不可用')
+    const frame = '1:' + JSON.stringify(['$', 'client', null, { data:rec }]) + '\n'
+    return new Response(`<script>self.__next_f.push(${JSON.stringify([1, frame])})</script>`)
+  }, () => clock, async () => { throw new Error('榜单加载失败') })
+  let clock = 0
+  const poll = async () => {
+    clock += 4 * 3600000
+    return (await read()).map(g => [g.kind, g.patch])
+  }
+  const first = [['stats','19.2b'],['recommended','19.1']]
+  assert.deepEqual(await poll(), first)
+  rec.initialCompDetail.environment = 'PBE'
+  assert.deepEqual(await poll(), first.slice(0,1))
+  delete rec.initialCompDetail.environment
+  rec.patch = '19.2b'
+  assert.deepEqual(await poll(), first.slice(0,1))
+  rec.initialCompDetail.patch = rec.patch
+  rec.revision = rec.initialCompDetail.revision = '19.2b-20261223-120000KST'
+  stats.metadata.generation.patch = stats.metadata.active.patch = '19.3'
+  assert.deepEqual(await poll(), [['stats','19.3'],['recommended','19.2b']])
+  stats.metadata.generation.archived = true
+  assert.deepEqual(await poll(), [['recommended','19.2b']])
+  rec.comps[0].thumbnailChampion.imageUrl = 'https://c-tft-api.op.gg/img/set/19/pbe/hero.jpg'
+  assert.deepEqual(await poll(), [])
+})
+
+test('定时抓取在四表缺失时仍可更新独立榜单，强化榜拒绝 PBE 后重新抓取', async t => {
+  const { refreshSources } = await import('./scrape.mjs')
+  const root = await fs.mkdtemp(path.join(tmpdir(), 'feed-'))
+  t.after(() => fs.rm(root, { recursive:true, force:true }))
+  const rec = JSON.parse(await fs.readFile(new URL('./fixtures/opgg/recommended.json', import.meta.url)))
+  let tries = 0
+  const fetchImpl = async url => {
+    if (url.endsWith('/challenger-picks')) {
+      const frame = '1:' + JSON.stringify(['$', 'client', null, {data:rec}]) + '\n'
+      return new Response(`<script>self.__next_f.push(${JSON.stringify([1, frame])})</script>`)
+    }
+    if (!url.endsWith('/augments_tiers')) throw new Error('offline')
+    return Response.json({ tft_set:'TFTSet19', tier_list_set:'TFTSet19', queue_id: ++tries === 1 ? 'pbe' : 1100,
+      content:{content:{tierList:[{label:'A',content:[{type:'augment',id:'TFT19_Test'}]}]}} })
+  }
+  const opts = { root, fetchImpl, rankings:async () => { throw new Error('offline') } }
+  const read = async file => JSON.parse(await fs.readFile(path.join(root,'data',file)))
+  const result = await refreshSources(opts)
+  assert.equal(result.snapshot, 'blocked')
+  assert.equal(tries, 2)
+  assert.equal((await read('public-lineups.json'))[0].patch,'19.1')
+  assert.equal((await read('ranking-source.json')).doc.queue_id,1100)
+  await assert.rejects(fs.lstat(path.join(root,'data/current')), {code:'ENOENT'})
+  rec.environment = 'pbe'
+  await refreshSources(opts)
+  assert.deepEqual(await read('public-lineups.json'), [])
+})
+
+test('DataTFT 限制跨轮持久化，遵守 Retry-After，不串出错误详情，恢复后才发布', async t => {
+  const { refreshSources } = await import('./scrape.mjs')
+  const root = await fs.mkdtemp(path.join(tmpdir(), 'cooldown-'))
+  t.after(() => fs.rm(root,{recursive:true,force:true}))
+  let time = 100000, calls = 0, directory = 0
+  const options = { root, now: () => time, fetchImpl: async url => {
+    if (url.includes('datatft.com')) directory++
+    if (url.endsWith('/augments_tiers')) return Response.json({})
+    throw new Error('offline')
+  }, rankings: async () => {
+    calls++
+    if (calls === 1) throw Object.assign(new Error('private-origin-message'), { code:42000, retryAfter:'36000' })
+    return {source:'datatft', patch:'19.2b', entries:[{id:'sample'}]}
+  } }
+  const blocked = await refreshSources(options)
+  assert.equal(blocked.datatft.code, 42000)
+  assert.equal(blocked.datatft.until, time + 36000000)
+  assert.doesNotMatch(JSON.stringify(blocked), /private-origin/)
+  time += 8 * 3600000
+  assert.equal((await refreshSources(options)).groups.length,0)
+  assert.equal(calls,1)
+  time += 4 * 3600000
+  const recovered = await refreshSources(options)
+  assert.equal(recovered.groups[0].patch,'19.2b')
+  assert.deepEqual([calls,directory],[2,0])
+  assert.equal(recovered.datatft.until,0)
 })
 
 const loc = path => `<url><loc>https://www.datatft.com/comps/tier/${path}</loc><lastmod>2026-12-21T07:29:49Z</lastmod></url>`
@@ -51,7 +142,8 @@ test('正式统计和公开词条必须同补丁，不混用 PBE 或其它代次
   assert.equal(rows[0].stats.top4Rate, 50)
   for (const version of ['19.1c','pbe',undefined]) assert.throws(() => metaRows(pool, stats, {...lookup, version}))
   assert.throws(() => metaRows({...pool,channel:'PBE'},stats,lookup))
-  assert.throws(() => metaRows(pool,{...stats,resolved_patch:{patch:'19.1'}},null))
+  assert.equal(metaRows(pool,{...stats,resolved_patch:{patch:'19.1'}},null)[0].units[0].name, 'DA_Ashe19')
+  assert.throws(() => metaRows({...pool, patch:'19.1'},stats,lookup))
   assert.throws(() => metaRows({...pool,cluster_id:430},stats,lookup))
   assert.equal(metaRows(pool, stats, null)[0].units[0].name, 'DA_Ashe19')
   assert.throws(() => metaRows(pool, {...stats, resolved_patch:{patch:'pbe'}}, null))

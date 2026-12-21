@@ -2,10 +2,16 @@ import http from 'node:http'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { createReadStream } from 'node:fs'
-import { publicLineups } from './public-lineups.mjs'
-import { currentPatch, feedConflict } from '../shared/feed-policy.mjs'
+import { publicGroup } from '../shared/feed-policy.mjs'
 
-const readPublicLineups = publicLineups()
+async function readPublicLineups() {
+  const file = process.env.KIMI_LINEUP_FILE ?? path.join(ROOT, 'data/public-lineups.json')
+  const groups = JSON.parse(await fs.readFile(file, 'utf8').catch(error => {
+    if (error.code === 'ENOENT') return '[]'
+    throw error
+  }))
+  return groups.filter(publicGroup)
+}
 
 const ROOT = process.env.KIMI_ROOT ?? '/opt/tft-kimi'
 const mime = { '.json': 'application/json', '.js': 'application/javascript', '.css': 'text/css', '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.zip': 'application/zip', '.apk': 'application/vnd.android.package-archive' }
@@ -34,15 +40,26 @@ const server = http.createServer(async (req, res) => {
     let file
     if (p === '/health') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: true, set: 'TFTSet19' })); return }
     if (p === '/public-lineups.json') {
-      const groups = (await readPublicLineups()).filter(group => currentPatch(group.patch) && !feedConflict(group))
+      const groups = await readPublicLineups()
       res.writeHead(groups.length ? 200 : 503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*', 'X-Content-Type-Options': 'nosniff' })
       res.end(req.method === 'HEAD' ? undefined : JSON.stringify(groups))
       return
     }
+    if (p === '/api/manifest.json' && process.env.KIMI_LINEUP_FILE) {
+      const current = await fs.stat(path.join(ROOT, 'data/current/manifest.json')).catch(() => null)
+      if (!current) {
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' })
+        res.end(req.method === 'HEAD' ? undefined : JSON.stringify({ runtime: { available: false, reason: 'NO_ELIGIBLE_SNAPSHOT' } }))
+        return
+      }
+    }
     if (p === '/api/manifest.json') file = path.join(ROOT, 'data/current/manifest.json')
     else if (p === '/manifest.json' || p === '/data.zip') file = path.join(ROOT, 'data/current', p)
-    else if (/^\/snapshots\/[0-9A-Za-z-]+\/(data.zip|manifest.json)$/.test(p)) file = path.join(ROOT, 'data', p)
-    else if (p === '/status.json') file = path.join(ROOT, 'data/scrape-status.json')
+    else if (/^\/snapshots\/[0-9A-Za-z-]+\/(data\.zip|manifest\.json)$/.test(p)) {
+      if (process.env.KIMI_LINEUP_FILE && await fs.readlink(path.join(ROOT, 'data/current')) !== p.slice(1, p.lastIndexOf('/'))) throw new Error('非当前快照')
+      file = path.join(ROOT, 'data', p)
+    }
+    else if (p === '/status.json') file = path.join(ROOT, process.env.KIMI_LINEUP_FILE ? 'data/source-status.json' : 'data/scrape-status.json')
     else if (p === '/release.json') file = path.join(ROOT, 'out/release.json')
     else if (p.startsWith('/apk/')) file = path.join(ROOT, 'out', path.basename(p))
     else if (p.startsWith('/api/')) {

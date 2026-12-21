@@ -1875,8 +1875,9 @@ final class SnapshotEligibility {
 
     private static final Set<String> FEED_IDENTITY = new HashSet<String>(Arrays.asList(
             "patch", "release", "seededFrom", "queue", "queue_id", "channel", "compId", "version",
-            "currentPatch", "set", "tft_set", "season", "url"));
-    private static final Pattern FEED_PBE = Pattern.compile("_latest|(?:^|[\\s./_?&=-])pbe(?:$|[\\s./_?&=-])", Pattern.CASE_INSENSITIVE);
+            "currentPatch", "set", "tft_set", "season", "url", "environment", "server", "image", "imageUrl", "sourceUrl", "id", "apiName"));
+    private static final Pattern FEED_PBE = Pattern.compile("_latest|(?:^|[^a-z0-9])pbe(?:$|[^a-z0-9])", Pattern.CASE_INSENSITIVE);
+    private static final Pattern FEED_FLAG = Pattern.compile("is_?pbe|pbe|isTestServer", Pattern.CASE_INSENSITIVE);
 
     static boolean currentPatch(String patch) {
         return "19.2".equals(patch) || "19.2b".equals(patch);
@@ -1895,6 +1896,7 @@ final class SnapshotEligibility {
                 String key = entry.getKey();
                 Json item = entry.getValue();
                 String value = item.string();
+                if (FEED_FLAG.matcher(key).matches() && (!item.isBool() || item.bool)) return "SOURCE_PBE";
                 if (value != null && FEED_IDENTITY.contains(key) && FEED_PBE.matcher(value).find()) return "SOURCE_PBE";
                 if (("patch".equals(key) || "currentPatch".equals(key)) && !currentPatch(value)
                         && !(requestIdentity && "patch".equals(key) && "current".equals(value))) return "PATCH_CONFLICT";

@@ -91,9 +91,10 @@ test('Android 与 JS 拒绝相同的跨版本、测试服和无效子补丁字�
     { patch: '19.1c' }, { patchInfo: { base: '19.1', sub: 'c' } }, { patch: 19.1 },
     { resolved_patch: { patch: '19.2', b_patch_version: 'a' } }, { release: 'rls-19.1.Set19' },
     { data: [{ queue: 'PBE' }] }, { seededFrom: '_latest_zh_cn.json' }, { url: 'x?channel=pbe' },
+    { environment: 'PBE' }, { isPbe: true }, { item: { imageUrl: '/pbe/a.png' } },
   ]
   writeFileSync(file, JSON.stringify(cases))
-  const expected = [null, null, null, ...Array(5).fill('PATCH_CONFLICT'), ...Array(3).fill('SOURCE_PBE')]
+  const expected = [null, null, null, ...Array(5).fill('PATCH_CONFLICT'), ...Array(6).fill('SOURCE_PBE')]
   assert.deepEqual(cases.map(feedConflict), expected)
   assert.deepEqual(probe('feed', file), expected)
 })
