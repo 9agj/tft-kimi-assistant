@@ -2,16 +2,42 @@ import http from 'node:http'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { createReadStream } from 'node:fs'
+import { publicLineups } from './public-lineups.mjs'
+
+const readPublicLineups = publicLineups()
 
 const ROOT = process.env.KIMI_ROOT ?? '/opt/tft-kimi'
 const mime = { '.json': 'application/json', '.js': 'application/javascript', '.css': 'text/css', '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.zip': 'application/zip', '.apk': 'application/vnd.android.package-archive' }
 const server = http.createServer(async (req, res) => {
+  let p = ''
   try {
+    p = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
+    if (req.method === 'OPTIONS' && p.startsWith('/api/')) {
+      const requestedMethod = req.headers['access-control-request-method']
+      if (requestedMethod !== 'GET' && requestedMethod !== 'HEAD') { res.writeHead(405); res.end(); return }
+      const requestedHeaders = (req.headers['access-control-request-headers'] ?? '').split(',').map(header => header.trim().toLowerCase()).filter(Boolean)
+      const allowedHeaders = new Set(['accept', 'cache-control', 'content-type'])
+      if (requestedHeaders.some(header => !allowedHeaders.has(header))) { res.writeHead(403); res.end(); return }
+      res.writeHead(204, {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, HEAD',
+        'Access-Control-Allow-Headers': 'Accept, Cache-Control, Content-Type',
+        'Access-Control-Max-Age': '600',
+        'Vary': 'Access-Control-Request-Method, Access-Control-Request-Headers',
+      })
+      res.end()
+      return
+    }
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); res.end(); return }
-    const p = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
     if (p.includes('..') || p.includes('\\') || p.includes('\0')) { res.writeHead(400); res.end(); return }
     let file
     if (p === '/health') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: true, set: 'TFTSet19' })); return }
+    if (p === '/public-lineups.json') {
+      const groups = await readPublicLineups()
+      res.writeHead(groups.length ? 200 : 503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*', 'X-Content-Type-Options': 'nosniff' })
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify(groups))
+      return
+    }
     if (p === '/api/manifest.json') file = path.join(ROOT, 'data/current/manifest.json')
     else if (p === '/manifest.json' || p === '/data.zip') file = path.join(ROOT, 'data/current', p)
     else if (/^\/snapshots\/[0-9A-Za-z-]+\/(data.zip|manifest.json)$/.test(p)) file = path.join(ROOT, 'data', p)
@@ -32,6 +58,11 @@ const server = http.createServer(async (req, res) => {
     })
     if (req.method === 'HEAD') res.end()
     else createReadStream(file).pipe(res)
-  } catch { res.writeHead(404, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ success: false, message: 'Resource not found' })) }
+  } catch {
+    const headers = { 'Content-Type': 'application/json' }
+    if (p.startsWith('/api/')) headers['Access-Control-Allow-Origin'] = '*'
+    res.writeHead(404, headers)
+    res.end(JSON.stringify({ success: false, message: 'Resource not found' }))
+  }
 })
 server.listen(Number(process.env.PORT ?? 8798), '127.0.0.1', () => console.log('tft-kimi read-only data server listening'))

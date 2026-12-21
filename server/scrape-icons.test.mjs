@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { tmpdir } from 'node:os'
 
 // Importing the CLI module must perform no fetch or scrape-status write.
 test('scrape import is inert and failed icons retain their truthful resource URL', async () => {
@@ -12,7 +12,7 @@ test('scrape import is inert and failed icons retain their truthful resource URL
   let collectIcons
   try { ({ collectIcons } = await import('./scrape.mjs')); assert.equal(fetched, 0) }
   finally { globalThis.fetch = originalFetch }
-  const evidenceRoot = fileURLToPath(new URL('../../tft基米助手全面接手-20261204/后端/', import.meta.url))
+  const evidenceRoot = tmpdir()
   const temp = await fs.mkdtemp(path.join(evidenceRoot, 'icons-test-'))
   try {
     const lookup = { units: [{ apiName: 'DA_Test19' }], items: [], traits: [], augments: [] }

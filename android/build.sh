@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export LC_ALL=C.UTF-8
 ROOT=${KIMI_ROOT:-/opt/tft-kimi}
 SDK=${SDK:-/root/android-sdk}
 BT="$SDK/build-tools/35.0.0"
@@ -56,7 +57,8 @@ if parsed.scheme!='https' or not parsed.hostname or parsed.username or parsed.pa
 gen=pathlib.Path(sys.argv[2]);(gen/'com/kimi/tft').mkdir(parents=True,exist_ok=True)
 (gen/'com/kimi/tft/CloudConfig.java').write_text('package com.kimi.tft;\nfinal class CloudConfig {\n    static final String BASE = '+json.dumps(url)+';\n    private CloudConfig() {}\n}\n')
 paths=sorted(pathlib.Path(sys.argv[3]).rglob('*.java'))+sorted(gen.rglob('*.java'))
-pathlib.Path(sys.argv[4]).write_text(''.join(json.dumps(str(p))+'\n' for p in paths))
+# javac 参数文件需要保留路径原文，不能把中文转成 JSON 的 Unicode 转义。
+pathlib.Path(sys.argv[4]).write_text(''.join(json.dumps(str(p),ensure_ascii=False)+'\n' for p in paths),encoding='utf-8')
 PY
 printf 'Java and dex\n'
 javac -encoding UTF-8 --release 8 -nowarn -classpath "$JAR" -d "$WORK/classes" @"$WORK/sources.txt"

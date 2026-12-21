@@ -544,6 +544,7 @@ export async function runOverlayNegativeCases({ browser, baseUrl, root, sourceHa
       assert.deepEqual(tabs.slice(0, 4).map(row => row.tab), ['board', 'items', 'early', 'late'])
       assert.equal(tabs.length, 5)
       assert.equal(tabs[4].tab, 'tools')
+      assert.equal(await page.locator('#tab-tools').isEnabled(), true, '无快照时仍可使用独立工具入口')
       assert.ok(tabs.every(row => row.width > 0 && Math.abs(row.width - tabs[0].width) < 0.1))
       if (scenario.bridge) assert.deepEqual(await page.evaluate(() => window.__bridgeAcceptance.calls), [], '小窗不能借NONE申请权限/同步/关闭/新桥')
       assert.ok(requests.every(relative => !relative.startsWith('api/comps/')), '启动拒绝不遍历详情')

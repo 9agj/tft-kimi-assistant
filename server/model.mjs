@@ -21,20 +21,37 @@ export function placementStats(places, totalMatches, fallback) {
 
 export function transformComps(raw, stats, lookups) {
   requireSet(raw)
+  requireSet(raw.results?.data)
   requireSet(stats)
+  if (Number(raw.queue_id) !== 1100 || Number(stats.queue_id) !== 1100) throw new Error('MetaTFT queue mismatch')
   const valid = new Set(lookups.units.map(u => u.apiName))
   const knownTraits = new Set(lookups.traits.map(t => t.apiName))
   const details = raw.results?.data?.cluster_details ?? {}
   const clusterId = raw.results?.data?.cluster_id
   if (!clusterId || !Object.keys(details).length) throw new Error('Empty S19 comp pool')
+  if (Number(stats.cluster_id) !== Number(clusterId)) throw new Error('MetaTFT cluster mismatch')
+  for (const [id, detail] of Object.entries(details)) {
+    if (String(detail.Cluster) !== id) throw new Error(`MetaTFT pool member mismatch: ${id}`)
+  }
   const total = stats.results?.find(s => s.cluster === '')?.places?.[0]
   if (!total) throw new Error('Missing population denominator')
-  const byCluster = new Map(stats.results.filter(s => s.cluster).map(s => [String(s.cluster), s]))
+  const members = (stats.results ?? []).filter(s => s.cluster)
+  const byCluster = new Map()
+  for (const row of members) {
+    const id = String(row.cluster)
+    if (byCluster.has(id)) throw new Error(`Duplicate MetaTFT stats member: ${id}`)
+    if (!Object.hasOwn(details, id)) continue
+    byCluster.set(id, row)
+  }
+  for (const id of Object.keys(details)) {
+    const row = byCluster.get(id)
+    if (!row || String(row.cluster) !== id) throw new Error(`Missing MetaTFT stats member: ${id}`)
+  }
   return Object.entries(details).flatMap(([id, d]) => {
     const units = (d.units_string ?? '').split(',').map(s => s.trim()).filter(Boolean)
     if (!units.length || units.some(u => !valid.has(u))) return []
     const row = byCluster.get(id)
-    const rates = placementStats(row?.places, total, row?.count)
+    const rates = placementStats(row.places, total, row.count)
     if (!rates) return []
     const traits = (d.traits_string ?? '').split(',').map(s => s.trim()).filter(s => knownTraits.has(s.replace(/_\d+$/, '')))
     return [{
@@ -52,6 +69,7 @@ export function transformComps(raw, stats, lookups) {
 
 export function transformDetail(raw, comp, lookups) {
   requireSet(raw)
+  if (Number(raw.queue_id) !== 1100) throw new Error('MetaTFT detail queue mismatch')
   if (Number(raw.cluster_id) !== Number(comp.clusterId)) throw new Error('Stale cluster response')
   const r = raw.results
   if (!r || Number(r.cluster) !== comp.id) throw new Error('Empty or mismatched comp detail')

@@ -41,9 +41,12 @@ public final class SnapshotEligibilityProbe {
     public static void main(String[] args) throws Exception {
         if (args.length < 2) throw new IllegalArgumentException("usage: <vectors|package|selection|entries|unpack> <json-file>");
         String mode = args[0];
+        Json out;
+        boolean startup = "runtime-startup".equals(mode) || "runtime-invalid-pointer".equals(mode);
+        if (startup) out = runtimeStartup(new File(args[1]), "runtime-invalid-pointer".equals(mode));
+        else {
         String text = new String(Files.readAllBytes(Paths.get(args[1])), StandardCharsets.UTF_8);
         Json input = SnapshotEligibility.parse(text);
-        Json out;
         if ("assess".equals(mode)) out = SnapshotEligibility.assessSourceEligibility(input);
         else if ("vectors".equals(mode)) out = vectors(input);
         else if ("package".equals(mode)) out = packageCase(input);
@@ -51,13 +54,38 @@ public final class SnapshotEligibilityProbe {
         else if ("entries".equals(mode)) out = entries(input);
         else if ("unpack".equals(mode)) out = unpack(input);
         else throw new IllegalArgumentException("unknown mode " + mode);
+        }
         PrintWriter writer = new PrintWriter(new OutputStreamWriter(System.out, StandardCharsets.UTF_8));
         writer.print(SnapshotEligibility.canonical(out));
         writer.println();
         writer.flush();
+        if (startup) System.exit(0);
     }
 
     // ------------------------------------------------------------------ vectors
+
+    private static Json runtimeStartup(File assets, boolean invalidPointer) throws Exception {
+        File files = Files.createTempDirectory("snapshot-startup-").toFile();
+        try {
+            android.content.Context context = new android.content.Context(assets, files);
+            if (invalidPointer) context.getSharedPreferences("kimi", 0).edit().putLong("data-version", 1L).commit();
+            DataSync sync = new DataSync(context);
+            if (!android.content.res.AssetManager.awaitMetaOpen(10)) throw new IllegalStateException("qualification did not reach meta asset");
+            boolean loadingDuringQualification = sync.loading();
+            final java.util.concurrent.CountDownLatch ready = new java.util.concurrent.CountDownLatch(1);
+            sync.whenReady(new Runnable() { @Override public void run() { ready.countDown(); } });
+            android.content.res.AssetManager.releaseMeta();
+            if (!ready.await(60, java.util.concurrent.TimeUnit.SECONDS)) throw new IllegalStateException("startup qualification timed out");
+            Json status = SnapshotEligibility.parse(sync.status());
+            Map<String, Json> result = new LinkedHashMap<String, Json>();
+            result.put("loadingDuringQualification", Json.of(loadingDuringQualification));
+            result.put("loadingAfterQualification", Json.of(sync.loading()));
+            result.put("runtime", status.get("runtime"));
+            return Json.object(result);
+        } finally {
+            Files.deleteIfExists(files.toPath());
+        }
+    }
 
     private static Json vectors(Json root) {
         List<Json> cases = root.get("cases").list();

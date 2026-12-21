@@ -1,6 +1,6 @@
 // OP.GG keeps editorial recommendations and measured comp statistics separate.
 export const OPGG_URLS = Object.freeze({
-  recommended: 'https://op.gg/zh-cn/tft/tier-list',
+  recommended: 'https://op.gg/zh-cn/tft/challenger-picks',
   stats: 'https://op.gg/zh-cn/tft/meta-trends/comps',
 })
 export const OPGG_ID = /^opgg_19_(?:recommended_[1-9]\d*|stats_[a-f0-9]{32})$/

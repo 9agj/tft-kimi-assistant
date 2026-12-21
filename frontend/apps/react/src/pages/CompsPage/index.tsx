@@ -7,6 +7,7 @@ import { useRequest } from 'react-helper'
 import { matchPinyinSearch } from 'utils'
 import { VList } from 'virtua'
 import { FilterBar, SearchInput, StatePanel } from '@/components'
+import { PublicReferencePanel } from '@/components/common/PublicReferencePanel'
 import { useFavoritesStore } from '@/store/favoritesStore'
 import { useGlobalStore } from '@/store/globalStore'
 import { normalizeCompTier, processComps } from '@/utils/compRating'
@@ -48,6 +49,7 @@ export default function CompRankingsPage() {
   const [tier, setTier] = useState('all')
   const [favoritesOnly, setFavoritesOnly] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(false)
+  const [showReference, setShowReference] = useState(false)
   const filterPanelId = useId()
   const filterTrigger = useRef<HTMLButtonElement>(null)
   const [selected, setSelected] = useState<{ scope: typeof scope, serial: number, comp: EnhancedCompData } | null>(null)
@@ -110,6 +112,10 @@ export default function CompRankingsPage() {
     setInput(''); setQuery(''); setTier('all'); setSource('all'); setSort('composite'); setFavoritesOnly(false)
     filterTrigger.current?.focus()
   }
+  if (showReference) return <div className="km-comps-page">
+    <button type="button" className="km-filter-toggle" onClick={() => setShowReference(false)}>返回阵容列表</button>
+    <div className="km-comps-list"><PublicReferencePanel /></div>
+  </div>
   return <>
     <div className="km-comps-page">
       <header className="sr-only"><h2>阵容</h2><span className="km-result-count" role="status">{loading ? '读取中' : `${count} 套阵容`}</span></header>
@@ -123,6 +129,7 @@ export default function CompRankingsPage() {
         <div className="km-filter-toolbar">
           <button ref={filterTrigger} type="button" className="km-filter-toggle" aria-expanded={filtersOpen} aria-controls={filterPanelId} onClick={() => setFiltersOpen(open => !open)}><SlidersHorizontal size={16} aria-hidden="true" /><span>{filterCount ? `筛选 · ${filterCount}` : '筛选'}</span><ChevronDown size={16} className="km-filter-chevron" aria-hidden="true" /></button>
           <p className="km-filter-summary">{filterCount > 0 && !loading && `${count} 套 · `}{filterSummary}</p>
+          <button type="button" className="km-filter-toggle" onClick={() => setShowReference(true)}>三源参考</button>
           {filterCount > 0 && <button type="button" className="km-filter-reset" onClick={reset}>重置</button>}
         </div>
         <div id={filterPanelId} className="km-filter-panel" hidden={!filtersOpen}>

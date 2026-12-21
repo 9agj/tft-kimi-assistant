@@ -128,6 +128,12 @@ button:disabled { opacity: var(--km-disabled-opacity); cursor: default; }
 .km-lookup-breakdown strong { color: var(--km-text); }
 .km-lookup-breakdown ul { padding: 0; list-style: none; }
 .kimi-main:has(> .km-state-panel) { overflow-y: auto; }
+.km-reference { margin: 12px 0; font-size: 14px; overflow-wrap: anywhere; }
+.km-reference .kimi-comp-card { margin-top: 8px; }
+.km-reference .km-comp-roster > div { display: grid; justify-items: center; font-size: 12px; text-align: center; }
+.km-reference .km-roster-portrait { object-fit: cover; }
+.km-reference summary, .km-reference a { color: var(--km-accent); cursor: pointer; min-height: 44px; line-height: 44px; }
+.km-reference a { display: inline-block; }
 .km-search:focus-within { outline: 2px solid var(--km-focus); outline-offset: 3px; }
 .km-search input:focus-visible { outline: none; }
 .kimi-nav button[aria-current='page'] span, .km-tab-trigger[data-state='active'] { font-weight: 700; text-decoration: underline 2px; text-underline-offset: 3px; }

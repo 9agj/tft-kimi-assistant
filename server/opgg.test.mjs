@@ -45,7 +45,8 @@ test('named action identification is exact and unambiguous', () => {
 test('origins, paths, methods and fixed statistical dimensions are closed', () => {
   assert.equal(permittedUrl(OPGG_STATS_API).hostname, 'tft-api.op.gg')
   assert.ok(permittedUrl(`https://tft-api.op.gg/api/v4/decks/${desktop.data[0].id}?region=global&window=72&version=set19-v27&runId=20261204T134327Z`))
-  for (const url of ['http://op.gg/zh-cn/tft/tier-list', 'https://op.gg.evil/zh-cn/tft/tier-list', 'https://tft-api.op.gg/api/v4/pbe/decks', OPGG_STATS_API + '&tier=DIAMOND', chunk + '?inject=1']) assert.throws(() => permittedUrl(url))
+  assert.equal(permittedUrl(OPGG_URLS.recommended).pathname, '/zh-cn/tft/challenger-picks')
+  for (const url of ['http://op.gg/zh-cn/tft/challenger-picks', 'https://op.gg.evil/zh-cn/tft/challenger-picks', 'https://op.gg/zh-cn/tft/tier-list', 'https://tft-api.op.gg/api/v4/pbe/decks', OPGG_STATS_API + '&tier=DIAMOND', chunk + '?inject=1']) assert.throws(() => permittedUrl(url))
 })
 test('HTTP errors, declared/stream size limits and request/time budgets retain errors', async () => {
   const q = createRequester({ fetchImpl: async () => new Response('blocked', { status: 403 }), now })

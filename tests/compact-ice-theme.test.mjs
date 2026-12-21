@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // 仅验证 R5 CSS/现 HTML 与头像源码子域；规则/公式不是 computedStyle、DOM 或截图。
 const require = createRequire(new URL('../frontend/apps/react/package.json', import.meta.url));
@@ -254,7 +254,7 @@ test('R5：实心 SVG 保留星级读屏名，无数字角标；装备按源序�
 
 test('T49：实际 Chromium 渲染 Augment 组件，仅一次编码字面加号并在404保名降级', { skip: !process.env.PLAYWRIGHT_MODULE || !process.env.CHROMIUM_PATH, timeout: 60000 }, async () => {
   const esbuild = require('esbuild')
-  const sourceDirectory = new URL('../frontend/apps/react/src/', import.meta.url).pathname
+  const sourceDirectory = fileURLToPath(new URL('../frontend/apps/react/src/', import.meta.url))
   const entry = `import React from 'react'; import { createRoot } from 'react-dom/client'; import { Augment } from './components/game/Augment.tsx'; let root; window.mountT49 = (names) => { root ??= createRoot(document.querySelector('#mount')); root.render(React.createElement('section', null, names.map(name => React.createElement(Augment, { key: name, id: 'TFT19_Augment+Probe', record: { name }, showTooltip: false })))) }`
   const stubSources = {
     utils: `export const cn = (...values) => values.filter(value => typeof value === 'string').join(' ')`,
@@ -300,7 +300,7 @@ test('T49：实际 Chromium 渲染 Augment 组件，仅一次编码字面加号�
 test('T49：AWS Chromium 主/副窗实绘同名副本、星装行、未知星及棋盘空格', { skip: !process.env.PLAYWRIGHT_MODULE || !process.env.CHROMIUM_PATH || !process.env.TEST_WEB_ROOT || !process.env.T41_EVIDENCE_ROOT, timeout: 60000 }, async () => {
   const esbuild = require('esbuild')
   const reactPath = require.resolve('react')
-  const sourceDirectory = new URL('../frontend/apps/react/src/', import.meta.url).pathname
+  const sourceDirectory = fileURLToPath(new URL('../frontend/apps/react/src/', import.meta.url))
   const entry = `import React from 'react'; import { createRoot } from 'react-dom/client'; import { Champion } from './components/game/Champion.tsx'; import { FormationCell } from './pages/CompDetailsPage/components/OverviewTab/FormationCell.tsx'; const overlayRowsFixture = React.createElement(React.Fragment,null,React.createElement('span',{className:'star',role:'img','aria-label':'3星'},[0,1,2].map(index=>React.createElement('svg',{key:index,viewBox:'0 0 24 24',fill:'currentColor'},React.createElement('path',{d:'M12 0.7 15.4 8l8 1-5.9 5.7 1.5 8-7-3.9-7 3.9 1.5-8L.6 9l8-1Z'})))),React.createElement('span',{className:'unit-items'},['ItemC','ItemD','ItemA'].map((id,index)=>React.createElement('span',{key:id+index,className:'kimi-item-icon','data-item-id':id})))); window.mountT49 = () => createRoot(document.querySelector('#mount')).render(React.createElement(React.Fragment, null, React.createElement('section', { id: 'main-fixtures' }, [1,2,3,4].map(stars => React.createElement(Champion, { key: stars, id: 'TFT19-Star'+stars, starTier: stars, unitOrdinal: stars-1, items: stars===2 ? ['ItemB','ItemA'] : [], showName: true })), React.createElement(Champion, { key: 'copy-a', id: 'TFT19-DupA', starTier: 1, unitOrdinal: 4, items: ['ItemA'], showName: true }), React.createElement(Champion, { key: 'copy-b', id: 'TFT19-DupB', starTier: 3, unitOrdinal: 5, items: ['ItemC','ItemD'], showName: true }), React.createElement(Champion, { key: 'unknown', id: 'TFT19-Unknown', unitOrdinal: 6, items: ['Item1','Item2','Item3','Item4'], showName: true }), React.createElement('div', { id:'board-fixture' }, React.createElement(FormationCell, { champion:'TFT19-DupA', stars:4, ordinal:4, items:['ItemC','ItemD','ItemA','ItemB'] }), React.createElement(FormationCell, {}))), React.createElement('div', { id: 'overlay-board' }, React.createElement('div', { className:'cell', 'data-stars':3, 'data-equipped':'true' }, React.createElement('span',{className:'cell-face'}, 'portrait'), overlayRowsFixture))) )`
   const stubSources = {
     utils: `export const cn = (...values) => values.flat(Infinity).filter(value => typeof value === 'string').join(' ')`,

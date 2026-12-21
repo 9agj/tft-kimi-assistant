@@ -1,6 +1,6 @@
 import type { DataManifest } from './native'
-import { BookOpen, Cat, Layers3, RefreshCw, Settings2, Shield, Sparkles, Swords, X } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { BookOpen, Calculator, Cat, Layers3, RefreshCw, Settings2, Shield, Sparkles, Swords, X } from 'lucide-react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { getDataManifest } from './native'
 import { routes } from '@/routes'
 import { useGlobalStore } from '@/store/globalStore'
@@ -9,9 +9,11 @@ import { AugmentMaterialDefs } from './components/game/AugmentMaterialDefs'
 import { AssetImage, StatePanel } from './components/common'
 import { formatSourceTime, sourceLabel } from './utils/presentation'
 import { LookupCrossCheckSummary } from './components/common/SourceStamp'
+import { PublicReferencePanel } from './components/common/PublicReferencePanel'
 import './kimi.css'
 
 const icons = [Layers3, Shield, Swords, Sparkles, BookOpen]
+const solverUrl = 'https://hezo17.pages.dev/#solver'
 const tabs = [...routes.map(tab => ({ ...tab, label: tab.value === 'augments' ? '强化' : tab.label })), { value: 'traits', label: '羁绊', content: <TraitsPage /> }]
 export default function App() {
   const [activeTab, setActiveTab] = useState(() => { const saved = localStorage.getItem('kimi-tab'); return tabs.some(tab => tab.value === saved) ? saved! : 'comps' })
@@ -60,6 +62,10 @@ export default function App() {
   useEffect(() => { if (settings) { dialog.current?.showModal(); void readManifest() } }, [settings, readManifest])
   const closeSettings = () => { dialog.current?.close(); setSettings(false); settingsTrigger.current?.focus() }
   const choose = (value: string) => { setActiveTab(value); localStorage.setItem('kimi-tab', value); setVisited(previous => new Set([...previous, value])) }
+  const openSolver = () => {
+    if (window.Kimi?.openExternal) window.Kimi.openExternal(solverUrl)
+    else window.open(solverUrl, '_blank', 'noopener,noreferrer')
+  }
   const refresh = () => {
     setMessage('')
     if (!window.Kimi) { window.location.reload(); return }
@@ -77,8 +83,30 @@ export default function App() {
     <main className="kimi-main">{ready ? <>
       {readError && <StatePanel kind="partial" title="数据读取异常" description={`${readErrorDescription}；当前仍显示 ${snapshot.identity.version} 的启动内容。`} actionLabel="重新读取数据" onAction={() => { void retry() }} />}
       {tabs.map(tab => visited.has(tab.value) && <section key={tab.value} className="kimi-page" aria-label={tab.label} style={{ display: activeTab === tab.value ? 'flex' : 'none' }} inert={activeTab !== tab.value}>{tab.content}</section>)}
-    </> : readError ? <StatePanel kind="error" title="数据读取异常" description={readErrorDescription} actionLabel="重新读取数据" onAction={() => { void retry() }} /> : <StatePanel kind={loading ? 'loading' : 'empty'} title={loading ? '正在核验本地数据' : '暂无可用的合格数据包'} description={loading ? undefined : '当前没有合格正式 S19 数据。设置与同步入口仍可使用；旧收藏和赛季偏好不作为数据资格证明。'} actionLabel={loading ? undefined : '重新读取数据'} onAction={loading ? undefined : () => { void retry() }} />}</main>
-    <nav className="kimi-nav" aria-label="主要功能">{tabs.map((tab, index) => { const Icon = icons[index]!; return <button type="button" key={tab.value} aria-current={activeTab === tab.value ? 'page' : undefined} onClick={() => choose(tab.value)}><Icon size={21} strokeWidth={activeTab === tab.value ? 2.2 : 1.6} aria-hidden="true" /><span>{tab.label}</span></button> })}</nav>
+    </> : loading ? (
+      <StatePanel kind="loading" title="正在核验本地数据" />
+    ) : (
+      <>
+        <StatePanel kind={readError ? 'error' : 'empty'} title={readError ? '数据读取异常' : '暂无可用的合格数据包'}
+          description={readError ? readErrorDescription : '请检查网络后重试，或在设置中检查并同步数据。'}
+          actionLabel="重新读取数据" onAction={() => { void retry() }} />
+        {activeTab === 'comps' && <PublicReferencePanel />}
+      </>
+    )}</main>
+    <nav className="kimi-nav" aria-label="主要功能">
+      {tabs.map((tab, index) => {
+        const Icon = icons[index]!
+        const active = activeTab === tab.value
+        return <Fragment key={tab.value}>
+          <button type="button" aria-current={active ? 'page' : undefined} onClick={() => choose(tab.value)}>
+            <Icon size={21} strokeWidth={active ? 2.2 : 1.6} aria-hidden="true" /><span>{tab.label}</span>
+          </button>
+          {tab.value === 'items' && <button type="button" onClick={openSolver}>
+            <Calculator size={21} strokeWidth={1.6} aria-hidden="true" /><span>求解器</span>
+          </button>}
+        </Fragment>
+      })}
+    </nav>
     {settings && <dialog className="kimi-settings" ref={dialog} aria-labelledby="kimi-settings-title" onCancel={event => { event.preventDefault(); closeSettings() }} onClick={event => { if (event.target === event.currentTarget) { const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeSettings() } }}>
       <div className="kimi-sheet-heading"><div><p className="km-eyebrow">数据与偏好</p><h2 id="kimi-settings-title">你的基米助手</h2></div><button type="button" className="kimi-icon-button" onClick={closeSettings} aria-label="关闭设置" autoFocus><X size={20} aria-hidden="true" /></button></div>
       <section className="km-settings-section" aria-label="本地数据"><h3>当前数据包</h3><p className="kimi-settings-copy">启动集合核验后才显示正式数据；详情按同一包身份延迟核验。源站推荐与战绩统计分别展示，缺失数据保留空项。</p><dl className="kimi-data-card"><dt>内存快照版本</dt><dd>{ready ? snapshot.identity.version : '无已核内存快照'}</dd><dt>包 SHA-256</dt><dd style={{ overflowWrap: 'anywhere' }}>{ready ? snapshot.identity.bundleSha256 : '—'}</dd><dt>更新时间</dt><dd>{time}</dd><dt>阵容来源</dt><dd>{ready && Object.entries(sources).length ? Object.entries(sources).map(([source, count]) => <span key={source}>{sourceLabel(source)} · {count} 套<br /></span>) : '来源待标注'}</dd><dt>抓取周期</dt><dd>{typeof dataManifest.refreshHours === 'number' ? `每 ${dataManifest.refreshHours} 小时` : '周期待标注'}</dd><dt>运行状态（非资格证明）</dt><dd>{manifest.runtime?.available === false ? /^(?:NO|ELIGIBILITY)_[A-Z0-9_]+$/.test(manifest.runtime.reason || '') ? '资格核验未通过' : manifest.runtime.reason || '资格核验未通过' : manifest.runtime?.available === true ? `原生选择：${manifest.runtime.selected || '未披露'}` : '未提供原生运行状态'}</dd></dl>

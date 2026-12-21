@@ -196,8 +196,10 @@ const documentKey = (state: HandleState, path: string) => JSON.stringify([state.
 export async function getQualifiedSnapshot(): Promise<QualifiedSnapshot> {
   const client = getApiClient(), generation = transportGeneration
   const manifest = await readManifest(client)
-  if (isRecord(manifest) && isRecord(manifest.runtime) && manifest.runtime.available === false)
-    throw new SnapshotReadError('NO_ELIGIBLE_SNAPSHOT', [{ code: 'NO_ELIGIBLE_SNAPSHOT', path: 'manifest/runtime' }], manifest)
+  if (isRecord(manifest) && isRecord(manifest.runtime) && manifest.runtime.available === false) {
+    const code = manifest.runtime.loading === true ? 'SNAPSHOT_LOADING' : 'NO_ELIGIBLE_SNAPSHOT'
+    throw new SnapshotReadError(code, [{ code, path: 'manifest/runtime' }], manifest)
+  }
   const commitment = manifestCommitment(manifest)
   const documents: Record<string, unknown> = Object.create(null)
   const fileFacts: Record<string, FileFact> = Object.create(null)
@@ -235,8 +237,10 @@ export async function getLooseSnapshot(error: unknown): Promise<QualifiedSnapsho
   if (!(error instanceof SnapshotReadError) || error.code !== 'NO_ELIGIBLE_SNAPSHOT') throw error
   const manifest = error.cause
   if (!isRecord(manifest) || !isRecord(manifest.runtime) || manifest.runtime.available !== false
-    || manifest.runtime.display !== 'degraded' || manifest.runtime.reason !== 'NO_ELIGIBLE_SNAPSHOT') throw error
-  const client = getApiClient()
+    || manifest.runtime.display !== 'degraded' || manifest.runtime.reason !== 'NO_ELIGIBLE_SNAPSHOT'
+    || manifest.runtime.loading === true || manifest.set !== 'TFTSet19' || manifest.queue !== 'RANKED_TFT'
+    || typeof manifest.patch !== 'string' || !/^19\.\d+[a-z]?$/.test(manifest.patch)) throw error
+  const client = getApiClient(), generation = transportGeneration
   const documents: Record<string, unknown> = Object.create(null)
   const facts = UI_CORE.map(path => ({ path, expected: declaredFact(manifest, path) }))
   await Promise.all(facts.map(async ({ path, expected }) => {
@@ -244,6 +248,11 @@ export async function getLooseSnapshot(error: unknown): Promise<QualifiedSnapsho
     assertFact(raw, expected, path)
     documents[path] = parseBytes(raw, path)
   }))
+  const current = await readManifest(client)
+  if (generation !== transportGeneration || !isRecord(current) || !isRecord(current.runtime)
+    || current.runtime.available !== false || current.runtime.display !== 'degraded' || current.runtime.loading === true
+    || current.runtime.reason !== 'NO_ELIGIBLE_SNAPSHOT' || manifestCommitment(current) !== manifestCommitment(manifest))
+    throw changed(bindingError('manifest', current))
   const record = manifest
   const bundle = isRecord(record.bundle) ? record.bundle : {}
   const identity = {
