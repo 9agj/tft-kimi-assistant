@@ -21,6 +21,16 @@ async function filesUnder(dir) {
   return nested.flat()
 }
 
+test('guide detail typing guards nullable comp ids and includes its ESM JSON module in the composite project', async () => {
+  const content = await readFile(contentPath, 'utf8')
+  const guideTab = await readFile(guideTabPath, 'utf8')
+  const tsconfig = JSON.parse(await readFile(path.join(root, 'frontend/apps/react/tsconfig.app.json'), 'utf8'))
+  assert.match(content, /const compId = comp\?\.compId/)
+  assert.match(content, /const guideExtra = compId \? readGuideExtraGuide\(guideExtraDocument, compId/)
+  assert.ok(tsconfig.include.includes('src/pages/CompDetailsPage/data/extra/guides-extra.json'))
+  assert.match(guideTab, /sourceUrl: activeGuide\.teamUrl \?\? undefined/)
+})
+
 test('guide-extra is loaded as a lazy bundled module, never renderer-fetched from file://', async () => {
   const content = await readFile(contentPath, 'utf8')
   const guideTab = await readFile(guideTabPath, 'utf8')

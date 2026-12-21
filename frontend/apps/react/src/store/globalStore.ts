@@ -81,15 +81,20 @@ export const useGlobalStore = create<GlobalState>()(persist((set, get) => {
       set({ ...next, snapshotStatus: 'ready', qualification: 'ok', qualificationReason: null, loading: false, error: null, snapshotError: null })
     } catch (error) {
       if (token !== epoch) return
+      if (error && typeof error === 'object' && 'code' in error && error.code === 'SNAPSHOT_LOADING') {
+        set({ loading: true, qualification: 'loading', qualificationReason: 'SNAPSHOT_LOADING', snapshotStatus: 'none', snapshotError: error })
+        return
+      }
       // 资格拒绝不伪装成合格快照；保留本包原件作只读展示，资格态单独暴露。
       try {
-        const loose = await getLooseSnapshot()
+        const loose = await getLooseSnapshot(error)
         if (token !== epoch) return
         const next = buildSeasonData(loose, get().curSeason)
         if (token !== epoch) return
         const qualification = runtimeState(loose, error)
         set({ ...next, snapshotStatus: 'ready', ...qualification, loading: false, error: qualification.qualificationReason, snapshotError: error })
       } catch (looseError) {
+        if (token !== epoch) return
         const qualification = runtimeState(null, error)
         set({ loading: false, snapshotStatus: 'none', ...qualification, error: `${errorMessage(error)} | display: ${errorMessage(looseError)}`, snapshotError: error })
       }

@@ -538,7 +538,14 @@ export async function runOverlayNegativeCases({ browser, baseUrl, root, sourceHa
       const storage = await page.evaluate(keys => Object.fromEntries(keys.map(key => [key, localStorage.getItem(key)])), Object.keys(prefValues))
       assert.deepEqual(storage, prefValues, '原偏好与未匹配收藏字节保持')
       assert.equal(await page.locator('#comp-menu').getAttribute('hidden'), '')
-      assert.deepEqual(await page.locator('#tabs [data-tab]').evaluateAll(nodes => nodes.map(node => node.dataset.tab)), ['board', 'items', 'early', 'late'])
+      const tabs = await page.locator('#tabs [data-tab]').evaluateAll(nodes => nodes.map(el => ({
+        tab: el.dataset.tab, width: el.getBoundingClientRect().width,
+      })))
+      assert.deepEqual(tabs.slice(0, 4).map(row => row.tab), ['board', 'items', 'early', 'late'])
+      assert.equal(tabs.length, 5)
+      assert.equal(tabs[4].tab, 'tools')
+      assert.equal(await page.locator('#tab-tools').isEnabled(), true, '无快照时仍可使用独立工具入口')
+      assert.ok(tabs.every(row => row.width > 0 && Math.abs(row.width - tabs[0].width) < 0.1))
       if (scenario.bridge) assert.deepEqual(await page.evaluate(() => window.__bridgeAcceptance.calls), [], '小窗不能借NONE申请权限/同步/关闭/新桥')
       assert.ok(requests.every(relative => !relative.startsWith('api/comps/')), '启动拒绝不遍历详情')
       assert.deepEqual(pageErrors, [], '原入口无未捕获异常')
@@ -985,4 +992,78 @@ test('t18 overlay：原drawBoard接对象独板/冲突/无位诊断，真实入�
     await page.screenshot({ path: path.join(evidenceRoot, 't18-overlay-unknown-render-only.png'), fullPage: true })
     browserReports.push({ name: 't18 actual drawBoard objects', domain: build.domain, reports, calls, errors, sourceSha256: build.originalSha256, importsReplaced: [], formalReadyProved: false, nativeDeviceProved: false })
   } finally { await context.close() }
+})
+
+test('工具页：NONE 独立挂载、重绘保留、精确超时、外链和释放', { concurrency: false, timeout: 60000 }, async () => {
+  await ensureBrowser()
+  const context = await browser.newContext({ viewport: { width: 352, height: 640 }, serviceWorkers: 'block' })
+  const page = await context.newPage()
+  const url = 'https://hezo17.pages.dev/'
+  const calls = [], errors = []
+  let release
+  const pending = new Promise(resolve => { release = resolve })
+  try {
+    await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
+    await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
+    page.on('pageerror', error => errors.push(error.message))
+    await page.route('**/*', async route => {
+      const target = new URL(route.request().url())
+      if (target.href === url) return // 挂起请求测超时，不向第三方发送数据。
+      if (target.origin !== new URL(baseUrl).origin) { errors.push(target.origin); return route.abort() }
+      if (!target.pathname.startsWith('/api/')) return route.continue()
+      calls.push(target.pathname)
+      await pending
+      return route.fulfill({ json: { runtime: { available: false, reason: 'NO_ELIGIBLE_SNAPSHOT' } } })
+    })
+    await page.goto(new URL('overlay.html', baseUrl).href, { waitUntil: 'domcontentloaded' })
+    const click = selector => page.locator(selector).evaluate(el => el.click())
+    await page.locator('#overlay[data-snapshot-status="loading"]').waitFor()
+    await click('#tab-items')
+    await click('#tab-tools')
+    const frame = page.locator('.tools-frame'), fail = page.locator('.tools-fail')
+    const original = await frame.elementHandle()
+    assert.equal(await frame.getAttribute('src'), url)
+    assert.equal(await frame.getAttribute('sandbox'), 'allow-scripts allow-same-origin allow-forms')
+    assert.equal(await frame.getAttribute('referrerpolicy'), 'no-referrer')
+    await frame.evaluate(el => {
+      globalThis.srcChanges = 0
+      new MutationObserver(rows => { globalThis.srcChanges += rows.length }).observe(el, { attributes: true, attributeFilter: ['src'] })
+    })
+    release()
+    await page.locator('#overlay[data-snapshot-status="none"]').waitFor()
+    const scale = () => frame.evaluate(el => el.style.transform)
+    const before = await scale()
+    await click('[aria-label="放大工具箱"]')
+    assert.notEqual(await scale(), before)
+    await click('[aria-label="重置工具箱缩放至100%"]')
+    assert.equal(await scale(), before)
+    assert.ok(await original.evaluate(el => el === document.querySelector('.tools-frame')))
+    for (const attempt of [0, 1]) {
+      if (attempt) await click('.tools-fail .retry-button')
+      await page.clock.runFor(7999)
+      assert.equal(await fail.isVisible(), false)
+      await page.clock.runFor(1)
+      assert.equal(await fail.isVisible(), true)
+      assert.equal(await page.evaluate(() => globalThis.srcChanges), attempt)
+    }
+    await page.evaluate(() => {
+      globalThis.opened = []
+      globalThis.open = (...args) => globalThis.opened.push(args)
+    })
+    const open = page.getByRole('button', { name: '用浏览器打开' })
+    await open.evaluate(el => el.click())
+    await page.evaluate(() => { window.Kimi = { openExternal: value => globalThis.opened.push(value) } })
+    await open.evaluate(el => el.click())
+    assert.deepEqual(await page.evaluate(() => globalThis.opened), [[url, '_blank', 'noopener,noreferrer'], url])
+    await click('.tools-fail .retry-button')
+    await frame.dispatchEvent('error')
+    assert.equal(await fail.isVisible(), true)
+    await page.clock.runFor(9000)
+    assert.equal(await page.evaluate(() => globalThis.srcChanges), 2)
+    await click('[aria-label="关闭工具箱，返回原悬浮窗"]')
+    assert.equal(await frame.count(), 0)
+    assert.equal(await page.locator('#tab-items').getAttribute('aria-selected'), 'true')
+    assert.deepEqual(calls, ['/api/manifest.json'])
+    assert.deepEqual(errors, [])
+  } finally { release(); await context.close() }
 })

@@ -1,0 +1,174 @@
+import { transformComps } from './model.mjs'
+import { extractLookupMetadata, extractPage, OPGG_STATS_API } from './opgg.mjs'
+import { OPGG_URLS, transformDesktopStats } from './opgg-model.mjs'
+
+const META = 'https://api-hc.metatft.com/tft-comps-api/'
+const PLANNER = 'https://op.gg/zh-cn/tft/tools/team-builder'
+const GUIDES = 'https://www.datatft.com/sitemap.xml'
+const PICKS = OPGG_URLS.recommended
+const patch19 = value => /^19\.\d+[a-z]?$/.test(value)
+
+// 同一个攻略 ID 的语言版本共享地址；站点地图的 lastmod 不等于战绩时间。
+export function dataTftGuides(xml) {
+  const guides = new Map()
+  for (const [, id, slug] of xml.matchAll(/<loc>https:\/\/www\.datatft\.com\/comps\/tier\/([1-9]\d{0,9})-([^<>?#/]{1,180})<\/loc>/g)) {
+    if (guides.has(id)) continue
+    let title
+    try { title = decodeURIComponent(slug).replaceAll('-', ' ').trim() } catch { continue }
+    if (!title || /[\\/<>]/.test(title)) continue
+    guides.set(id, { id: `datatft_${id}`, title, units: [], url: `https://www.datatft.com/comps/tier/${id}-${encodeURIComponent(slug)}?season=19` })
+  }
+  return [...guides.values()]
+}
+
+function planner(html) {
+  const { blocks, document } = extractLookupMetadata(html)
+  const variants = blocks.map(block => block.pointer.split('/').slice(1).reduce((o,k) => o[k], document))
+    .filter(row => row.season === 19 && row.locale === 'zh-cn' && row.status === 'ready' && !row.revival && patch19(row.version))
+  if (variants.length !== 1) throw new Error('OP.GG 正式赛季词条不明确')
+  const { version, champions: units, traits, items } = variants[0]
+  return { version, units, traits, items, _metadata: { set: 'TFTSet19' } }
+}
+
+function rows(comps, lookup) {
+  const names = new Map([...lookup.units, ...lookup.traits, ...lookup.items].map(x => [x.apiName, x.name]))
+  const heroes = new Map(lookup.units.map(x => [x.apiName, x]))
+  return comps.map(c => {
+    const units = c.units.map(key => ({ name: heroes.get(key)?.name ?? key, image: heroes.get(key)?.tileImageUrl }))
+    const title = c.name.map(part => names.get(part.name) || (part.type === 'source' ? part.name : '')).filter(Boolean).join(' ')
+    const builds = new Map()
+    for (const b of c.builds) {
+      const gear = b.buildName?.map(key => names.get(key)).filter(Boolean)
+      if (gear?.length && !builds.has(b.unit)) builds.set(b.unit, `${names.get(b.unit) ?? b.unit}：${gear.join('、')}`)
+    }
+    const { avg, firstRate, top4Rate, pickRate, count } = c
+    return { id: c.compId, title: title || units.slice(0,3).map(u=>u.name).join(' · '), units,
+      builds: [...builds.values()], tier: c.sourceTier, url: c.sourceUrl || 'https://www.metatft.com/comps',
+      stats: { avg, firstRate, top4Rate, count, pickRate: c.sourceMeta?.rateDenominatorVerified === false ? undefined : pickRate } }
+  })
+}
+
+// 词条服务中断时仅保留源站自身的英雄标识，不据此生成中文名或正式资格。
+function nativeIds(keys) {
+  const units = [...new Set(keys)].filter(k => typeof k === 'string' && /^[a-z0-9_]{1,100}$/i.test(k))
+    .map(apiName => ({ apiName, name: apiName }))
+  return { _metadata: { set: 'TFTSet19' }, units, traits: [], items: [] }
+}
+
+const metaPatch = stats => `${stats.resolved_patch?.patch}${stats.resolved_patch?.b_patch_version || ''}`
+export function metaRows(pool, stats, lookup) {
+  const patch = metaPatch(stats)
+  if (!patch19(patch) || (lookup && patch !== lookup.version) || pool.cluster_id !== stats.cluster_id) throw new Error('MetaTFT 版本不一致')
+  const names = lookup ?? nativeIds(Object.values(pool.results.data.cluster_details).flatMap(row => row.units_string.split(',').map(k => k.trim())))
+  return rows(transformComps(pool, stats, names), names)
+}
+
+const DATATFT = 'https://www.datatft.com/comps?season=19'
+
+export function dataTftRankings({ heading, cards }) {
+  const patch = heading.match(/版本[：:]\s*(19\.\d+[a-z]?)\s/)?.[1]
+  if (!patch || !heading.includes('最近五天') || !heading.includes('钻石及以上') || /PBE/i.test(heading)) throw new Error('DataTFT 版本或样本口径不符')
+  const entries = cards.flatMap(({ title, tier, units, metrics }) => {
+    const percent = text => /^\d+(\.\d+)?%$/.test(text) ? Number(text.slice(0,-1)) : NaN
+    const avg = Number(metrics['平均排名']), firstRate = percent(metrics['登顶率']), top4Rate = percent(metrics['前四率'])
+    if (!title || !units.length || units.some(unit => !unit.name) || !(avg >= 1 && avg <= 8 && firstRate >= 0 && firstRate <= top4Rate && top4Rate <= 100)) return []
+    return [{ id: `datatft:${title}:${units.map(u => u.name).join(',')}`, title, tier, url: DATATFT, units, stats: { avg, firstRate, top4Rate } }]
+  })
+  if (!entries.length) throw new Error('DataTFT 榜单为空')
+  return { source: 'datatft', patch, scope: '钻石及以上 · 近 5 天', entries }
+}
+
+// 只读取公开页面呈现的字段，不访问受限接口。没有浏览器时独立保留攻略目录。
+async function readDataTft() {
+  const { createRequire } = await import('node:module')
+  const { chromium } = createRequire(new URL('../tools/package.json', import.meta.url))('playwright')
+  const browser = await chromium.launch({ channel: 'chrome', chromiumSandbox: true, timeout: 3000 })
+  try {
+    const page = await browser.newPage({ locale: 'zh-CN', acceptDownloads: false })
+    await page.goto(DATATFT, { waitUntil: 'domcontentloaded', timeout: 4000 })
+    const failed = page.getByText('阵容加载失败，重试', { exact: true })
+    await page.locator('.comp-wrapper .hero-name').or(failed).first().waitFor({ timeout: 3500 })
+    if (await failed.isVisible()) throw new Error('DataTFT 公开榜单加载失败')
+    if (new URL(page.url()).origin !== new URL(DATATFT).origin) throw new Error('DataTFT 来源已更改')
+    return dataTftRankings(await page.locator('.comp-view').evaluate(view => ({
+      heading: view.innerText.slice(0, 90),
+      cards: Array.from(view.querySelectorAll('.comp-wrapper'), card => ({
+        title: card.querySelector('.comp-title')?.textContent.trim(), tier: card.querySelector('.comp-tier-badge')?.textContent.trim(),
+        units: Array.from(card.querySelectorAll('.hero-item-wrapper .hero-name'), node => ({
+          name: node.textContent.trim(), image: node.closest('.hero-item-wrapper').querySelector('img.hero-img')?.src,
+        })),
+        metrics: Object.fromEntries(Array.from(card.querySelectorAll('.statictics-item'), item => [
+          item.querySelector('.statictics-item-label')?.textContent.trim(), item.querySelector('.statictics-item-num')?.textContent.trim(),
+        ])),
+      })),
+    })))
+  } finally { await browser.close() }
+}
+
+function groupLoaders(fetchImpl, rankings) {
+  async function read(url) {
+    const response = await fetchImpl(url, { redirect: 'error', signal: AbortSignal.timeout(9000) })
+    if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}`)
+    let size = 0
+    const parts = []
+    for await (const chunk of response.body) {
+      size += chunk.length
+      if (size > 8 * 1024 * 1024) throw new Error('来源响应过大')
+      parts.push(chunk)
+    }
+    return Buffer.concat(parts).toString('utf8')
+  }
+  let lookup
+  const namesForBatch = () => lookup ??= read(PLANNER).then(planner).catch(() => null)
+  return [
+    () => Promise.all([read(META + 'comps_data?queue=1100'), read(META + 'comps_stats?queue=1100&patch=current&days=1&permit_filter_adjustment=true'), namesForBatch()])
+      .then(([pool, stat, lk]) => {
+        const stats = JSON.parse(stat), patch = metaPatch(stats)
+        return { source: 'metatft', patch, scope: '排位 · 近 1 天', updated: new Date(stats.updated).toISOString(), entries: metaRows(JSON.parse(pool), stats, lk?.version === patch ? lk : null) }
+      }),
+    () => Promise.all([read(OPGG_STATS_API), namesForBatch()]).then(([body, lk]) => {
+      const decks = JSON.parse(body)
+      const gen = decks.metadata.generation
+      if (!['lobby-tiers', 'ranked-all'].includes(gen.population?.scope)) throw new Error('OP.GG 统计范围不明确')
+      const names = gen.patch === lk?.version ? lk : nativeIds(decks.data.flatMap(row => row.units.map(u => u.key)))
+      const result = transformDesktopStats(decks, names, new Date().toISOString())
+      return { source: 'opgg', patch: gen.patch, scope: `阵容标签 · ${gen.population.scope} · 72 小时`, updated: result.sourceUpdatedAt, entries: rows(result.comps, names) }
+    }),
+    rankings,
+    () => read(GUIDES).then(xml => ({ source: 'datatft', scope: '一图流攻略目录', entries: dataTftGuides(xml) })),
+    () => read(PICKS).then(html => {
+      const { data } = extractPage(html, 'recommended')
+      if (data.locale !== 'zh-cn' || !patch19(data.patch) || !data.revision?.startsWith(`${data.patch}-`)) throw new Error('推荐榜版本不明')
+      const entries = data.comps.filter(c => Number.isSafeInteger(c.id) && c.id > 0 && typeof c.title === 'string').map(c => ({
+        id: `opgg_19_recommended_${c.id}`, title: c.title, tier: c.tierLabel, url: `${PICKS}?deckId=${c.id}`,
+        units: c.thumbnailChampion?.name ? [{ name: c.thumbnailChampion.name, image: c.thumbnailChampion.imageUrl }] : [],
+      }))
+      return { source: 'opgg', patch: data.patch, scope: '站点推荐 · 封面英雄', entries }
+    }),
+  ]
+}
+
+// 仅缓存公开参考；统计、攻略分别到期，不让成功组掩盖失败组的重试。
+export function publicLineups(fetchImpl = fetch, now = Date.now, rankings = readDataTft) {
+  const cache = []
+  let pending
+  async function refresh() {
+    const groups = await Promise.all(groupLoaders(fetchImpl, rankings).map(async (load, index) => {
+      const hit = cache[index]
+      if (hit && now() < hit.expiresAt) return hit.group
+      try {
+        const result = await load()
+        if (!Array.isArray(result.entries) || !result.entries.length || result.entries.length > 200) throw new Error('公开阵容数量异常')
+        const time = now()
+        const group = { ...result, fetchedAt: new Date(time).toISOString() }
+        cache[index] = { group, expiresAt: time + 15 * 60000 }
+        return group
+      } catch {
+        cache[index] = { group: null, expiresAt: now() + 60000 }
+        return null
+      }
+    }))
+    return groups.filter(Boolean)
+  }
+  return () => pending ??= refresh().finally(() => { pending = undefined })
+}

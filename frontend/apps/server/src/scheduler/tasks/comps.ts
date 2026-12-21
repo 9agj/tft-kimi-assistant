@@ -29,6 +29,9 @@ export function createCompsTask(): ScheduledTask {
       for (const q of getQueueEnums()) {
         const start = Date.now()
         const comps = await getAllCompsData({ queue: q })
+        const clusterId = comps[0]?.clusterId
+        if (clusterId === undefined || !Number.isSafeInteger(clusterId) || clusterId <= 0 || comps.some(comp => comp.clusterId !== clusterId))
+          throw new Error(`MetaTFT 阵容集群缺失或不一致：queue=${q}`)
         await db.comps.upsertManyByQueue(comps, q)
         logger.info(`comps upserted: ${comps.length} queue=${q}`)
 
@@ -40,7 +43,7 @@ export function createCompsTask(): ScheduledTask {
           const compId = generateCompId(comp, q)
           return limit(async () => {
             try {
-              const details = await getCompDetails({ queue: q, clusterId: comp.clusterId, compId: String(comp.id), compUnits: comp.units || [] })
+              const details = await getCompDetails({ queue: q, clusterId, compId: String(comp.id), compUnits: comp.units || [] })
               await db.compDetails.upsert(compId, details, q)
               completed++
               if (completed % Math.max(1, Math.floor(total / 10)) === 0 || completed === total) {

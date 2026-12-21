@@ -5,6 +5,45 @@ import icon from '../../resources/icons/png/1024x1024.png?asset'
 import { isDev } from './constants'
 import { windowService } from './services/windowService'
 
+const SOLVER_URL = 'https://hezo17.pages.dev/#solver'
+let solverWindow: BrowserWindow | null = null
+
+function openSolver(parent: BrowserWindow) {
+  if (solverWindow && !solverWindow.isDestroyed()) {
+    if (solverWindow.isMinimized()) solverWindow.restore()
+    solverWindow.focus()
+    return
+  }
+  const child = new BrowserWindow({
+    parent,
+    width: 1280,
+    height: 800,
+    autoHideMenuBar: true,
+    title: '求解器',
+    webPreferences: {
+      partition: 'kimi-solver',
+      sandbox: true,
+      contextIsolation: true,
+      nodeIntegration: false,
+    },
+  })
+  solverWindow = child
+  child.once('closed', () => { solverWindow = null })
+  const contents = child.webContents
+  contents.session.setPermissionRequestHandler((_contents, _permission, callback) => callback(false))
+  contents.session.setPermissionCheckHandler(() => false)
+  contents.setWindowOpenHandler(() => ({ action: 'deny' }))
+  const origin = new URL(SOLVER_URL).origin
+  const restrictNavigation = (event: Electron.Event & { url: string }) => {
+    if (URL.parse(event.url)?.origin !== origin) event.preventDefault()
+  }
+  contents.on('will-navigate', restrictNavigation)
+  contents.on('will-redirect', restrictNavigation)
+  void child.loadURL(SOLVER_URL).catch(() => {
+    if (!child.isDestroyed()) child.setTitle('求解器加载失败，请检查网络后重试')
+  })
+}
+
 let mainWindow: BrowserWindow | null = null
 let isQuitting = false
 let onReadyCallback: (() => void) | null = null
@@ -91,7 +130,8 @@ export function createWindow(): void {
   })
 
   mainWindow?.webContents.setWindowOpenHandler((details) => {
-    shell.openExternal(details.url)
+    if (details.url === SOLVER_URL && mainWindow) openSolver(mainWindow)
+    else shell.openExternal(details.url)
     return { action: 'deny' }
   })
 

@@ -65,19 +65,24 @@ function loadSeason(dtDir, season) {
 }
 
 /** 从攻略里取出要展示的字段，保持与 datatft.json 的既有结构一致 */
-function toGuide(strat) {
+function toGuide(strat, team = null) {
   if (!strat) return null
+  const id = team?.id == null ? '' : encodeURIComponent(String(team.id))
+  const title = team?.title ? `-${encodeURIComponent(String(team.title))}` : ''
+  const sourceUrl = strat.teamUrl || strat.sourceUrl || (id ? `https://www.datatft.com/comps/tier/${id}${title}?season=19` : null)
   return {
     core: strat.core || '',
     open: strat.open || '',
-    early: strat.earlyDesc || '',
-    mid: strat.midDesc || '',
-    final: strat.finalDesc || '',
+    early: strat.earlyDesc || strat.early || '',
+    mid: strat.midDesc || strat.mid || '',
+    final: strat.finalDesc || strat.final || '',
     tips: strat.tips || '',
     conditions: strat.conditions || '',
-    equips: strat.equips || [],
-    updateTime: strat.updateTime || null,
-    teamUrl: strat.teamUrl || null,
+    equips: strat.equips || strat.loadouts || [],
+    augments: strat.augments || [],
+    updateTime: strat.updateTime || strat.updatedAt || null,
+    sourceUrl,
+    teamUrl: sourceUrl,
   }
 }
 
@@ -252,7 +257,7 @@ export function applyDatatft({ comps, details, lk, root }) {
 
   for (const { team, strategy } of rows) {
     const set = (team.heros || []).map(h => key(h.key))
-    const guide = toGuide(strategy)
+    const guide = toGuide(strategy, team)
 
     // 找最相似的 MetaTFT 阵容
     let best = null

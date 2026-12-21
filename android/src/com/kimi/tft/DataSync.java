@@ -71,7 +71,7 @@ public final class DataSync {
     private volatile SnapshotSelection.Selection selection;
     private volatile Json bundledManifest;
     private volatile boolean loading = true;
-    private final java.util.List<Runnable> readyListeners = new java.util.concurrent.CopyOnWriteArrayList<Runnable>();
+    private final List<Runnable> readyListeners = new ArrayList<>();
     private boolean syncing;
 
     public DataSync(Context context) {
@@ -85,10 +85,10 @@ public final class DataSync {
         provisional.add(new SnapshotSelection.Candidate(SnapshotSelection.Origin.BUNDLED, null, "SNAPSHOT_LOADING"));
         provisional.add(new SnapshotSelection.Candidate(SnapshotSelection.Origin.CACHED, null, "SNAPSHOT_LOADING"));
         this.selection = SnapshotSelection.Selection.none(provisional);
-        // 资格门由 CLI 侧（verify / gate）负责；App 内不再自算——13MB 资产在 256MB 堆上重算会
-        // 触发 GC 抖动并让所有业务文档长时间 503。这里直接进入「可展示但未授权」态：
-        // status 如实给 available=false / NO_ELIGIBLE_SNAPSHOT，业务文档按本包申报 SHA 直读。
-        this.loading = false;
+        // 资格计算在 worker 上执行；完成后启动时恢复缓存或选取 APK 内合格快照。
+        worker.execute(new Runnable() {
+            @Override public void run() { publish(computeSelection()); }
+        });
     }
 
     /** 廉价：只读并解析 APK 内 manifest（不核资格、不读 meta）。 */
@@ -106,8 +106,10 @@ public final class DataSync {
 
     /** 在 worker 线程复算资格并选包；任何结束（含异常）都返回一个可发布的选择，不把异常抛给 UI。 */
     private SnapshotSelection.Selection computeSelection() {
-        String expected = prefs.getString("data-version", null);
         try {
+            String expected = null;
+            try { expected = prefs.getString("data-version", null); }
+            catch (ClassCastException e) { Log.w(TAG, "invalid cached snapshot pointer type"); }
             Loaded bundled = loadBundled();
             SnapshotSelection.CacheFacts cache = null;
             File cachedDir = expected == null ? null : new File(datasets, expected);
@@ -137,10 +139,15 @@ public final class DataSync {
 
     /** 原子发布同一个完整选择，再解锁加载态；订阅者异常不影响其它订阅者。 */
     private void publish(SnapshotSelection.Selection chosen) {
-        this.selection = chosen;
+        java.util.List<Runnable> listeners;
+        synchronized (readyListeners) {
+            this.selection = chosen;
+            this.loading = false;
+            listeners = new java.util.ArrayList<Runnable>(readyListeners);
+            readyListeners.clear();
+        }
         if (!chosen.usable()) Log.w(TAG, "no eligible S19 snapshot: " + SnapshotEligibility.canonical(chosen.runtime()));
-        this.loading = false;
-        for (Runnable listener : readyListeners) {
+        for (Runnable listener : listeners) {
             try { listener.run(); } catch (Throwable ignored) { }
         }
     }
@@ -148,8 +155,10 @@ public final class DataSync {
     /** 首次资格计算完成的回调；在 worker 线程触发，调用方自行切主线程。 */
     public void whenReady(Runnable listener) {
         if (listener == null) return;
-        if (!loading) { listener.run(); return; }
-        readyListeners.add(listener);
+        synchronized (readyListeners) {
+            if (loading) { readyListeners.add(listener); return; }
+        }
+        listener.run();
     }
 
     public boolean loading() { return loading; }
@@ -227,8 +236,7 @@ public final class DataSync {
             Json base = current == null ? null : current.runtime();
             if (base != null && base.isObj()) runtime.putAll(base.obj);
             runtime.put("loading", Json.of(false));
-            // App 侧不自算资格，故可用性恒为「未授权」；但业务文档按本包申报 SHA 可读，
-            // 这一并态显式标成 display=degraded，避免「available:false 却回 200」的语义矛盾。
+            // 没有合格选择时仅允许同包校验后的只读内容，不将其标成正式快照。
             boolean eligible = current != null && current.available();
             runtime.put("display", Json.of(eligible ? "verified" : "degraded"));
         }
@@ -253,7 +261,7 @@ public final class DataSync {
             if (!current.compIds.contains(compId)) return "该阵容不在当前合格快照中";
             return null;
         }
-        // 降级展示态（App 侧不自算资格，见构造器）：只放行本包 manifest 申报、且 comps.json 里
+        // 降级展示态只放行本包 manifest 申报、且 comps.json 里
         // 真实存在的阵容；未申报或不在包内的 ID 仍一律拒绝，不跨包补洞。
         if (!bundledCompIds().contains(compId)) return "该阵容不在当前快照中";
         return null;

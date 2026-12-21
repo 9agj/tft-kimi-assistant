@@ -191,7 +191,7 @@ export default function GuideTab({ guide, compGuide, guideExtra, guideExtraUnava
     sourceUrl: activeExtra.provenance?.sourceUrl,
     sourceUpdatedAt: activeExtra.provenance?.sourceFetchedAt ?? null,
   } : activeGuide ? {
-    source: 'datatft', sourceUrl: activeGuide.teamUrl, sourceUpdatedAt: activeGuide.updateTime ?? null,
+    source: 'datatft', sourceUrl: activeGuide.teamUrl ?? undefined, sourceUpdatedAt: activeGuide.updateTime ?? null,
   } : (selectedLegacyGuide || selectedOpgg) ? { ...(selectedLegacyGuide ? sourceData : opggSourceData ?? { source: 'opgg' }), source } : sourceData
   const title = activeGuide?.title || (selectedLegacyGuide && !isDatatftGuide(selectedLegacyGuide) ? selectedLegacyGuide.title : undefined) || activeExtra?.title || selectedOpgg?.title || '阵容攻略'
   const hasGuide = selectedGuideSections.length === GUIDE_HEADINGS.length

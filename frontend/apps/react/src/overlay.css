@@ -150,6 +150,9 @@ button { border: 1px solid transparent; background: transparent; }
   .units { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
   .kimi-item-icon { width: 36px; height: 36px; }
 }
+@media (orientation: landscape) and (max-height: 430px) {
+  .board-row { max-width: clamp(210px, calc((100dvh - 224px) * 1.6), 312px); }
+}
 @media (prefers-reduced-motion: reduce) { .picker-arrow { transition: none; } }
 
 /* UI-R5: 星装独占头像底部行，头像仅显示同一实例的脸图。 */

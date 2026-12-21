@@ -196,8 +196,10 @@ const documentKey = (state: HandleState, path: string) => JSON.stringify([state.
 export async function getQualifiedSnapshot(): Promise<QualifiedSnapshot> {
   const client = getApiClient(), generation = transportGeneration
   const manifest = await readManifest(client)
-  if (isRecord(manifest) && isRecord(manifest.runtime) && manifest.runtime.available === false)
-    throw new SnapshotReadError('NO_ELIGIBLE_SNAPSHOT', [{ code: 'NO_ELIGIBLE_SNAPSHOT', path: 'manifest/runtime' }], manifest)
+  if (isRecord(manifest) && isRecord(manifest.runtime) && manifest.runtime.available === false) {
+    const code = manifest.runtime.loading === true ? 'SNAPSHOT_LOADING' : 'NO_ELIGIBLE_SNAPSHOT'
+    throw new SnapshotReadError(code, [{ code, path: 'manifest/runtime' }], manifest)
+  }
   const commitment = manifestCommitment(manifest)
   const documents: Record<string, unknown> = Object.create(null)
   const fileFacts: Record<string, FileFact> = Object.create(null)
@@ -230,20 +232,28 @@ export async function getQualifiedSnapshot(): Promise<QualifiedSnapshot> {
   return handle
 }
 
-/**
- * 宽松读取：不跑资格门，直接返回 CORE8 原文档。
- * 仅当资格门拒绝（数据来源证据不完整）时由 store 兜底使用，
- * 目的是让 App 在自有数据上仍可用；门结果以 snapshotError 暴露给 UI 诊断条。
- */
-export async function getLooseSnapshot(): Promise<QualifiedSnapshot> {
-  const client = getApiClient()
-  const manifest = await readManifest(client)
+/** 仅允许原生端显式标记的只读降级；沿用本次拒绝的清单，不重新选包。 */
+export async function getLooseSnapshot(error: unknown): Promise<QualifiedSnapshot> {
+  if (!(error instanceof SnapshotReadError) || error.code !== 'NO_ELIGIBLE_SNAPSHOT') throw error
+  const manifest = error.cause
+  if (!isRecord(manifest) || !isRecord(manifest.runtime) || manifest.runtime.available !== false
+    || manifest.runtime.display !== 'degraded' || manifest.runtime.reason !== 'NO_ELIGIBLE_SNAPSHOT'
+    || manifest.runtime.loading === true || manifest.set !== 'TFTSet19' || manifest.queue !== 'RANKED_TFT'
+    || typeof manifest.patch !== 'string' || !/^19\.\d+[a-z]?$/.test(manifest.patch)) throw error
+  const client = getApiClient(), generation = transportGeneration
   const documents: Record<string, unknown> = Object.create(null)
-  await Promise.all(UI_CORE.map(async (path) => {
+  const facts = UI_CORE.map(path => ({ path, expected: declaredFact(manifest, path) }))
+  await Promise.all(facts.map(async ({ path, expected }) => {
     const raw = await readBytes(client, path)
+    assertFact(raw, expected, path)
     documents[path] = parseBytes(raw, path)
   }))
-  const record = isRecord(manifest) ? manifest : {}
+  const current = await readManifest(client)
+  if (generation !== transportGeneration || !isRecord(current) || !isRecord(current.runtime)
+    || current.runtime.available !== false || current.runtime.display !== 'degraded' || current.runtime.loading === true
+    || current.runtime.reason !== 'NO_ELIGIBLE_SNAPSHOT' || manifestCommitment(current) !== manifestCommitment(manifest))
+    throw changed(bindingError('manifest', current))
+  const record = manifest
   const bundle = isRecord(record.bundle) ? record.bundle : {}
   const identity = {
     version: typeof record.version === 'string' ? record.version : 'loose',
@@ -273,8 +283,6 @@ export async function getLooseSnapshot(): Promise<QualifiedSnapshot> {
 
 /** 每个返回（含 CORE/懒读缓存）前后都核当前承诺；路径不声明就不发业务请求。 */
 export async function readQualifiedDocument(handle: QualifiedSnapshot, path: string): Promise<unknown | null> {
-  // 展开、JSON 或手造对象均不是本模块签发的 handle；返回空交给详情/加载态处理。
-  if (!handleStates.has(handle)) return null
   const state = stateFor(handle)
   if (state.loose) {
     const looseSnapshot = handle as { documents?: Record<string, unknown>, manifest?: unknown }

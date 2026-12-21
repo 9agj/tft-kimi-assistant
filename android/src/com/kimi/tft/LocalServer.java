@@ -49,7 +49,22 @@ public final class LocalServer {
             if (p.equals("/")) p = "/index.html";
             byte[] bytes;
             String resolved = p;
-            if (p.startsWith("/api/")) {
+            if (p.equals("/public-lineups.json")) {
+                // 只转发固定的公开参考，绝不写入当前快照目录或向网页开放任意地址。
+                HttpURLConnection remote = (HttpURLConnection) new URL(DataSync.CLOUD + "public-lineups.json").openConnection();
+                try {
+                    remote.setInstanceFollowRedirects(false);
+                    remote.setConnectTimeout(4000);
+                    remote.setReadTimeout(12000);
+                    if (remote.getResponseCode() != 200) { reply(client, 503, "application/json", new byte[0], false); return; }
+                    try (InputStream input = remote.getInputStream()) {
+                        bytes = DataSync.bytes(input, 1024 * 1024);
+                    }
+                } catch (IOException error) {
+                    reply(client, 503, "application/json", new byte[0], false);
+                    return;
+                } finally { remote.disconnect(); }
+            } else if (p.startsWith("/api/")) {
                 String name = p.substring(5);
                 if (name.equals("manifest.json")) bytes = data.status().getBytes("UTF-8");
                 else if (data.loading()) {

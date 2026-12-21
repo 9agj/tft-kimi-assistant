@@ -21,15 +21,24 @@ const classes = join(work, 'classes')
 // stub 不改变被测逻辑；CloudConfig.java 当前缺失属既有缺口（t35 同样以 stub 编译）。
 const stubs = {
   'android/content/Context.java': 'package android.content;\nimport java.io.File;\npublic class Context {\n'
+    + ' private final File root, files; private final SharedPreferences prefs = new SharedPreferences.Memory();\n'
+    + ' public Context(File root, File files) { this.root=root; this.files=files; }\n'
     + ' public static final int MODE_PRIVATE = 0;\n public Context getApplicationContext() { return this; }\n'
-    + ' public SharedPreferences getSharedPreferences(String name, int mode) { return null; }\n'
-    + ' public File getFilesDir() { return new File("."); }\n'
-    + ' public android.content.res.AssetManager getAssets() { throw new UnsupportedOperationException(); }\n}\n',
-  'android/content/SharedPreferences.java': 'package android.content;\npublic interface SharedPreferences {\n'
-    + ' String getString(String key, String def);\n long getLong(String key, long def);\n Editor edit();\n'
+    + ' public SharedPreferences getSharedPreferences(String name, int mode) { return prefs; }\n'
+    + ' public File getFilesDir() { return files; }\n'
+    + ' public android.content.res.AssetManager getAssets() { return new android.content.res.AssetManager(root); }\n}\n',
+  'android/content/SharedPreferences.java': 'package android.content;\nimport java.util.Map; import java.util.HashMap;\npublic interface SharedPreferences {\n'
+    + ' String getString(String key, String def);\n long getLong(String key, long def); Editor edit();\n'
+    + ' final class Memory implements SharedPreferences { private final Map<String,Object> values=new HashMap<String,Object>();\n'
+    + ' public String getString(String k,String d){Object v=values.get(k);return v==null?d:(String)v;}\n'
+    + ' public long getLong(String k,long d){Object v=values.get(k);return v instanceof Long?((Long)v).longValue():d;}\n'
+    + ' public Editor edit(){return new Edit(values);} private static final class Edit implements Editor { private final Map<String,Object> m; Edit(Map<String,Object> m){this.m=m;}\n'
+    + ' public Editor putString(String k,String v){m.put(k,v);return this;} public Editor putLong(String k,long v){m.put(k,Long.valueOf(v));return this;} public boolean commit(){return true;} } }\n'
     + ' interface Editor { Editor putString(String k, String v); Editor putLong(String k, long v); boolean commit(); }\n}\n',
-  'android/content/res/AssetManager.java': 'package android.content.res;\nimport java.io.IOException;\nimport java.io.InputStream;\n'
-    + 'public class AssetManager { public InputStream open(String path) throws IOException { throw new IOException("stub"); } }\n',
+  'android/content/res/AssetManager.java': 'package android.content.res;\nimport java.io.File; import java.io.FileInputStream; import java.io.IOException; import java.io.InputStream; import java.util.concurrent.CountDownLatch; import java.util.concurrent.TimeUnit;\n'
+    + 'public class AssetManager { private static final CountDownLatch metaStarted=new CountDownLatch(1), continueMeta=new CountDownLatch(1); private final File root; public AssetManager(File root){this.root=root;}\n'
+    + ' public static boolean awaitMetaOpen(long seconds) throws InterruptedException { return metaStarted.await(seconds,TimeUnit.SECONDS); } public static void releaseMeta(){continueMeta.countDown();}\n'
+    + ' public InputStream open(String path) throws IOException { if("api/meta.json".equals(path)) { metaStarted.countDown(); try { continueMeta.await(); } catch(InterruptedException e) { Thread.currentThread().interrupt(); throw new IOException(e); } } return new FileInputStream(new File(root,path)); } }\n',
   'android/util/Log.java': 'package android.util;\npublic final class Log {\n'
     + ' public static int w(String t, String m) { return 0; }\n public static int w(String t, String m, Throwable e) { return 0; }\n'
     + ' public static int e(String t, String m) { return 0; }\n public static int e(String t, String m, Throwable e) { return 0; }\n'
@@ -372,6 +381,24 @@ const selectionScenarios = [
   { name: 'dir-version-mismatch-rejected', bundled: null, cached: { set: 'TFTSet19', version: 'v2', dirName: 'v9', eligible: true }, expectedVersion: 'v9', expect: { origin: 'none', version: null, selected: null, cacheCode: 'INVALID_IDENTITY' } },
   { name: 'non19-bundled-none', bundled: { set: 'TFTSet18', version: 'v1', eligible: true }, cached: null, expectedVersion: null, expect: { origin: 'none', version: null, selected: null, code: 'INVALID_IDENTITY' } },
 ]
+for (const [mode, label] of [['runtime-startup', '无缓存'], ['runtime-invalid-pointer', '缓存指针类型异常']]) {
+  test(`Android ${label}：启动异步资格完成后发布真实降级状态并通知订阅者`, () => checkStartup(mode))
+}
+function checkStartup(mode) {
+  assert.equal(compiled.status, 0, compiled.stderr)
+  const run = spawnSync(java, ['-cp', classes, 'com.kimi.tft.SnapshotEligibilityProbe', mode,
+    fileURLToPath(new URL('../android/assets', import.meta.url))], { encoding: 'utf8', timeout: 90000 })
+  assert.equal(run.status, 0, run.stderr)
+  const actual = JSON.parse(run.stdout)
+  assert.equal(actual.loadingDuringQualification, true)
+  assert.equal(actual.loadingAfterQualification, false)
+  assert.equal(actual.runtime.available, false)
+  assert.equal(actual.runtime.reason, 'NO_ELIGIBLE_SNAPSHOT')
+  assert.equal(actual.runtime.display, 'degraded')
+  assert.ok(actual.runtime.candidates.some(candidate => candidate.origin === 'bundled' && candidate.code !== 'ELIGIBLE'))
+  assert.ok(actual.runtime.candidates.some(candidate => candidate.origin === 'cache' && candidate.code === 'NO_CACHE'))
+}
+
 test('选择状态机：资格优先、同版 cache、较新胜、较新非法不参加、NONE 候选可读', () => {
   const file = join(work, 'selection.json')
   writeFileSync(file, JSON.stringify(selectionScenarios.map(s => ({

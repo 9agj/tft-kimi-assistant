@@ -76,6 +76,7 @@ function hasSnapshotIssues(error: unknown): boolean {
   return !!error && typeof error === 'object' && 'issues' in error && Array.isArray(error.issues)
 }
 function identityText(handle: QualifiedSnapshot) {
+  if (degraded) return `只读展示 · 未通过资格核对 · ${handle.identity.version}`
   return `已核启动内容 ${handle.identity.version} · 包 SHA-256 ${handle.identity.bundleSha256}（详情逐项核验）`
 }
 function publishIdentity() {
@@ -797,7 +798,8 @@ function render() {
     content.append(statePanel('正在核验本机数据…', snapshot ? `候选未发布；仍保留 ${identityText(snapshot)}。` : '尚无已核快照；不会按旧赛季偏好填充正式数据。'))
     return
   }
-  if (poolFailure) content.append(statePanel(snapshot ? '数据读取异常' : '当前没有可用的 S19 数据', `${errorMessage(poolFailure)}\n${snapshot ? identityText(snapshot) : selectionQueryText()}\n${syncHelp}`, () => { void loadPool() }))
+  if (degraded) content.append(node('p', 'km-source-time', '只读展示 · 未通过资格核对'))
+  if (poolFailure) content.append(statePanel(snapshot ? '数据读取异常' : '当前没有合格正式 S19 数据', `${errorMessage(poolFailure)}\n${snapshot ? identityText(snapshot) : selectionQueryText()}\n${syncHelp}`, () => { void loadPool() }))
   if (selectionError) {
     content.setAttribute('aria-busy', 'false')
     content.append(statePanel('阵容未匹配当前已核快照', selectionError, () => { void loadPool() }))
@@ -964,7 +966,7 @@ async function loadPool() {
     } catch (error) {
       // 资格门拒绝不伪装成合格快照：退回宽松快照只读展示原包内容，资格失败单独暴露。
       qualifiedFailure = error
-      handle = await getLooseSnapshot()
+      handle = await getLooseSnapshot(error)
     }
     if (token !== request) return
     // 固定 CORE8 原封装来自同一个真实 handle；不再裸 fetch，也不遍历详情。

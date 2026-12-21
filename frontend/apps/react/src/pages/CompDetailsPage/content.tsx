@@ -161,7 +161,8 @@ export function CompDetailContent({ comp }: CompDetailContentProps) {
   const hasGuideExtraDocument = selectedReady && guideExtraResponse?.snapshot === snapshot && guideExtraResponse.snapshotKey === snapshotKey && guideExtraResponse.comp === comp
   const guideExtraDocument = hasGuideExtraDocument ? guideExtraResponse.document : undefined
   const guideExtraUnavailable = hasGuideExtraDocument && guideExtraResponse.unavailable
-  const guideExtra = comp.compId ? readGuideExtraGuide(guideExtraDocument, comp.compId, snapshot?.qualification?.compIds) : undefined
+  const compId = comp?.compId
+  const guideExtra = compId ? readGuideExtraGuide(guideExtraDocument, compId, snapshot?.qualification?.compIds) : undefined
   const retryGuide = () => {
     refreshGuideExtra()
     if (wantsDatatft) refreshGuide()

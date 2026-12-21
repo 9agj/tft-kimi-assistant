@@ -117,6 +117,10 @@ public final class MainActivity extends Activity {
         });
     }
     private void openExternal(String url) {
+        if (SolverActivity.URL.equals(url)) {
+            runOnUiThread(() -> startActivity(new Intent(this, SolverActivity.class)));
+            return;
+        }
         if (!url.startsWith("https://")) return;
         runOnUiThread(() -> {
             try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
