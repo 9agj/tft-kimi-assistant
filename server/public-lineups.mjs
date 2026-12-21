@@ -1,4 +1,4 @@
-import { currentPatch, feedConflict } from '../shared/snapshot-eligibility.mjs'
+import { currentPatch, feedConflict } from '../shared/feed-policy.mjs'
 import { transformComps } from './model.mjs'
 import { extractLookupMetadata, extractPage, OPGG_STATS_API } from './opgg.mjs'
 import { OPGG_URLS, transformDesktopStats } from './opgg-model.mjs'

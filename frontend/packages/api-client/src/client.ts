@@ -1,8 +1,9 @@
 import type {
   DeepReadonly, FileFact, Issue, SnapshotEligibilityContext,
 } from '../../../../shared/snapshot-eligibility.mjs'
+import { currentPatch, feedConflict } from '../../../../shared/feed-policy.mjs'
 import {
-  currentPatch, feedConflict, SNAPSHOT_BOOTSTRAP_PATHS, validateSnapshotBootstrap, validateSnapshotDocument,
+  SNAPSHOT_BOOTSTRAP_PATHS, validateSnapshotBootstrap, validateSnapshotDocument,
 } from '../../../../shared/snapshot-eligibility.mjs'
 
 /** UI 只读展示所需的文档；资格门仍读取并核验完整 CORE8。 */

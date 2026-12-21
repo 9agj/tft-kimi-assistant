@@ -1,5 +1,5 @@
 import test from 'node:test'
-import { currentPatch, feedConflict } from '../shared/snapshot-eligibility.mjs'
+import { currentPatch, feedConflict } from '../shared/feed-policy.mjs'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import fs from 'node:fs/promises'

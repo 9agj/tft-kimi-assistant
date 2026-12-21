@@ -3,7 +3,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { createReadStream } from 'node:fs'
 import { publicLineups } from './public-lineups.mjs'
-import { currentPatch, feedConflict } from '../shared/snapshot-eligibility.mjs'
+import { currentPatch, feedConflict } from '../shared/feed-policy.mjs'
 
 const readPublicLineups = publicLineups()
 

@@ -8,7 +8,8 @@ import { transformAugmentRanking, emptyAugmentRanking, AUGMENT_RANKING_URL } fro
 import { applyDatatft } from './datatft-apply.mjs'
 import { collectOpgg } from './opgg.mjs'
 import { appendOpgg, summarizeDetailCoverage } from './opgg-model.mjs'
-import { currentPatch, assessSourceEligibility, assessAcquisition, assertSnapshotEligibility, EligibilityError } from '../shared/snapshot-eligibility.mjs'
+import { currentPatch } from '../shared/feed-policy.mjs'
+import { assessSourceEligibility, assessAcquisition, assertSnapshotEligibility, EligibilityError } from '../shared/snapshot-eligibility.mjs'
 import { loadLookupEvidence, crossCheckLookup } from './lookup-cross-check.mjs'
 import { SNAPSHOT_LIMITS, verifySnapshotAt } from './snapshot-validation.mjs'
 

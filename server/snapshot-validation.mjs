@@ -11,7 +11,8 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import zlib from 'node:zlib'
-import { currentPatch, feedConflict, validateSnapshotEligibility } from '../shared/snapshot-eligibility.mjs'
+import { currentPatch, feedConflict } from '../shared/feed-policy.mjs'
+import { validateSnapshotEligibility } from '../shared/snapshot-eligibility.mjs'
 import { crossCheckLookup, loadLookupEvidence } from './lookup-cross-check.mjs'
 
 const MiB = 1024 * 1024

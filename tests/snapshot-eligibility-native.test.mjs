@@ -6,8 +6,9 @@ import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { feedConflict } from '../shared/feed-policy.mjs'
 import {
-  assessSourceEligibility, assessAcquisition, validateSnapshotEligibility, formatPatchLabel, feedConflict,
+  assessSourceEligibility, assessAcquisition, validateSnapshotEligibility, formatPatchLabel,
 } from '../shared/snapshot-eligibility.mjs'
 
 // t35 定向测试：同一份 shared 共同向量分别由 JS 纯核与真实 Java 类执行，

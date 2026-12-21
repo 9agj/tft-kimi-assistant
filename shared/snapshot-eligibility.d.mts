@@ -18,8 +18,6 @@ export interface SnapshotEligibilityDraft {
   status?: 'eligible' | 'ineligible'
   coverage?: 'complete' | 'partial'
 }
-export function currentPatch(value: unknown): boolean
-export function feedConflict(value: unknown): 'SOURCE_PBE' | 'PATCH_CONFLICT' | null
 export interface Issue {
   code: string
   sourceId?: string

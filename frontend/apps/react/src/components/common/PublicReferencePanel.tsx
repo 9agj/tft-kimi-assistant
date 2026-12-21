@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { currentPatch, feedConflict } from '../../../../../../shared/snapshot-eligibility.mjs'
+import { currentPatch, feedConflict } from '../../../../../../shared/feed-policy.mjs'
 import { CompStats } from '@/pages/CompsPage/components/CompStats'
 import { SearchInput } from './SearchInput'
 import AssetImage from './AssetImage'
