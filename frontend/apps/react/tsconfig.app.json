@@ -8,6 +8,6 @@
     "outDir": "./dist"
   },
   "files": [],
-  "include": ["src/**/*", "electron.d.ts"],
+  "include": ["src/**/*", "src/pages/CompDetailsPage/data/extra/guides-extra.json", "electron.d.ts"],
   "exclude": ["node_modules", "dist"]
 }
