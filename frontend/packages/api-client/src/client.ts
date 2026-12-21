@@ -230,20 +230,21 @@ export async function getQualifiedSnapshot(): Promise<QualifiedSnapshot> {
   return handle
 }
 
-/**
- * 宽松读取：不跑资格门，直接返回 CORE8 原文档。
- * 仅当资格门拒绝（数据来源证据不完整）时由 store 兜底使用，
- * 目的是让 App 在自有数据上仍可用；门结果以 snapshotError 暴露给 UI 诊断条。
- */
-export async function getLooseSnapshot(): Promise<QualifiedSnapshot> {
+/** 仅允许原生端显式标记的只读降级；沿用本次拒绝的清单，不重新选包。 */
+export async function getLooseSnapshot(error: unknown): Promise<QualifiedSnapshot> {
+  if (!(error instanceof SnapshotReadError) || error.code !== 'NO_ELIGIBLE_SNAPSHOT') throw error
+  const manifest = error.cause
+  if (!isRecord(manifest) || !isRecord(manifest.runtime) || manifest.runtime.available !== false
+    || manifest.runtime.display !== 'degraded' || manifest.runtime.reason !== 'NO_ELIGIBLE_SNAPSHOT') throw error
   const client = getApiClient()
-  const manifest = await readManifest(client)
   const documents: Record<string, unknown> = Object.create(null)
-  await Promise.all(UI_CORE.map(async (path) => {
+  const facts = UI_CORE.map(path => ({ path, expected: declaredFact(manifest, path) }))
+  await Promise.all(facts.map(async ({ path, expected }) => {
     const raw = await readBytes(client, path)
+    assertFact(raw, expected, path)
     documents[path] = parseBytes(raw, path)
   }))
-  const record = isRecord(manifest) ? manifest : {}
+  const record = manifest
   const bundle = isRecord(record.bundle) ? record.bundle : {}
   const identity = {
     version: typeof record.version === 'string' ? record.version : 'loose',
