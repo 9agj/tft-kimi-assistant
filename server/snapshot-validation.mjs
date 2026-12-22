@@ -718,6 +718,8 @@ export async function verifySnapshotAt(input) {
   if (core.status === 'eligible') {
     if (!currentPatch(manifest.patch)) issue(issues, 'PATCH_CONFLICT', 'manifest/patch')
     for (const [file, doc] of Object.entries({ manifest, ...documents })) {
+      // meta.json 是资格元数据（含冻结 19.1c lookup 证据），非 feed；其内容由纯核全量校验。
+      if (file === 'meta.json' || file === 'api/meta.json') continue
       const code = feedConflict(doc)
       if (code) issue(issues, code, file)
     }

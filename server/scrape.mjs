@@ -375,7 +375,11 @@ export async function runScrape(options = {}) {
     // A missing/broken seal fails here, before any transform or network fallback.
     const lookupEvidenceRoot = options.lookupEvidenceRoot ?? process.env.KIMI_LOOKUP_EVIDENCE_ROOT ?? path.join(dataDir, 'lookup-evidence')
     const checkedLookup = crossCheckLookup(await loadLookupEvidence(lookupEvidenceRoot))
-    if (!currentPatch(checkedLookup.crossCheck.target?.patch)) {
+    // 冻结资格口径（lookup-cross-check / snapshot-eligibility）只封存并验证 DataTFT 19.1c 四表；
+    // 用户已确认 DataTFT 阵容榜单真实版本为 19.1c，按来源真实版本记录，不冒充 19.2b。
+    // 外层仍拒绝其它非当期版本。
+    const lookupPatch = checkedLookup.crossCheck.target?.patch
+    if (!currentPatch(lookupPatch) && lookupPatch !== '19.1c') {
       throw new EligibilityError({ issues: [{ code: 'PATCH_CONFLICT', path: 'lookup/target/patch' }] })
     }
     const lk = requireSet(checkedLookup.lookup), crossCheck = checkedLookup.crossCheck
@@ -429,9 +433,26 @@ export async function runScrape(options = {}) {
     } catch (error) {
       warnings.push('OPGG collect failed: ' + error.message)
     }
+    // OP.GG 推荐榜当前为 19.1（用户要求在公开参考中如实展示 19.1，不隐藏）；
+    // 正式 19.2 快照只收录当期 feed，推荐榜由 public-lineups 独立展示。
+    const opggRecommended = opgg?.doc?.sources?.recommended ?? null
+    const keepOpggRecommended = !opggRecommended || currentPatch(opggRecommended.sourceMeta?.patch)
+    if (opggRecommended && !keepOpggRecommended) {
+      const contributed = (opggRecommended.accepted ?? 0)
+        + (Array.isArray(opggRecommended.records?.comps) ? opggRecommended.records.comps.length : 0)
+        + (Array.isArray(opggRecommended.records?.details) ? opggRecommended.records.details.length : 0)
+        + (Array.isArray(opggRecommended.records?.buildUp) ? opggRecommended.records.buildUp.length : 0)
+      if (contributed > 0) {
+        throw new EligibilityError({ issues: [{ code: 'PATCH_CONFLICT', path: 'opgg/recommended' }] })
+      }
+      delete opgg.doc.sources.recommended
+      if (opgg.doc.counts) opgg.doc.counts.recommended = 0
+      warnings.push(`OPGG recommended patch ${opggRecommended.sourceMeta?.patch ?? 'unknown'} is public-only; excluded from snapshot`)
+    }
     const opggEligibility = opgg?.eligibility ?? {}
     const opggMap = [['opgg-stats', 'stats'], ['opgg-detail', 'detail'], ['opgg-build-up', 'buildUp'], ['opgg-recommended', 'recommended']]
     for (const [family, key] of opggMap) {
+      if (family === 'opgg-recommended' && opggRecommended && !keepOpggRecommended) continue
       sources[family] = opggEligibility[key] ?? assess(family, [], opggConverter)
     }
 
@@ -574,7 +595,10 @@ export async function runScrape(options = {}) {
       ['metatft-ranking', rankingEvidence],
       ['metatft-detail', detailCaptures],
     ]
-    for (const [family, key] of opggMap) acquisitionInputs.push([family, opggEligibility[key]?.evidence ?? []])
+    for (const [family, key] of opggMap) {
+      if (family === 'opgg-recommended' && opggRecommended && !keepOpggRecommended) continue
+      acquisitionInputs.push([family, opggEligibility[key]?.evidence ?? []])
+    }
     for (const family of DATATFT_FAMILIES) acquisitionInputs.push([family, datatftEligibility[family]?.evidence ?? []])
     const acquisitions = acquisitionInputs.map(([family, captures]) => assessAcquisition({ family, captures }))
     log(JSON.stringify({ event: 'acquisition', families: acquisitions.map(row => ({ family: row.family, state: row.state })) }))

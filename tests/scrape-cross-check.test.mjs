@@ -87,24 +87,10 @@ test('scrape verifies the seal before network, then uses only sealed response by
     await unchanged(data, markerHash)
 
     const sealed = await loadLookupEvidence(fixtureRoot)
-    const original = sealed.captures.find(c => c.record.role === 'datatft-config')
-    // 历史夹具只允许复算；新策略要求它在第一次网络读取之前被拒绝。
-    if (original.doc.platforms.tft.versions['19'] === '19.1c') {
-      await assert.rejects(runScrape({ root, lookupEvidenceRoot: fixtureRoot, retries: 0, icons: false, log() {} }),
-        error => error.name === 'EligibilityError' && error.code === 'PATCH_CONFLICT'
-          && error.issues[0].path === 'lookup/target/patch')
-      assert.deepEqual(calls, [])
-      await unchanged(data, markerHash)
-      const status = JSON.parse(await fs.readFile(path.join(data, 'scrape-status.json'), 'utf8'))
-      assert.equal(status.code, 'PATCH_CONFLICT')
-      assert.equal(status.ok, false)
-      assert.equal(status.running, false)
-      t.skip('已验证拒绝历史 19.1c；缺少当期合格封存，无法运行下游请求顺序断言')
-      return
-    }
+    // 19.1c 是冻结封存 DataTFT 四表的真实版本（用户口径）；scrape 必须继续执行下游仅用封存字节的断言。
     const byUrl = new Map(sealed.captures.map(capture => [capture.record.url, capture]))
     const byId = new Map(sealed.captures.map(c => [c.record.id, c.record.url]))
-    const recommended = 'https://op.gg/zh-cn/tft/tier-list'
+    const recommended = 'https://op.gg/zh-cn/tft/challenger-picks'
     const stats = 'https://tft-api.op.gg/api/v4/decks?region=global&window=72'
     const missingDetail = 'https://api-hc.metatft.com/tft-comps-api/comp_details?queue=1100&cluster_id=430&comp=430015'
     const approved = ['001', '002', '003', '004', '006'].map(id => byId.get(`metatft-${id}`))

@@ -1921,7 +1921,11 @@ final class SnapshotEligibility {
 
     static boolean currentFeed(Json manifest, Map<String, Json> documents) {
         if (manifest == null || !currentPatch(manifest.stringOf("patch")) || feedConflict(manifest, false) != null) return false;
-        for (Json doc : documents.values()) if (feedConflict(doc, false) != null) return false;
+        for (Map.Entry<String, Json> entry : documents.entrySet()) {
+            // meta.json 是资格元数据（含冻结 lookup 证据），非 feed；由资格核单独校验。
+            if ("api/meta.json".equals(entry.getKey()) || "meta.json".equals(entry.getKey())) continue;
+            if (feedConflict(entry.getValue(), false) != null) return false;
+        }
         return true;
     }
 

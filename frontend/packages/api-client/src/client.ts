@@ -151,6 +151,8 @@ async function readBytes(client: AxiosInstance, path: string): Promise<RawRead> 
   return { bytes, fact: { size: bytes.byteLength, sha256 } }
 }
 function checkFeed(doc: unknown, path: string): void {
+  // meta.json 是资格元数据（含冻结 lookup 证据），非 feed；由资格核单独校验。
+  if (path === 'api/meta.json' || path === 'meta.json') return
   const code = feedConflict(doc)
   if (code) throw new SnapshotReadError(code, [{ code, path }], path)
 }
