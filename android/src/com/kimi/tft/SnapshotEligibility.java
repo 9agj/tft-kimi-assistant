@@ -26,6 +26,23 @@ final class SnapshotEligibility {
 
     private SnapshotEligibility() {}
 
+    private static final ThreadLocal<IdentityHashMap<Json, Map<String, List<Json>>>> SOURCE_CACHE =
+            new ThreadLocal<IdentityHashMap<Json, Map<String, List<Json>>>>() {
+                @Override protected IdentityHashMap<Json, Map<String, List<Json>>> initialValue() { return new IdentityHashMap<Json, Map<String, List<Json>>>(); }
+            };
+    private static final ThreadLocal<Boolean> SOURCE_CACHE_ACTIVE = new ThreadLocal<Boolean>() {
+        @Override protected Boolean initialValue() { return Boolean.FALSE; }
+    };
+    private static final ThreadLocal<Map<String, Boolean>> ALLOWED_POINTER_CACHE = new ThreadLocal<Map<String, Boolean>>() {
+        @Override protected Map<String, Boolean> initialValue() { return new HashMap<String, Boolean>(); }
+    };
+    private static final ThreadLocal<IdentityHashMap<Json, IdentityHashMap<Json, IdentityHashMap<Json, Json>>>> XCHECK_CACHE =
+            new ThreadLocal<IdentityHashMap<Json, IdentityHashMap<Json, IdentityHashMap<Json, Json>>>>() {
+                @Override protected IdentityHashMap<Json, IdentityHashMap<Json, IdentityHashMap<Json, Json>>> initialValue() {
+                    return new IdentityHashMap<Json, IdentityHashMap<Json, IdentityHashMap<Json, Json>>>();
+                }
+            };
+
     static final Map<String, String> SOURCE_RULES;
 
     static {
@@ -363,9 +380,27 @@ final class SnapshotEligibility {
     }
 
     static boolean equal(Json a, Json b) {
-        if (a == null) return b == null;
-        if (b == null) return false;
-        return canonical(a).equals(canonical(b));
+        if (a == b) return true;
+        if (a == null || b == null) return false;
+        if (a.kind != b.kind) return false;
+        switch (a.kind) {
+            case NULL: return true;
+            case BOOL: return a.bool == b.bool;
+            case NUM: return (Double.isNaN(a.num) && Double.isNaN(b.num)) || a.num == b.num;
+            case STR: return a.str.equals(b.str);
+            case ARR:
+                if (a.arr.size() != b.arr.size()) return false;
+                for (int i = 0; i < a.arr.size(); i++) if (!equal(a.arr.get(i), b.arr.get(i))) return false;
+                return true;
+            case OBJ:
+                if (a.obj.size() != b.obj.size()) return false;
+                for (Map.Entry<String, Json> entry : a.obj.entrySet()) {
+                    if (!b.obj.containsKey(entry.getKey())) return false;
+                    if (!equal(entry.getValue(), b.obj.get(entry.getKey()))) return false;
+                }
+                return true;
+            default: return false;
+        }
     }
 
     static boolean isObj(Json value) { return value != null && value.isObj(); }
@@ -624,7 +659,33 @@ final class SnapshotEligibility {
 
     // ------------------------------------------------------------------ pointer 白名单
 
+    private static boolean leafPointerAllowed(String family, String pointer) {
+        if (!Boolean.TRUE.equals(SOURCE_CACHE_ACTIVE.get())) {
+            return allowedPointerUncached(family, pointer) || RESOLVED_CHILD.matcher(pointer).matches()
+                    || POPULATION_TIER.matcher(pointer).matches();
+        }
+        String key = "leaf\u0000" + (family == null ? "" : family) + "\u0000" + (pointer == null ? "\u0001" : pointer);
+        Map<String, Boolean> cache = ALLOWED_POINTER_CACHE.get();
+        Boolean cached = cache.get(key);
+        if (cached != null) return cached.booleanValue();
+        boolean result = allowedPointerUncached(family, pointer) || RESOLVED_CHILD.matcher(pointer).matches()
+                || POPULATION_TIER.matcher(pointer).matches();
+        cache.put(key, Boolean.valueOf(result));
+        return result;
+    }
+
     static boolean allowedPointer(String family, String pointer) {
+        if (!Boolean.TRUE.equals(SOURCE_CACHE_ACTIVE.get())) return allowedPointerUncached(family, pointer);
+        String key = (family == null ? "" : family) + "\u0000" + (pointer == null ? "\u0001" : pointer);
+        Map<String, Boolean> cache = ALLOWED_POINTER_CACHE.get();
+        Boolean cached = cache.get(key);
+        if (cached != null) return cached.booleanValue();
+        boolean result = allowedPointerUncached(family, pointer);
+        cache.put(key, Boolean.valueOf(result));
+        return result;
+    }
+
+    private static boolean allowedPointerUncached(String family, String pointer) {
         if (pointer == null || !POINTER_SHAPE.matcher(pointer).matches()) return false;
         if ("lookup".equals(family)) return META_LOOKUP_POINTER.matcher(pointer).matches();
         if (family != null && family.startsWith("metatft-")) {
@@ -737,8 +798,7 @@ final class SnapshotEligibility {
             }
             leaves(value, pointer, new LeafVisitor() {
                 @Override public void visit(Json leaf, String leafPointer) {
-                    if (!allowedPointer(family, leafPointer) && !RESOLVED_CHILD.matcher(leafPointer).matches()
-                            && !POPULATION_TIER.matcher(leafPointer).matches())
+                    if (!leafPointerAllowed(family, leafPointer))
                         issue(issues, "ELIGIBILITY_INVALID", leafPointer);
                     if (leaf != null && !leaf.isNull() && !leaf.isStr() && !leaf.isBool() && !leaf.isNum())
                         issue(issues, "ELIGIBILITY_INVALID", leafPointer);
@@ -1054,6 +1114,20 @@ final class SnapshotEligibility {
     }
 
     private static List<Json> sourceEvidence(Json source, String family) {
+        if (Boolean.TRUE.equals(SOURCE_CACHE_ACTIVE.get())) {
+            Map<String, List<Json>> byFamily = SOURCE_CACHE.get().get(source);
+            if (byFamily != null && byFamily.containsKey(family)) return byFamily.get(family);
+        }
+        List<Json> result = computeSourceEvidence(source, family);
+        if (Boolean.TRUE.equals(SOURCE_CACHE_ACTIVE.get())) {
+            Map<String, List<Json>> byFamily = SOURCE_CACHE.get().get(source);
+            if (byFamily == null) { byFamily = new HashMap<String, List<Json>>(); SOURCE_CACHE.get().put(source, byFamily); }
+            byFamily.put(family, result);
+        }
+        return result;
+    }
+
+    private static List<Json> computeSourceEvidence(Json source, String family) {
         List<Json> none = new ArrayList<Json>();
         if (source == null || !"verified".equals(source.stringOf("state"))) return none;
         if (!family.equals(source.stringOf("family"))) return none;
@@ -1756,7 +1830,28 @@ final class SnapshotEligibility {
         Json converterFacts = source.get("converterFacts");
         List<Json> converters = convertersChecked(
                 converterFacts == null ? Json.array(Collections.<Json>emptyList()) : converterFacts, issues);
-        if ("lookup".equals(family) && source.has("crossCheckFacts")) return new XCheck(source.get("crossCheckFacts"), evidence, issues).assess(evidence, converters);
+        if ("lookup".equals(family) && source.has("crossCheckFacts")) {
+            Json facts = source.get("crossCheckFacts");
+            Json evKey = captures == null ? Json.NULL : captures;
+            Json cvKey = converterFacts == null ? Json.NULL : converterFacts;
+            boolean active = Boolean.TRUE.equals(SOURCE_CACHE_ACTIVE.get());
+            if (active) {
+                IdentityHashMap<Json, IdentityHashMap<Json, Json>> byEv = XCHECK_CACHE.get().get(facts);
+                if (byEv != null) {
+                    IdentityHashMap<Json, Json> byCv = byEv.get(evKey);
+                    if (byCv != null && byCv.containsKey(cvKey)) return byCv.get(cvKey);
+                }
+            }
+            Json computed = new XCheck(facts, evidence, issues).assess(evidence, converters);
+            if (active) {
+                IdentityHashMap<Json, IdentityHashMap<Json, Json>> byEv = XCHECK_CACHE.get().get(facts);
+                if (byEv == null) { byEv = new IdentityHashMap<Json, IdentityHashMap<Json, Json>>(); XCHECK_CACHE.get().put(facts, byEv); }
+                IdentityHashMap<Json, Json> byCv = byEv.get(evKey);
+                if (byCv == null) { byCv = new IdentityHashMap<Json, Json>(); byEv.put(evKey, byCv); }
+                byCv.put(cvKey, computed);
+            }
+            return computed;
+        }
         Json related = source.get("relatedSources");
         Json relatedSources = isObj(related) ? related : Json.object();
         Set<String> ids = new HashSet<String>();
@@ -1871,7 +1966,18 @@ final class SnapshotEligibility {
     }
 
     static EligibilityResult evaluate(Json manifest, Map<String, Json> documents, Map<String, FileFact> fileFacts) {
-        return validate(manifest, documents, fileFacts);
+        SOURCE_CACHE.get().clear();
+        XCHECK_CACHE.get().clear();
+        ALLOWED_POINTER_CACHE.get().clear();
+        SOURCE_CACHE_ACTIVE.set(Boolean.TRUE);
+        try {
+            return validate(manifest, documents, fileFacts);
+        } finally {
+            SOURCE_CACHE_ACTIVE.set(Boolean.FALSE);
+            SOURCE_CACHE.get().clear();
+            XCHECK_CACHE.get().clear();
+            ALLOWED_POINTER_CACHE.get().clear();
+        }
     }
 
     private static final Set<String> FEED_IDENTITY = new HashSet<String>(Arrays.asList(
@@ -2335,6 +2441,16 @@ final class SnapshotEligibility {
             if (raw.has("crossCheck")) input.put("crossCheckFacts", raw.get("crossCheck"));
             input.put("relatedSources", Json.object(sources));
             Json computed = assessSourceEligibility(Json.object(input));
+            if (Boolean.TRUE.equals(SOURCE_CACHE_ACTIVE.get()) && "cross-check".equals(computed.stringOf("method"))) {
+                Json ccKey = computed.get("crossCheck"), evKey2 = computed.get("evidence"), cvKey2 = computed.get("converters");
+                if (ccKey != null && evKey2 != null && cvKey2 != null) {
+                    IdentityHashMap<Json, IdentityHashMap<Json, Json>> byEv = XCHECK_CACHE.get().get(ccKey);
+                    if (byEv == null) { byEv = new IdentityHashMap<Json, IdentityHashMap<Json, Json>>(); XCHECK_CACHE.get().put(ccKey, byEv); }
+                    IdentityHashMap<Json, Json> byCv = byEv.get(evKey2);
+                    if (byCv == null) { byCv = new IdentityHashMap<Json, Json>(); byEv.put(evKey2, byCv); }
+                    byCv.put(cvKey2, computed);
+                }
+            }
             sources.put(id, computed);
             if ("cross-check".equals(computed.stringOf("method")) && !"lookup".equals(id))
                 issue(issues, "SOURCE_BINDING_MISMATCH", "api/meta.json/eligibility/sources", id);
