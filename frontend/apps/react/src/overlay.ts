@@ -1,4 +1,8 @@
-import type { ApiResponse, QualifiedSnapshot } from 'api-client'
+import type { ApiResponse, DatatftResponse, QualifiedSnapshot } from 'api-client'
+import type { AugmentClass, TierList } from 'types'
+import type { AugmentRanking } from './utils/augmentRanking'
+import { carousel, swaps } from './overlayAdvice'
+import { gearPlan, lineupCode, matchesTrait, newGame, openingHints, progress, recommendations, tempo } from './overlayGuide'
 import type { BoardObject, Build, CompDetail, CompSource, Item, Lookups, LookupsUnit, PatchReference, Positioning, Trait } from 'types'
 import { getLooseSnapshot, getQualifiedSnapshot, readQualifiedDocument } from 'api-client'
 import { initApiClient } from './config/apiClient'
@@ -13,7 +17,15 @@ import './tokens.css'
 import './overlay.css'
 
 type OverlayComp = EnhancedCompData & { compId: string }
-type Tab = 'board' | 'items' | 'early' | 'late' | 'tools'
+type Tab = 'board' | 'items' | 'early' | 'late' | 'tools' | 'picks' | 'guide' | 'augments'
+let game = newGame()
+let augments = new Map<string, AugmentClass>()
+let tiers: TierList[] = []
+let guides: DatatftResponse | undefined
+let ranking: AugmentRanking | undefined
+let editing: { slot: number, list: 'choices' | 'augments' } | undefined
+let groupIndex = 0
+const extraState = new Map<string, 'loading' | 'done' | 'error'>()
 const content = document.querySelector<HTMLElement>('#content')!
 const picker = document.querySelector<HTMLButtonElement>('#comp-picker')!
 const compName = document.querySelector<HTMLElement>('#comp-name')!
@@ -170,7 +182,8 @@ function appendProvenance() {
   else if (tab === 'items') {
     if (detail.builds?.length) appendFacet('builds', '出装')
     else if (comp.builds?.length) contexts.push({ label: '列表成型推荐（独立于详情）', source: comp, path: 'api/comps.json', recordId: comp.compId, patchRef: comp.sourceMeta?.patchRef })
-  } else appendFacet(tab === 'early' ? 'early_options' : 'options', tab === 'early' ? '过渡' : '变阵')
+  } else if (tab === 'guide') appendFacet('opggGuide', '运营')
+  else appendFacet(tab === 'early' ? 'early_options' : 'options', tab === 'early' ? '过渡' : '变阵')
   const disclosure = node('details', 'provenance')
   disclosure.append(node('summary', '', '来源与数据范围'))
   for (const context of contexts) {
@@ -252,7 +265,7 @@ function appendLookupDisclosure() {
   if (!view) return
   // 先按未排序、未去重的原队伍解析副本，然后才汇总基础资料。过渡和变阵只列本页实体。
   const options = tab === 'early' ? detail?.early_options : tab === 'late' ? detail?.options : undefined
-  const ids = tab === 'board' ? comp.units ?? [] : tab === 'items' ? currentBuilds().flatMap(build => build.unit ? [build.unit] : [])
+  const ids = tab === 'board' || tab === 'guide' ? comp.units ?? [] : tab === 'items' ? currentBuilds().flatMap(build => build.unit ? [build.unit] : [])
     : Object.values(options ?? {}).flatMap(group => group.flatMap(row => row.unit_list?.split('&').filter(Boolean) ?? []))
   const equipment = tab === 'board' ? ids.flatMap((id, ordinal) => appearance(id, ordinal).items) : []
   if (tab === 'items' || tab === 'board') for (const build of currentBuilds()) {
@@ -269,14 +282,23 @@ function image(category: string, id: string, name = id) {
   img.loading = 'lazy'
   img.alt = name
   img.draggable = false
-  img.src = new URL('./cdn/file/metatft/' + category + '/' + id.toLowerCase().trim() + '.png', document.baseURI).href
+  const normalized = id.toLowerCase().trim()
+  const assetId = category === 'items' ? normalized.replace(/^da_/, 't_') : normalized
+  img.src = new URL('./cdn/file/metatft/' + category + '/' + assetId + '.png', document.baseURI).href
   img.addEventListener('error', () => {
+    const trait = category === 'items' && name.includes('纹章') && items[id]?.associatedTraits?.[0]
+    if (trait && !img.dataset.traitFallback) {
+      img.dataset.traitFallback = trait
+      img.alt = `${name} · 羁绊图标`
+      img.src = new URL(`./cdn/file/metatft/traits/${encodeURIComponent(trait.toLowerCase())}.png`, document.baseURI).href
+      return
+    }
     asset.classList.add('asset-missing')
     asset.setAttribute('role', 'img')
     asset.setAttribute('aria-label', `${name} · 图标缺失`)
     asset.title = `${name} · 图标缺失`
     asset.replaceChildren(node('span', 'asset-initials', assetFallbackLabel(name)))
-  }, { once: true })
+  })
   asset.append(img)
   return asset
 }
@@ -424,7 +446,30 @@ function itemTile(id: string) {
   return tile
 }
 
+function action(label: string, run: () => void, cls = 'guide-action') {
+  const button = node('button', cls, label)
+  button.type = 'button'
+  button.addEventListener('click', run)
+  return button
+}
+
+const shortcuts = node('div', 'guide-nav')
+const fixed = action('固定', () => openGuide(game.pinned), 'guide-action guide-fixed')
+fixed.id = 'overlay-fixed'
+shortcuts.append(fixed)
+for (const [id, label] of [['picks', '推荐'], ['guide', '攻略'], ['augments', '强化']] as const) {
+  const button = action(label, () => go(tab === id ? 'board' : id))
+  button.id = `tab-${id}`
+  button.dataset.tab = id
+  button.setAttribute('aria-controls', 'content')
+  shortcuts.append(button)
+}
+picker.after(shortcuts)
+const facts = node('section', 'guide-facts')
+facts.append(sourceStamp, metrics)
+
 function setMenu(open: boolean) {
+  shortcuts.inert = open
   menu.hidden = !open
   picker.setAttribute('aria-expanded', String(open))
   // 内容失活后，短窗内展开列表也只有一个可滚动交互区域。
@@ -455,7 +500,11 @@ function renderOptions() {
     right.append(node('span', 'option-avg', `均排 ${formatMetric(row.statsAvailable === false ? undefined : row.avg, 'rank')}`))
     if (selected) right.append(node('span', 'option-selected', '✓ 当前'))
     option.append(tierBadge(row), copy, right)
-    option.addEventListener('click', () => { setMenu(false); void select(row.compId) })
+    option.addEventListener('click', () => {
+      setMenu(false)
+      if (tab === 'picks' || tab === 'augments') go('guide', false)
+      void select(row.compId)
+    })
     options.append(option)
   }
   if (!filtered.length) {
@@ -608,8 +657,51 @@ function drawItems() {
     content.append(statePanel('暂无出装明细', `${sourceText(detailSource())} 暂未提供该阵容的推荐装备。`))
     return
   }
-  content.append(node('p', 'note', '成型推荐与出装统计分开展示；缺少独立样本的配置保留推荐身份。'))
-  for (const build of builds) content.append(buildCard(build, true))
+  if (!comp) return
+  const plan = gearPlan(comp.compId, builds, items, game)
+  const label = (key: string) => items[key]?.name || key
+  const craftable = plan.slots.flatMap(slot => slot.pieces.filter(p => p.craftable).map(p => label(p.id)))
+  const gap = plan.missing.map(p => `${label(p.id)} ×${p.count}`).join('、')
+  content.append(node('p', 'guide-tempo', `抢件：${gap || (plan.parts.length ? '已知配方无缺口' : '配方暂缺')}`),
+    node('p', 'note', `单件可合：${craftable.join('、') || '暂无'}。按每人首套计算，点成装标记已有；只记录手上未使用的散件。`))
+  if (plan.parts.length) {
+    const parts = node('details', 'provenance')
+    parts.append(node('summary', '', '记录散件'))
+    for (const id of plan.parts) parts.append(rowOf(itemIcon(id), node('span', 'guide-grow', label(id)), counter(label(id), game.parts, id)))
+    content.append(parts)
+  }
+  for (const hint of carousel(plan.slots, game.parts, id => units[id]?.role ?? '', label)) {
+    content.append(node('p', 'note', hint))
+  }
+  for (const slot of plan.slots) {
+    const { primary, alternatives, pieces } = slot
+    if (!primary?.unit) continue
+    const role = units[primary.unit]?.role
+    const tag = role?.endsWith('Tank') ? '坦克' : role?.endsWith('Carry') || role?.endsWith('Caster') ? '输出' : ''
+    const card = buildCard(primary, true)
+    if (tag) card.querySelector('.unit-labels')?.append(node('small', 'unit-meta', tag))
+    const icons = card.querySelector('.item-icons')
+    icons?.replaceChildren()
+    for (const piece of pieces) {
+      const button = action('', () => {
+        if (!game.equipped.delete(piece.key)) game.equipped.add(piece.key)
+        redraw()
+      }, 'guide-gear')
+      button.setAttribute('aria-pressed', String(piece.owned))
+      button.append(itemTile(piece.id), node('small', 'sub', piece.owned ? '已拥有' : piece.recipe.map(label).join(' + ') || '配方暂缺'))
+      icons?.append(button)
+    }
+    content.append(card)
+    if (alternatives.length) {
+      const pairs = swaps(slot, label)
+      if (pairs.length) content.append(node('p', 'note', `单件平替：${pairs.join('；')}`))
+      const more = node('details', 'provenance')
+      more.append(node('summary', '', `${units[primary.unit]?.name || primary.unit} · 备选出装 ${alternatives.length} 套`))
+      for (const build of alternatives) more.append(buildCard(build, true))
+      content.append(more)
+    }
+  }
+  if (!plan.slots.length) for (const build of builds) content.append(buildCard(build, true))
 }
 function drawOptions(early: boolean) {
   const data = (early ? detail?.early_options : detail?.options) ?? {}
@@ -729,9 +821,8 @@ function drawTools() {
   close.type = 'button'
   close.setAttribute('aria-label', '关闭工具箱，返回原悬浮窗')
   close.addEventListener('click', () => {
-    const previousTab = tabs.querySelector<HTMLButtonElement>(`[data-tab="${previousContentTab}"]`)
-    previousTab?.click()
-    previousTab?.focus()
+    go(previousContentTab)
+    document.getElementById(`tab-${previousContentTab}`)?.focus()
   })
   bar.append(title, minus, percent, plus, open, close)
 
@@ -777,10 +868,272 @@ function drawTools() {
   layout()
 }
 
+function redraw() {
+  const top = content.scrollTop
+  render()
+  content.scrollTop = top
+}
+
+function rowOf(...children: HTMLElement[]) {
+  const line = node('div', 'guide-line')
+  line.append(...children)
+  return line
+}
+
+function counter(label: string, counts: Map<string, number>, id: string) {
+  const n = counts.get(id) ?? 0
+  const minus = action('−', () => { counts.set(id, n - 1); redraw() })
+  const plus = action('+', () => { counts.set(id, n + 1); redraw() })
+  minus.disabled = n === 0
+  minus.setAttribute('aria-label', `${label} 减一`)
+  plus.setAttribute('aria-label', `${label} 加一`)
+  return rowOf(minus, node('strong', 'guide-count', String(n)), plus)
+}
+
+function openGuide(id: string) {
+  go('guide', false)
+  void select(id)
+}
+
+function avoid(id: string) {
+  game.excluded.add(id)
+  if (game.locked === id) game.locked = ''
+  go('picks')
+}
+
+let openLedger = ''
+function drawPicks() {
+  const owned = game.augments.flatMap(id => augments.get(id) ?? [])
+  const picks = recommendations(comps, game, owned, items)
+  const bar = rowOf(node('strong', 'guide-grow', `推荐 ${picks.length} 套`))
+  if (game.locked) bar.append(action('返回锁阵', () => openGuide(game.locked)))
+  if (game.pinned) bar.append(action('固定详情', () => openGuide(game.pinned)))
+  if (game.excluded.size) bar.append(action(`恢复 ${game.excluded.size} 套`, () => { game.excluded.clear(); render() }))
+  content.append(bar)
+  for (const { row, matches, ready, emblems, parts, score } of picks) {
+    const card = action('', () => openGuide(row.compId), 'guide-pick')
+    const copy = node('span', 'guide-grow')
+    copy.append(node('strong', '', nameOf(row)), node('small', '', `${tempo(row)} · 已购 ${ready}/${row.units?.length ?? 0} · 强化关联 ${matches}`),
+      node('small', '', `${sourceText(row)} · 均排 ${formatMetric(row.statsAvailable === false ? undefined : row.avg, 'rank')}`))
+    copy.append(node('small', '', `纹章 ${emblems} · 散件 ${parts} · 匹配分 ${score}`))
+    card.append(tierBadge(row), copy)
+    content.append(rowOf(card, action('避同行', () => avoid(row.compId))))
+  }
+  if (!picks.length) content.append(statePanel('已避开所有阵容', '点上方恢复，再选择要看的阵容。'))
+  content.append(node('p', 'note', '关联强化、纹章各 3 分，已购棋子每张 2 分，匹配散件每件 1 分。同分沿用阵容榜顺序。'))
+  const ledger = (title: string, ids: string[], counts: Map<string, number>, champions = false) => {
+    const list = node('details', 'provenance')
+    list.append(node('summary', '', title))
+    const fill = () => {
+      if (list.childElementCount > 1) return
+      for (const id of ids) {
+        const label = (champions ? units[id]?.name : items[id]?.name) || id
+        const hint = champions ? openingHints(counts.get(id) ?? 0) : ''
+        list.append(rowOf(champions ? unit(id) : itemIcon(id), node('span', 'guide-grow', hint || (champions ? '' : label)), counter(label, counts, id)))
+      }
+    }
+    list.open = openLedger === title
+    if (list.open) fill()
+    list.ontoggle = () => {
+      if (!list.isConnected) return
+      if (list.open) { openLedger = title; fill() }
+      else if (openLedger === title) openLedger = ''
+    }
+    content.append(list)
+  }
+  ledger('开局散件', Object.keys(items).filter(id => id.includes('_Component_')), game.parts)
+  ledger('转职纹章', Object.keys(items).filter(id => items[id]?.name?.includes('纹章')), game.emblems)
+  const costs = new Set(Object.values(units).map(u => u.cost ?? 0).filter(n => n > 0))
+  for (const cost of [...costs].sort((a, b) => a - b)) {
+    ledger(`${cost} 费棋子`, Object.keys(units).filter(id => units[id]?.cost === cost), game.bought, true)
+  }
+  const reset = action('重置本局', () => {
+    reset.replaceWith(action('确认清空本局记录', () => { game = newGame(); editing = undefined; render() }), action('取消', render))
+  })
+  content.append(rowOf(action('刷新数据', () => { void loadPool(comp?.compId) }), reset))
+}
+
+// 可选文档只在打开对应面板时读取；切换阵容复用本代文档，切换快照不复用。
+async function readExtra(handle: QualifiedSnapshot, path: 'api/datatft.json' | 'api/augmentRanking.json') {
+  if (extraState.has(path) || !handle.manifest.files.some(file => file.path === path)) return
+  extraState.set(path, 'loading')
+  try {
+    const doc = await readQualifiedDocument(handle, path)
+    if (handle !== snapshot || snapshotFailure) return
+    if (path === 'api/datatft.json') {
+      const data = doc as DatatftResponse
+      if (data.success && data.guides) guides = data
+    } else {
+      const data = doc as ApiResponse<AugmentRanking>
+      if (data.success && data.data?.isCurrentSet && data.data.rankingSet === 'TFTSet19' && Array.isArray(data.data.groups)) ranking = data.data
+    }
+    extraState.set(path, 'done')
+  } catch (error) {
+    if (handle !== snapshot) return
+    extraState.set(path, 'error')
+    if (hasSnapshotIssues(error)) {
+      ++request
+      poolLoading = false
+      snapshotFailure = error
+      picker.disabled = true
+      setMenu(false)
+      render()
+      return
+    }
+  }
+  if (!poolLoading && tab === (path === 'api/datatft.json' ? 'guide' : 'augments')) redraw()
+}
+
+function extra(path: 'api/datatft.json' | 'api/augmentRanking.json') {
+  if (!snapshot || poolLoading || snapshotFailure) return
+  void readExtra(snapshot, path)
+  if (extraState.get(path) === 'loading') content.append(node('p', 'sub', '正在读取补充资料…'))
+  if (extraState.get(path) === 'error') content.append(action('补充资料读取失败，重试', () => { extraState.delete(path); redraw() }))
+}
+
+function drawGuide(row: OverlayComp) {
+  const id = row.compId
+  const locked = game.locked === id
+  const pinned = game.pinned === id
+  const roster = row.units ?? []
+  const { ready, missing } = progress(roster, game.bought)
+  const names = (list: string[]) => list.map(key => units[key]?.name || key).join('、')
+  const stars = roster.filter((key, ordinal) => (appearance(key, ordinal).stars ?? 0) >= 3 || row.stars?.includes(key))
+  const lock = action(locked ? '解锁' : game.locked ? '改锁此阵' : '锁阵', () => { game.locked = locked ? '' : id; game.excluded.delete(id); render() })
+  lock.setAttribute('aria-pressed', String(locked))
+  const pin = action(pinned ? '取消固定' : '固定', () => { game.pinned = pinned ? '' : id; redraw() })
+  pin.setAttribute('aria-pressed', String(pinned))
+  content.append(rowOf(node('strong', 'guide-grow', `${locked ? '已锁 · ' : ''}成型 ${ready}/${roster.length}`), lock, pin,
+    action(game.excluded.has(id) ? '恢复推荐' : '避同行', () => { if (game.excluded.delete(id)) redraw(); else avoid(id) })))
+  content.append(node('p', 'guide-tempo', `${tempo(row)} · ${roster.length} 人口 · ${missing.length ? `缺 ${names(missing)}` : roster.length ? '已集齐' : '名单暂缺'}`),
+    node('p', 'note', `追三：${names(stars) || '来源未标记'}。按上阵副本手动记牌，不推断星级。`))
+  if (game.locked && !locked) content.append(action('返回锁阵', () => openGuide(game.locked)))
+  const upgrades = [...game.bought].filter(([, count]) => count >= 2).map(([key, count]) => `${names([key])} ${openingHints(count)}`)
+  const parts = [...game.parts].filter(([, count]) => count > 0).map(([key, count]) => `${items[key]?.name || key} ×${count}`)
+  content.append(node('h2', 'section-heading', '开局手记 · 当前卡池'))
+  content.append(rowOf(node('span', 'guide-grow', upgrades.join('、') || '暂无对子或可升星棋子'), action('记棋子', () => go('picks'))))
+  content.append(rowOf(node('span', 'guide-grow', `散件：${parts.join('、') || '暂无'}`), action('记散件', () => go('items'))))
+  const code = lineupCode(roster, units)
+  const copy = action(code ? '复制阵容码' : '复制棋子名单', async () => {
+    const text = code || names(roster)
+    try { await navigator.clipboard.writeText(text); copy.textContent = '已复制' }
+    catch { copy.replaceWith(node('p', 'guide-text', `复制受限，请手动复制：${text}`)) }
+  })
+  copy.disabled = !roster.length
+  content.append(rowOf(copy, action('记强化', () => go('augments')), action('看推荐', () => go('picks'))))
+  if (!code) content.append(node('p', 'sub', '无可核验的导入码，棋子名单仅供查看。'))
+  const op = detail?.opggGuide
+  if (!isOpgg(row) || row.sources?.includes('datatft')) extra('api/datatft.json')
+  const guide = guides?.guides[id]
+  const tips = typeof guide?.tips === 'string' ? guide.tips : guide?.tips?.map(tip => tip.description).filter(Boolean).join('\n')
+  const sections = [
+    ['开局', guide?.open], ['运营', guide?.early], ['核心装', guide?.core], ['中期', guide?.mid], ['后期', guide?.final], ['局内细节', tips], ['条件', guide?.conditions],
+  ]
+  if (guide) content.append(node('h2', 'section-heading', `dataTFT · ${guide.title}`), node('p', 'sub', stampText({ source: 'datatft', sourceUpdatedAt: guide.updateTime }, 'api/datatft.json', id)))
+  for (const [title, body] of sections) if (body) content.append(node('p', 'guide-text', `${title}：${body}`))
+  if (op) {
+    content.append(node('h2', 'section-heading', `OP.GG · ${op.title || '运营'}`))
+    for (const body of [op.summary, op.sections?.key, op.sections?.early, op.sections?.mid, op.sections?.late, op.augmentGuide, op.augmentPriority?.join('、')]) {
+      if (body) content.append(node('p', 'guide-text', body))
+    }
+    for (const variant of op.buildup ?? []) for (const [level, note] of Object.entries(variant.notes ?? {})) {
+      content.append(node('p', 'guide-text', `${variant.name || '过渡'} ${level} 人口：${note}`))
+    }
+  }
+  if (!guide && !op) {
+    for (const level of [4, 6, 8]) {
+      const line = (level === 8 ? detail?.options : detail?.early_options)?.[level]?.[0]?.unit_list
+      if (line) content.append(node('p', 'guide-text', `${level} 人口参考：${names(line.split('&').filter(Boolean))}`))
+    }
+  }
+  const nine = detail?.options?.[9]?.[0]?.unit_list?.split('&').filter(Boolean)
+  if (nine?.length) {
+    const delta = (target: string[], current: string[]) => {
+      const counts = new Map<string, number>()
+      for (const key of current) counts.set(key, (counts.get(key) ?? 0) + 1)
+      return progress(target, counts).missing
+    }
+    const add = delta(nine, roster)
+    const drop = delta(roster, nine)
+    content.append(node('p', 'guide-text', `9 人口参考：${add.length ? `上 ${names(add)}${drop.length ? `，换下 ${names(drop)}` : ''}` : names(nine)}`))
+  }
+  const holders = new Set<string>()
+  for (const build of currentBuilds()) {
+    for (const key of build.buildName ?? []) {
+      if (build.unit && items[key]?.name?.includes('纹章')) holders.add(`${items[key]?.name} → ${names([build.unit])}`)
+    }
+  }
+  if (holders.size) content.append(node('p', 'guide-text', `转职去向：${[...holders].slice(0, 4).join('；')}`))
+  content.append(node('h2', 'section-heading', '本局已购'))
+  for (const key of new Set(roster)) content.append(rowOf(unit(key), counter(units[key]?.name || key, game.bought, key)))
+}
+
+function drawAugments() {
+  const edit = editing
+  if (edit) {
+    content.append(rowOf(action('返回', () => { editing = undefined; render() }), ...tiers.map((tier, i) => {
+      const button = action(tier.label || `组 ${i + 1}`, () => { groupIndex = i; render() })
+      button.setAttribute('aria-pressed', String(i === groupIndex))
+      return button
+    })))
+    const grid = node('div', 'augment-grid')
+    const ids = tiers[groupIndex]?.content?.flatMap(row => row.id ?? []) ?? [...augments.keys()]
+    for (const id of ids) {
+      const aug = augments.get(id)
+      if (!aug) continue
+      const choice = action(aug.name || id, () => { game[edit.list][edit.slot] = id; editing = undefined; render() })
+      choice.disabled = game[edit.list].includes(id) || (edit.list === 'choices' && game.augments.includes(id))
+      grid.append(choice)
+    }
+    if (!grid.childElementCount) content.append(node('p', 'note', '暂无可选强化。'))
+    content.append(grid)
+    return
+  }
+  const locked = comps.find(row => row.compId === game.locked)
+  const back = action('返回阵容', () => go('guide'))
+  content.append(rowOf(node('strong', 'guide-grow', locked ? `联动：${nameOf(locked)}` : '未锁阵 · 仅看通用评级'), back))
+  extra('api/augmentRanking.json')
+  if (ranking) content.append(node('p', 'sub', `${ranking.source} · ${formatSourceTime(ranking.sourceUpdatedAt, undefined)}`))
+  const rounds = ['2-1', '3-2', '4-2']
+  for (const list of ['choices', 'augments'] as const) {
+    content.append(node('h2', 'section-heading', list === 'choices' ? '强化三选一 · 手动填候选' : '已选强化 · 点名称更换'))
+    game[list].forEach((id, slot) => {
+      const aug = augments.get(id)
+      const round = list === 'choices' ? `候选 ${slot + 1}` : rounds[slot]
+      const choose = action(`${round} · ${aug?.name || (list === 'choices' ? '选择' : '补记')}`, () => { editing = { list, slot }; render() }, 'guide-action guide-grow')
+      const line = rowOf(choose)
+      if (aug) {
+        const grade = ranking?.groups.find(group => group.content.some(entry => entry.id === id))?.label ?? '未评级'
+        line.append(node('strong', 'sub', grade))
+        if (list === 'choices') {
+          const take = action('选它', () => {
+            const index = game.augments.indexOf('')
+            if (index >= 0) { game.augments[index] = id; game.choices.fill(''); render() }
+          })
+          take.disabled = !game.augments.includes('') || game.augments.includes(id)
+          line.append(take)
+        }
+        line.append(action('删', () => { game[list][slot] = ''; render() }))
+      }
+      content.append(line)
+      if (aug) {
+        const linked = locked && (matchesTrait(locked, aug) || (locked === comp && aug.name && detail?.opggGuide?.augmentPriority?.includes(aug.name)))
+        content.append(node('p', 'guide-text', `${linked ? '锁阵关联 · ' : ''}${aug.desc || '说明暂缺'}`))
+      }
+    })
+  }
+}
+
 function render() {
   publishIdentity()
-  content.classList.toggle('is-tools', tab === 'tools')
+  shortcuts.hidden = !comp || !!snapshotFailure || poolLoading
+  const pinnedRow = comps.find(row => row.compId === game.pinned)
+  fixed.hidden = !pinnedRow
+  fixed.textContent = pinnedRow ? `已固定 · ${nameOf(pinnedRow)}` : ''
+  fixed.setAttribute('aria-pressed', String(!!pinnedRow && pinnedRow === comp && tab === 'guide'))
   if (degraded) content.setAttribute('aria-description', '数据未通过资格核对，仅只读展示')
+  else content.removeAttribute('aria-description')
+  content.classList.toggle('is-tools', tab === 'tools')
   // 工具是独立网页，不经过阵容/快照状态门；数据回调重绘时保留现有 iframe。
   if (tab === 'tools') {
     content.setAttribute('aria-busy', 'false')
@@ -792,7 +1145,8 @@ function render() {
     return
   }
   disposeTools()
-  content.replaceChildren()
+  // 错误、未匹配及载入态也必须保留可读的快照身份和来源。
+  content.replaceChildren(facts)
   content.setAttribute('aria-busy', String(poolLoading || (!!comp && detailState === 'loading')))
   if (poolLoading) {
     content.append(statePanel('正在核验本机数据…', snapshot ? `候选未发布；仍保留 ${identityText(snapshot)}。` : '尚无已核快照；不会按旧赛季偏好填充正式数据。'))
@@ -815,15 +1169,19 @@ function render() {
     content.append(statePanel('此快照的新读取已中止', `${errorMessage(snapshotFailure)}\n保留的仅是 ${identityText(snapshot)}。\n${syncHelp}`, () => { void loadPool() }))
     return
   }
-  if (detailState === 'loading') content.append(statePanel('正在读取阵容…', '同一已核快照的详情逐项核验中'))
+  if (tab === 'picks') drawPicks()
+  else if (tab === 'augments') drawAugments()
+  else if (detailState === 'loading') content.append(statePanel('正在读取阵容…', '同一已核快照的详情逐项核验中'))
   else if (detailState === 'error') content.append(statePanel('详情读取失败', errorMessage(detailError), () => { void select(comp?.compId) }))
   else if (detailSnapshot === snapshot) {
     if (tab === 'board') drawBoard()
     else if (tab === 'items') drawItems()
+    else if (tab === 'guide') drawGuide(comp)
     else drawOptions(tab === 'early')
     appendProvenance()
     appendLookupDisclosure()
   }
+  content.append(facts)
   content.scrollTop = 0
 }
 async function select(id?: string | null) {
@@ -936,18 +1294,24 @@ tabs.addEventListener('click', (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-tab]')
   const next = button?.dataset.tab
   if (next !== 'board' && next !== 'items' && next !== 'early' && next !== 'late' && next !== 'tools') return
+  go(next)
+})
+function go(next: Tab, draw = true) {
+  editing = undefined
+  const button = document.getElementById(`tab-${next}`)
+  shortcuts.querySelectorAll('button').forEach(entry => entry.setAttribute('aria-pressed', String(entry === button)))
   if (next === 'tools' && tab !== 'tools') previousContentTab = tab
   if (tab === 'tools' && next !== 'tools') disposeTools()
   tab = next
   tabs.querySelectorAll('button').forEach((entry) => {
     entry.classList.toggle('active', entry === button)
     entry.setAttribute('aria-selected', String(entry === button))
-    entry.tabIndex = entry === button ? 0 : -1
+    entry.tabIndex = entry === button || (button && shortcuts.contains(button) && entry.dataset.tab === 'board') ? 0 : -1
   })
-  content.setAttribute('aria-labelledby', button!.id)
-  render()
-})
-async function loadPool() {
+  content.setAttribute('aria-labelledby', `tab-${next}`)
+  if (draw) render()
+}
+async function loadPool(refreshId?: string) {
   const token = ++request
   poolLoading = true
   poolFailure = null
@@ -979,6 +1343,15 @@ async function loadPool() {
       .filter((row): row is OverlayComp => typeof row.compId === 'string' && row.compId.length > 0)
     if (token !== request) return
     // handle、lookup、pool、selected 与 detail 的世代在同一同步段切换，不发布半份 B。
+    if (snapshot?.identity.bundleSha256 !== handle.identity.bundleSha256 || !handle.identity.bundleSha256) game = newGame()
+    editing = undefined
+    groupIndex = 0
+    guides = undefined
+    ranking = undefined
+    extraState.clear()
+    augments = new Map((lookups.augments ?? []).flatMap(aug => aug.apiName && !aug.disabled ? [[aug.apiName, aug] as const] : []))
+    const groups = (handle.documents['api/augments.json'] as ApiResponse<TierList[]> | undefined)?.data
+    tiers = Array.isArray(groups) ? groups.filter(group => group.content?.length) : []
     snapshot = handle
     units = nextUnits
     traits = nextTraits
@@ -1012,7 +1385,7 @@ async function loadPool() {
       return
     }
     const params = new URLSearchParams(location.search)
-    await select(params.has('comp') ? params.get('comp') : undefined)
+    await select(refreshId ?? (params.has('comp') ? params.get('comp') : undefined))
   }
   catch (error) {
     if (token !== request) return

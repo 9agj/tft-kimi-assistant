@@ -150,8 +150,45 @@ button { border: 1px solid transparent; background: transparent; }
   .units { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
   .kimi-item-icon { width: 36px; height: 36px; }
 }
-@media (orientation: landscape) and (max-height: 430px) {
-  .board-row { max-width: clamp(210px, calc((100dvh - 224px) * 1.6), 312px); }
+/* 把高度留给攻略：战绩及完整来源随正文滚动，长标题可横滑。 */
+#overlay .overlay-header { display: flex; align-items: center; padding: 0 4px; }
+#overlay #comp-picker { flex: 1; min-width: 0; }
+#overlay .picker-kicker { display: none; }
+#overlay #comp-name { white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+.guide-nav { display: flex; gap: 1px; min-width: 0; }
+.guide-fixed { max-width: 88px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.guide-action, .guide-gear, .guide-pick { min-width: 44px; min-height: 44px; padding: 4px; border-radius: 6px; font-size: 12px; border-color: var(--km-border); overflow-wrap: anywhere; }
+.guide-nav .guide-action { border-color: transparent; color: var(--km-accent); }
+.guide-action[aria-pressed='true'], .guide-gear[aria-pressed='true'] { background: var(--km-surface-selected); border-color: var(--km-accent); color: var(--km-accent); font-weight: 700; }
+.guide-line { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; }
+.guide-line .guide-line { margin: 0; }
+.guide-line > .unit { flex: 1; flex-direction: row; text-align: left; }
+.guide-line .unit-labels { align-items: start; }
+.guide-grow { flex: 1 1 70px; overflow-wrap: anywhere; }
+.guide-count { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
+.guide-pick { flex: 1 1 120px; display: flex; align-items: center; gap: 6px; padding: 6px; text-align: left; background: var(--km-surface); }
+.guide-pick small { display: block; margin-top: 2px; color: var(--km-text-secondary); font-size: 11px; }
+.guide-tempo, .guide-text { font-size: 12px; line-height: 1.6; margin: 4px 0 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.guide-tempo { color: var(--km-warning); }
+.guide-gear { width: calc((100% - 12px) / 3); padding: 2px; }
+.guide-gear .item-tile { width: 100%; }
+.augment-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 4px; }
+#overlay #comp-menu { position: fixed; top: 44px; bottom: 0; max-height: none; overflow-y: auto; }
+#overlay #comp-options { flex: none; overflow: visible; }
+#overlay .picker-arrow { width: 7px; height: 7px; margin: 0 4px; font-size: 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#overlay #comp-picker[aria-expanded='true'] .picker-arrow { transform: rotate(225deg); }
+#overlay .board-row { max-width: clamp(151px, calc((100dvh - 145px) * 1.6), 312px); }
+@media (max-height: 310px) {
+  #overlay .menu-heading { display: none; }
+  #overlay #tier-filters { display: flex; padding: 2px; overflow-x: auto; }
+  #overlay #source-filters { padding: 2px; }
+  #overlay .tools-bar { flex-wrap: nowrap; overflow-x: auto; padding: 0; gap: 3px; }
+  #overlay .tools-title { display: none; }
+  #overlay .tools-stage { gap: 2px; }
+  #overlay #content.is-tools { padding: 0; }
+}
+@media (max-height: 190px) {
+  #overlay:has(.is-tools) #tabs { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .picker-arrow { transition: none; } }
 
