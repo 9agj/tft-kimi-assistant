@@ -127,8 +127,11 @@ function checkEvidence(e, family, issues) {
   for (const [p, v] of Object.entries(e.observed)) {
     if (!allowedPointer(family, p)) issue(issues, 'ELIGIBILITY_INVALID', p)
     if (p === '/resolved_patch' && (!object(v) || Object.keys(v).some(k => !['patch', 'b_patch_version'].includes(k)))) issue(issues, 'ELIGIBILITY_INVALID', p)
-    // A repeated ancestor/descendant projection cannot disagree about raw JSON.
-    for (const [q, w] of Object.entries(e.observed)) if (p !== q && p.startsWith(`${q}/`) && !equal(at({ observed: { [q]: w } }, p), v)) issue(issues, 'SOURCE_BINDING_MISMATCH', p)
+    // 祖先只可能出现在斜杠边界；逐级核对，避免悬浮窗启动时反复扫描整张证据表。
+    for (let slash = p.indexOf('/'); slash !== -1; slash = p.indexOf('/', slash + 1)) {
+      const q = p.slice(0, slash)
+      if (own(e.observed, q) && !equal(at({ observed: { [q]: e.observed[q] } }, p), v)) issue(issues, 'SOURCE_BINDING_MISMATCH', p)
+    }
     leaves(v, p, (value, pointer) => {
       if (!allowedPointer(family, pointer) && !/^\/resolved_patch\/(patch|b_patch_version)$/.test(pointer)
         && !/^\/metadata\/(generation|active)\/population\/tiers\/\d+$/.test(pointer)) issue(issues, 'ELIGIBILITY_INVALID', pointer)
@@ -258,13 +261,17 @@ export function assessAcquisition(input) {
 }
 
 const poolIds = e => projected(e, /^\/results\/data\/cluster_details\/\d+\/Cluster$/).map(([p, v]) => [p.split('/')[4], v])
-function sourceEvidence(s, family) {
+function sourceEvidence(s, family, parents) {
   if (s?.state !== 'verified' || s.family !== family || s.ruleId !== SOURCE_RULES[family] || !Array.isArray(s.evidence)) return []
   // Only independent parents are consumed here. Recompute instead of trusting state:true.
   if (!['lookup', 'metatft-pool', 'opgg-stats'].includes(family)) return []
+  // Private to one synchronous assessment; never reuse a decision across snapshots or calls.
+  if (parents.has(s)) return parents.get(s)
   const checked = assessSourceEligibility({ family, captures: s.evidence, converterFacts: s.converters, crossCheckFacts: s.crossCheck })
-  if (family === 'lookup' && (s.method !== checked.method || !equal(s.crossCheck, checked.crossCheck))) return []
-  return checked.state === 'verified' ? checked.evidence : []
+  const matches = family !== 'lookup' || (s.method === checked.method && equal(s.crossCheck, checked.crossCheck))
+  const evidence = matches && checked.state === 'verified' ? checked.evidence : []
+  parents.set(s, evidence)
+  return evidence
 }
 // Q1 的阵容身份也用于基础核对。详情自身的 lookup 前置只在来源门检查。
 function metaClusterIdentity(family, e, u, parents, issues) {
@@ -310,7 +317,7 @@ function metaRowIdentity(family, e, issues) {
   if (family === 'metatft-ranking' && at(e, '/tier_list_set') !== 'TFTSet19') issue(issues, at(e, '/tier_list_set') == null ? 'SOURCE_UNKNOWN' : 'SOURCE_NON_S19', '/tier_list_set')
   return { table: spec.table, ids: new Map(rows) }
 }
-function metaPredicate(family, e, related, issues) {
+function metaPredicate(family, e, related, issues, parentCache) {
   const endpoint = META_ENDPOINTS[family]
   const u = safeUrl(e.request?.url)
   if (!u || e.request.method !== 'GET' || u.hostname !== 'api-hc.metatft.com' || u.pathname !== endpoint) issue(issues, 'SOURCE_UNKNOWN', '/request/url')
@@ -336,15 +343,15 @@ function metaPredicate(family, e, related, issues) {
   if (at(e, '/tft_set') !== 'TFTSet19') issue(issues, at(e, '/tft_set') == null ? 'SOURCE_UNKNOWN' : 'SOURCE_NON_S19', '/tft_set')
   if (!ranked(at(e, '/queue_id'))) issue(issues, pbeValue(at(e, '/queue_id')) ? 'SOURCE_PBE' : 'SOURCE_UNKNOWN', '/queue_id')
   const parents = family === 'metatft-stats' || family === 'metatft-detail'
-    ? Object.values(related).flatMap(s => sourceEvidence(s, 'metatft-pool')) : []
+    ? Object.values(related).flatMap(s => sourceEvidence(s, 'metatft-pool', parentCache)) : []
   metaClusterIdentity(family, e, u, parents, issues)
-  if (family === 'metatft-detail' && !Object.values(related).some(s => sourceEvidence(s, 'lookup').length)) issue(issues, 'SOURCE_UNKNOWN', '/relatedSources/lookup')
+  if (family === 'metatft-detail' && !Object.values(related).some(s => sourceEvidence(s, 'lookup', parentCache).length)) issue(issues, 'SOURCE_UNKNOWN', '/relatedSources/lookup')
   metaRowIdentity(family, e, issues)
 }
 function generation(e) {
   return Object.fromEntries(['set', 'patch', 'artifactVersion', 'runId'].map(k => [k, at(e, `/metadata/generation/${k}`)]))
 }
-function opggPredicate(family, e, related, issues) {
+function opggPredicate(family, e, related, issues, parentCache) {
   const u = safeUrl(e.request?.url)
   const match = u?.pathname.match(/^\/api\/v4\/decks(?:\/([a-f0-9]{32})(\/statistics\/build-up)?)?$/)
   if (!u || u.hostname !== 'tft-api.op.gg' || e.request.method !== 'GET' || !match) { issue(issues, 'SOURCE_UNKNOWN', '/request/url'); return }
@@ -366,7 +373,7 @@ function opggPredicate(family, e, related, issues) {
   if (!ids.length || ids.some(id => typeof id !== 'string' || !/^[a-f0-9]{32}$/.test(id)) || unique(ids).length !== ids.length) issue(issues, 'SOURCE_BINDING_MISMATCH', '/data/id')
   if (!isList) {
     if (u.searchParams.get('version') !== g.artifactVersion || u.searchParams.get('runId') !== g.runId || (!buildup && at(e, '/data/id') !== match[1])) issue(issues, 'SOURCE_BINDING_MISMATCH', '/request/identity')
-    const parents = Object.values(related).flatMap(s => sourceEvidence(s, 'opgg-stats')).filter(p => {
+    const parents = Object.values(related).flatMap(s => sourceEvidence(s, 'opgg-stats', parentCache)).filter(p => {
       const pg = generation(p)
       return ['artifactVersion', 'runId'].every(k => text(g[k]) && pg[k] === g[k]) && (g.patch === undefined || pg.patch === g.patch) && (g.set === undefined || pg.set === g.set) && projected(p, /^\/data\/\d+\/id$/).some(([, id]) => id === match[1])
     })
@@ -387,7 +394,10 @@ function opggPredicate(family, e, related, issues) {
     }
   }
 }
-export function assessSourceEligibility({ family, captures = [], relatedSources = {}, converterFacts = [], crossCheckFacts } = {}) {
+export function assessSourceEligibility(input = {}) {
+  return assessSource(input, new WeakMap())
+}
+function assessSource({ family, captures = [], relatedSources = {}, converterFacts = [], crossCheckFacts }, parentCache) {
   const issues = [], known = typeof family === 'string' && own(SOURCE_RULES, family)
   if (!known) issue(issues, 'SOURCE_UNKNOWN', '/family')
   const evidence = Array.isArray(captures) ? clone(captures) : []
@@ -401,8 +411,8 @@ export function assessSourceEligibility({ family, captures = [], relatedSources 
     ids.add(e?.id)
     if (e?.httpStatus !== 200 || !known || !object(e?.observed)) continue
     if (family === 'lookup' || family.includes('unproven') || ['metatft-catalog', 'opgg-recommended'].includes(family) || family.startsWith('datatft-')) issue(issues, 'SOURCE_UNKNOWN', '/formal-release-proof')
-    else if (family.startsWith('metatft-')) metaPredicate(family, e, object(relatedSources) ? relatedSources : {}, issues)
-    else opggPredicate(family, e, object(relatedSources) ? relatedSources : {}, issues)
+    else if (family.startsWith('metatft-')) metaPredicate(family, e, object(relatedSources) ? relatedSources : {}, issues, parentCache)
+    else opggPredicate(family, e, object(relatedSources) ? relatedSources : {}, issues, parentCache)
   }
   // A source key is one identity version, not a bag of unrelated successful requests.
   for (const pointer of ['/tft_set', '/cluster_id', '/metadata/generation/runId', '/metadata/generation/artifactVersion']) {
@@ -931,10 +941,10 @@ function recomputeSources(declared, issues) {
   if (!object(declared)) { issue(issues, 'ELIGIBILITY_MISSING', 'api/meta.json/eligibility/sources'); return sources }
   const order = ['lookup', 'metatft-pool', 'metatft-stats', 'metatft-catalog', 'metatft-units', 'metatft-items', 'metatft-ranking', 'opgg-stats', 'opgg-detail', 'opgg-build-up', 'metatft-detail', 'opgg-recommended', 'datatft-list', 'datatft-guide', 'datatft-positions', 'datatft-tips']
   const entries = Object.entries(declared).sort((a, b) => (order.indexOf(a[1]?.family) + 1 || 99) - (order.indexOf(b[1]?.family) + 1 || 99))
-  const converterHashes = new Map(), evidenceHashes = new Map()
+  const converterHashes = new Map(), evidenceHashes = new Map(), parentCache = new WeakMap()
   for (const [id, raw] of entries) {
     if (!text(id) || !object(raw)) { issue(issues, 'ELIGIBILITY_INVALID', `api/meta.json/eligibility/sources/${escape(id)}`); continue }
-    const computed = assessSourceEligibility({ family: raw.family, captures: raw.evidence, converterFacts: raw.converters, relatedSources: sources, crossCheckFacts: raw.crossCheck })
+    const computed = assessSource({ family: raw.family, captures: raw.evidence, converterFacts: raw.converters, relatedSources: sources, crossCheckFacts: raw.crossCheck }, parentCache)
     sources[id] = computed
     if (computed.method === 'cross-check' && id !== 'lookup') issue(issues, 'SOURCE_BINDING_MISMATCH', 'api/meta.json/eligibility/sources', id)
     if (raw.ruleId !== computed.ruleId || !own(SOURCE_RULES, raw.family ?? '')) issue(issues, 'SOURCE_UNKNOWN', `api/meta.json/eligibility/sources/${escape(id)}/ruleId`)

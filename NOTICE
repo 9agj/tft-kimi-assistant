@@ -4,6 +4,11 @@
 
 本项目全部自有代码（`android/`、`server/`、`tools/`、`tests/`、`frontend/`、`docs/` 与根目录文档）以 MIT 协议发布，全文见 [LICENSE](LICENSE)。
 
+## 悬浮窗攻略参考
+
+移动端攻略交互参考 [TFT Decision Engine](https://github.com/Nekodake/TFT_Decision_Engine)，以 Android 和 TypeScript 实现，不含桌面视觉识别模块。
+Copyright (c) 2026 TFT Decision Engine (TDE) Contributors，MIT 许可条款见 [LICENSE](LICENSE)。
+
 ## 第三方数据与素材
 
 - **游戏数据**：由公开数据接口抓取，用于个人查询用途。数据版权归数据提供方所有。
