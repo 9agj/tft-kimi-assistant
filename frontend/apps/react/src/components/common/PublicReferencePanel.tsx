@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { publicGroup } from '../../../../../../shared/feed-policy.mjs'
 import { CompStats } from '@/pages/CompsPage/components/CompStats'
 import { SearchInput } from './SearchInput'
 import AssetImage from './AssetImage'
@@ -15,7 +16,8 @@ interface Entry {
   builds?: string[]
   stats?: { avg: number, firstRate: number, top4Rate: number, pickRate?: number, count?: number }
 }
-interface Group { source: Source, patch?: string, scope: string, updated?: string, fetchedAt: string, entries: Entry[] }
+interface Group { source: Source, kind?: string, patch: string, scope: string, updated?: string, fetchedAt: string, entries: Entry[] }
+const groupId = (group: Group) => `${group.source}:${group.kind ?? 'stats'}`
 
 function record(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value)
@@ -24,7 +26,7 @@ function isGroup(value: unknown): value is Group {
   if (!record(value) || typeof value.source !== 'string' || !Object.hasOwn(labels, value.source)
     || typeof value.scope !== 'string' || typeof value.fetchedAt !== 'string' || !Number.isFinite(Date.parse(value.fetchedAt))
     || (value.updated != null && (typeof value.updated !== 'string' || !Number.isFinite(Date.parse(value.updated))))
-    || (value.patch != null && typeof value.patch !== 'string')) return false
+    || !publicGroup(value)) return false
   const origin = origins[value.source as Source]
   return Array.isArray(value.entries) && value.entries.length > 0 && value.entries.length <= 200 && value.entries.every((entry: unknown) => {
     if (!record(entry) || typeof entry.id !== 'string' || typeof entry.title !== 'string' || typeof entry.url !== 'string'
@@ -40,13 +42,15 @@ function isGroup(value: unknown): value is Group {
 
 export function PublicReferencePanel() {
   const [groups, setGroups] = useState<Group[]>()
-  const [selected, setSelected] = useState(0)
+  const [selected, setSelected] = useState('')
   const [query, setQuery] = useState('')
   useEffect(() => {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 16000)
+    let controller: AbortController | undefined
     let active = true
     async function load() {
+      if (controller || document.hidden) return
+      controller = new AbortController()
+      const timer = setTimeout(() => controller?.abort(), 16000)
       try {
         const base = import.meta.env.VITE_API_BASE_URL || document.baseURI
         const response = await fetch(new URL('./public-lineups.json', new URL(base, document.baseURI)), { cache: 'no-store', signal: controller.signal })
@@ -54,19 +58,26 @@ export function PublicReferencePanel() {
         if (active) setGroups(Array.isArray(data) ? data.filter(isGroup) : [])
       }
       catch { if (active) setGroups([]) }
-      finally { clearTimeout(timer) }
+      finally { clearTimeout(timer); controller = undefined }
     }
     void load()
-    return () => { active = false; clearTimeout(timer); controller.abort() }
+    const interval = setInterval(load, 15 * 60000)
+    document.addEventListener('visibilitychange', load)
+    return () => {
+      active = false
+      clearInterval(interval)
+      document.removeEventListener('visibilitychange', load)
+      controller?.abort()
+    }
   }, [])
   if (!groups) return <p className="km-inline-note" role="status">正在读取公开阵容…</p>
-  const group = groups[selected]
+  const group = groups.find(item => groupId(item) === selected) ?? groups[0]
   if (!group) return <p className="km-inline-note" role="status">公开阵容暂不可用，请稍后重试。</p>
   const entries = group.entries.filter(row => !query || [row.title, ...row.units.map(unit => unit.name)].some(text => text.includes(query)))
   return <section className="km-reference" aria-label="公开阵容参考">
     <div className="km-search-row">
-      <select className="km-filter-toggle" aria-label="公开阵容来源" value={selected} onChange={event => setSelected(Number(event.target.value))}>
-        {groups.map((item, index) => <option key={item.scope} value={index}>{labels[item.source]}{item.source === 'metatft' ? '' : item.entries[0]?.stats ? ' 统计' : item.source === 'opgg' ? ' 推荐' : ' 攻略'}</option>)}
+      <select className="km-filter-toggle" aria-label="公开阵容来源" value={groupId(group)} onChange={event => setSelected(event.target.value)}>
+        {groups.map(item => <option key={groupId(item)} value={groupId(item)}>{labels[item.source]}{item.source === 'opgg' ? item.kind === 'recommended' ? ' 推荐' : ' 统计' : ''} · {item.patch}</option>)}
       </select>
       <SearchInput placeholder="阵容、英雄" onSearchChange={setQuery} />
     </div>

@@ -4,7 +4,7 @@ export type SourceFamily =
   | 'lookup' | 'metatft-pool' | 'metatft-stats' | 'metatft-catalog'
   | 'metatft-units' | 'metatft-items' | 'metatft-detail' | 'metatft-ranking'
   | 'opgg-stats' | 'opgg-detail' | 'opgg-build-up' | 'opgg-recommended'
-  | 'datatft-list' | 'datatft-guide' | 'datatft-positions'
+  | 'datatft-list' | 'datatft-guide' | 'datatft-positions' | 'datatft-tips'
 export interface EligibilitySummary {
   schemaVersion: 1
   policy: 's19-live-crosscheck-v2'

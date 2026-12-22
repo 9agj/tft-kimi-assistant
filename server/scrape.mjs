@@ -8,8 +8,11 @@ import { transformAugmentRanking, emptyAugmentRanking, AUGMENT_RANKING_URL } fro
 import { applyDatatft } from './datatft-apply.mjs'
 import { collectOpgg } from './opgg.mjs'
 import { appendOpgg, summarizeDetailCoverage } from './opgg-model.mjs'
+import { currentPatch, publicGroup, cleanIdentity } from '../shared/feed-policy.mjs'
+import { publicLineups, readDataTft } from './public-lineups.mjs'
 import { assessSourceEligibility, assessAcquisition, assertSnapshotEligibility, EligibilityError } from '../shared/snapshot-eligibility.mjs'
 import { loadLookupEvidence, crossCheckLookup } from './lookup-cross-check.mjs'
+import { SNAPSHOT_LIMITS, verifySnapshotAt } from './snapshot-validation.mjs'
 
 const ROOT = process.env.KIMI_ROOT ?? '/opt/tft-kimi'
 const BASE = 'https://api-hc.metatft.com'
@@ -21,7 +24,7 @@ const DETAIL_URL = (clusterId, compId) => `${BASE}/tft-comps-api/comp_details?qu
 const POLICY = 's19-live-crosscheck-v2'
 const DETAIL_FACETS = ['counters', 'final_level', 'item', 'trends', 'positioning', 'positioningCandidates',
   'options', 'early_options', 'builds', 'opggGuide', 'guides', 'boardObjects']
-const DATATFT_FAMILIES = ['datatft-list', 'datatft-guide', 'datatft-positions']
+const DATATFT_FAMILIES = ['datatft-list', 'datatft-guide', 'datatft-positions', 'datatft-tips']
 const OPGG_FAMILIES = ['opgg-stats', 'opgg-detail', 'opgg-build-up', 'opgg-recommended']
 
 const hash = b => crypto.createHash('sha256').update(b).digest('hex')
@@ -69,7 +72,7 @@ async function fetchCaptured(url, { fetchImpl = fetch, retries = 2, method = 'GE
   for (let attempt = 0; ; attempt++) {
     try {
       const r = await fetchImpl(url, {
-        method,
+        method, redirect: 'error',
         headers: { 'User-Agent': 'tft-kimi-assistant/1.0 (S19 reference data)', Accept: 'application/json', ...headers },
         ...(body === undefined ? {} : { body }),
         signal: AbortSignal.timeout(35000),
@@ -223,25 +226,22 @@ function bindingsFor(docs, comps, details, datatft) {
   return bindings
 }
 
-function filesFromDocuments(documents) {
-  return [...documents].map(([name, doc]) => {
-    const bytes = Buffer.from(JSON.stringify(doc))
-    return { path: `api/${name}`, size: bytes.length, sha256: hash(bytes) }
-  })
-}
-
-function factsFromDocuments(documents) {
-  const facts = {}
+// 资格派生会替换 meta.eligibility。草稿与定稿分开编码，定稿字节同时用于摘要和落盘。
+export function encodeSnapshotDocuments(documents) {
+  const buffers = new Map()
+  const files = []
   for (const [name, doc] of documents) {
     const bytes = Buffer.from(JSON.stringify(doc))
-    facts[`api/${name}`] = { size: bytes.length, sha256: hash(bytes) }
+    buffers.set(name, bytes)
+    files.push({ path: `api/${name}`, size: bytes.length, sha256: hash(bytes) })
   }
-  return facts
+  return { buffers, files }
 }
 
-function snapshotInput(manifest, documents) {
-  return { manifest, documents: Object.fromEntries([...documents].map(([name, doc]) => [`api/${name}`, doc])),
-    fileFacts: factsFromDocuments(documents) }
+function snapshotInput(manifest, documents, buffers) {
+  const fileFacts = {}
+  for (const [name, bytes] of buffers) fileFacts[`api/${name}`] = { size: bytes.length, sha256: hash(bytes) }
+  return { manifest, documents: Object.fromEntries([...documents].map(([name, doc]) => [`api/${name}`, doc])), fileFacts }
 }
 
 // Draft and final documents differ by the summary itself. Never use the result
@@ -280,14 +280,17 @@ export async function finalizeSnapshotEligibility(manifest, documents, acquisiti
   manifest.acquisition = compactAcquisition(acquisition)
   const meta = documents.get('meta.json')
   if (meta) meta.acquisition = acquisition
-  manifest.files = filesFromDocuments(documents)
-  const derived = deriveSnapshotEligibility(snapshotInput(manifest, documents))
+  const draft = encodeSnapshotDocuments(documents)
+  manifest.files = draft.files
+  const derived = deriveSnapshotEligibility(snapshotInput(manifest, documents, draft.buffers))
   if (derived.status !== 'eligible' || derived.issues.length) throw new EligibilityError(derived)
   const { schemaVersion, policy, status, coverage, sources, bindings } = derived
   manifest.eligibility = { schemaVersion, policy, status, coverage }
   documents.get('meta.json').eligibility = { ...manifest.eligibility, sources, bindings }
-  manifest.files = filesFromDocuments(documents)
-  return assertSnapshotEligibility(snapshotInput(manifest, documents))
+  const final = encodeSnapshotDocuments(documents)
+  manifest.files = final.files
+  assertSnapshotEligibility(snapshotInput(manifest, documents, final.buffers))
+  return final.buffers
 }
 
 export async function collectIcons(lk, { download = get, cdnDir = path.join(ROOT, 'android/assets/cdn/file/metatft'), wait = sleep, log = console.log } = {}) {
@@ -320,6 +323,28 @@ export async function collectIcons(lk, { download = get, cdnDir = path.join(ROOT
   return { downloaded, failed }
 }
 
+// 定时发布只认实际落盘的包，不能仅凭生成时的内存对象切换 current。
+export async function publishVerifiedSnapshot(dataDir, manifest, lookupEvidenceRoot) {
+  const { version } = manifest
+  if (typeof version !== 'string' || !SNAPSHOT_LIMITS.version.test(version)) throw new Error('Invalid snapshot version')
+  const target = `snapshots/${version}`
+  const root = path.join(dataDir, target)
+  const result = await verifySnapshotAt({ root, layout: 'snapshot', lookupEvidenceRoot })
+  if (result.status !== 'eligible') throw new EligibilityError(result)
+  if (result.recalc.status !== 'verified' || !result.bundle?.checked
+    || result.version !== version || result.manifest.bundle.sha256 !== manifest.bundle.sha256) {
+    throw new EligibilityError({ issues: [{ code: 'CONTENT_BINDING_MISMATCH', path: 'manifest/bundle' }] })
+  }
+  const next = path.join(dataDir, `current.${crypto.randomUUID()}.next`)
+  await fs.symlink(target, next)
+  try {
+    await fs.rename(next, path.join(dataDir, 'current'))
+  } catch (error) {
+    await fs.unlink(next)
+    throw error
+  }
+}
+
 export async function runScrape(options = {}) {
   const root = options.root ?? ROOT
   const fetchImpl = options.fetchImpl ?? fetch
@@ -350,6 +375,13 @@ export async function runScrape(options = {}) {
     // A missing/broken seal fails here, before any transform or network fallback.
     const lookupEvidenceRoot = options.lookupEvidenceRoot ?? process.env.KIMI_LOOKUP_EVIDENCE_ROOT ?? path.join(dataDir, 'lookup-evidence')
     const checkedLookup = crossCheckLookup(await loadLookupEvidence(lookupEvidenceRoot))
+    // 冻结资格口径（lookup-cross-check / snapshot-eligibility）只封存并验证 DataTFT 19.1c 四表；
+    // 用户已确认 DataTFT 阵容榜单真实版本为 19.1c，按来源真实版本记录，不冒充 19.2b。
+    // 外层仍拒绝其它非当期版本。
+    const lookupPatch = checkedLookup.crossCheck.target?.patch
+    if (!currentPatch(lookupPatch) && lookupPatch !== '19.1c') {
+      throw new EligibilityError({ issues: [{ code: 'PATCH_CONFLICT', path: 'lookup/target/patch' }] })
+    }
     const lk = requireSet(checkedLookup.lookup), crossCheck = checkedLookup.crossCheck
     // The declared cross-check must be exactly what the sealed evidence alone recomputes: the
     // document transforms below append comps-level cascades to the live report, so snapshot the
@@ -382,7 +414,7 @@ export async function runScrape(options = {}) {
     let rankingCapture = null
     let rankingDoc = null
     try {
-      rankingCapture = await fetchCaptured(AUGMENT_RANKING_URL, { fetchImpl, retries, now })
+      rankingCapture = await captureRanking({ fetchImpl, retries, now })
       rankingDoc = rankingCapture.doc
     } catch (error) {
       warnings.push('Augment ranking fetch failed: ' + error.message)
@@ -401,9 +433,26 @@ export async function runScrape(options = {}) {
     } catch (error) {
       warnings.push('OPGG collect failed: ' + error.message)
     }
+    // OP.GG 推荐榜当前为 19.1（用户要求在公开参考中如实展示 19.1，不隐藏）；
+    // 正式 19.2 快照只收录当期 feed，推荐榜由 public-lineups 独立展示。
+    const opggRecommended = opgg?.doc?.sources?.recommended ?? null
+    const keepOpggRecommended = !opggRecommended || currentPatch(opggRecommended.sourceMeta?.patch)
+    if (opggRecommended && !keepOpggRecommended) {
+      const contributed = (opggRecommended.accepted ?? 0)
+        + (Array.isArray(opggRecommended.records?.comps) ? opggRecommended.records.comps.length : 0)
+        + (Array.isArray(opggRecommended.records?.details) ? opggRecommended.records.details.length : 0)
+        + (Array.isArray(opggRecommended.records?.buildUp) ? opggRecommended.records.buildUp.length : 0)
+      if (contributed > 0) {
+        throw new EligibilityError({ issues: [{ code: 'PATCH_CONFLICT', path: 'opgg/recommended' }] })
+      }
+      delete opgg.doc.sources.recommended
+      if (opgg.doc.counts) opgg.doc.counts.recommended = 0
+      warnings.push(`OPGG recommended patch ${opggRecommended.sourceMeta?.patch ?? 'unknown'} is public-only; excluded from snapshot`)
+    }
     const opggEligibility = opgg?.eligibility ?? {}
     const opggMap = [['opgg-stats', 'stats'], ['opgg-detail', 'detail'], ['opgg-build-up', 'buildUp'], ['opgg-recommended', 'recommended']]
     for (const [family, key] of opggMap) {
+      if (family === 'opgg-recommended' && opggRecommended && !keepOpggRecommended) continue
       sources[family] = opggEligibility[key] ?? assess(family, [], opggConverter)
     }
 
@@ -546,7 +595,10 @@ export async function runScrape(options = {}) {
       ['metatft-ranking', rankingEvidence],
       ['metatft-detail', detailCaptures],
     ]
-    for (const [family, key] of opggMap) acquisitionInputs.push([family, opggEligibility[key]?.evidence ?? []])
+    for (const [family, key] of opggMap) {
+      if (family === 'opgg-recommended' && opggRecommended && !keepOpggRecommended) continue
+      acquisitionInputs.push([family, opggEligibility[key]?.evidence ?? []])
+    }
     for (const family of DATATFT_FAMILIES) acquisitionInputs.push([family, datatftEligibility[family]?.evidence ?? []])
     const acquisitions = acquisitionInputs.map(([family, captures]) => assessAcquisition({ family, captures }))
     log(JSON.stringify({ event: 'acquisition', families: acquisitions.map(row => ({ family: row.family, state: row.state })) }))
@@ -609,14 +661,13 @@ export async function runScrape(options = {}) {
       bundle: { path: `snapshots/${version}/data.zip`, size: 1, sha256: '0'.repeat(64) },
     }
 
-    await finalizeSnapshotEligibility(manifest, documents, acquisitions)
+    const buffers = await finalizeSnapshotEligibility(manifest, documents, acquisitions)
 
     // Never reuse a previously published directory, even on two runs in the same second.
     await fs.mkdir(path.dirname(snapshot), { recursive: true })
     await fs.mkdir(snapshot)
     await fs.mkdir(path.join(snapshot, 'api', 'comps'), { recursive: true })
-    for (const [name, doc] of documents) {
-      const bytes = Buffer.from(JSON.stringify(doc))
+    for (const [name, bytes] of buffers) {
       const file = path.join(snapshot, 'api', name)
       await fs.mkdir(path.dirname(file), { recursive: true })
       await fs.writeFile(file, bytes)
@@ -624,11 +675,10 @@ export async function runScrape(options = {}) {
     await zipImpl(snapshot)
     const zipBytes = await fs.readFile(path.join(snapshot, 'data.zip'))
     manifest.bundle = { path: `snapshots/${version}/data.zip`, size: zipBytes.length, sha256: hash(zipBytes) }
-    const computed = assertSnapshotEligibility(snapshotInput(manifest, documents))
+    const computed = assertSnapshotEligibility(snapshotInput(manifest, documents, buffers))
     await atomic(path.join(snapshot, 'manifest.json'), manifest)
 
-    await fs.symlink(`snapshots/${version}`, path.join(dataDir, 'current.next'))
-    await fs.rename(path.join(dataDir, 'current.next'), path.join(dataDir, 'current'))
+    await publishVerifiedSnapshot(dataDir, manifest, lookupEvidenceRoot)
     await atomic(stateFile, { running: false, ok: true, ...manifest, files: undefined, bundle: undefined })
     const saved = (await fs.readdir(path.join(dataDir, 'snapshots'))).sort().reverse()
     for (const old of saved.slice(4)) await fs.rm(path.join(dataDir, 'snapshots', old), { recursive: true, force: true })
@@ -645,9 +695,94 @@ export async function runScrape(options = {}) {
   }
 }
 
+async function captureRanking(options) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const capture = await fetchCaptured(AUGMENT_RANKING_URL, options)
+    const doc = capture.doc
+    if (doc?.tft_set === SET && doc.tier_list_set === SET && [1100, '1100'].includes(doc.queue_id)
+      && (doc.patch == null || typeof doc.patch === 'string') && cleanIdentity(doc, doc.patch ?? null)) return capture
+  }
+  throw new Error('RANKING_SOURCE_REJECTED')
+}
+
+// 公开榜单、强化来源与正式包分别落盘。单源通过不能授予整包资格。
+export async function refreshSources(options = {}) {
+  const { root = ROOT, fetchImpl = fetch, now = Date.now, rankings = readDataTft } = options
+  const dir = path.join(root, 'data')
+  const rejected = []
+  const cooldown = path.join(dir, 'datatft-retry.json')
+  let datatft = { until: 0, failures: 0 }
+  async function guardedRankings() {
+    try {
+      const saved = JSON.parse(await fs.readFile(cooldown, 'utf8'))
+      if (!Number.isSafeInteger(saved.until) || !Number.isSafeInteger(saved.failures)) throw new Error('INVALID_STATE')
+      datatft = { until: saved.until, failures: saved.failures, code: [403,429,42000].includes(saved.code) ? saved.code : null }
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error
+    }
+    if (datatft.until > now()) throw new Error('COOLDOWN')
+    try {
+      const group = await rankings()
+      if (!publicGroup(group) || group.source !== 'datatft') throw new Error('INVALID_GROUP')
+      datatft = { until: 0, failures: 0 }
+      await atomic(cooldown, datatft)
+      return group
+    } catch (error) {
+      const failures = Math.min(datatft.failures + 1, 4)
+      const code = [403, 429, 42000].includes(error.code) ? error.code : null
+      const wait = error.retryAfter
+      const specified = /^\d+$/.test(wait) ? now() + Number(wait) * 1000 : Date.parse(wait)
+      const until = Math.max(now() + Math.min(24, 4 * 2 ** (failures - 1)) * 3600000,
+        Number.isSafeInteger(specified) ? specified : 0)
+      datatft = { code, until, failures }
+      await atomic(cooldown, datatft)
+      throw error
+    }
+  }
+  const collect = publicLineups(fetchImpl, now, guardedRankings, (kind, reason) => rejected.push({ kind, reason }), { scheduled: true })
+  const [groups, ranking] = await Promise.all([
+    collect().then(rows => rows.filter(publicGroup)),
+    captureRanking({ fetchImpl, now, retries: 1 }).then(async capture => {
+      const family = 'metatft-ranking'
+      const evidence = evidenceOf(family, AUGMENT_RANKING_URL, capture, observedMeta(family, capture.doc))
+      const converter = { id: 'server/augment-ranking.mjs', version: 't37', sha256: await shaFile(fileURLToPath(new URL('./augment-ranking.mjs', import.meta.url))) }
+      const result = assess(family, [evidence], [converter])
+      if (result.state !== 'verified') throw new Error('RANKING_SOURCE_REJECTED')
+      return { evidence, doc: capture.doc }
+    }).catch(error => {
+      rejected.push({ kind: 'metatft-ranking', reason: error.message === 'RANKING_SOURCE_REJECTED' ? 'INVALID_SOURCE' : 'UNAVAILABLE' })
+      return null
+    }),
+  ])
+  const accepted = []
+  for (const group of groups) {
+    if (byteLength([...accepted, group]) <= 1024 * 1024) accepted.push(group)
+    else rejected.push({ kind: group.kind ?? group.source, reason: 'SIZE_LIMIT' })
+  }
+  await atomic(path.join(dir, 'public-lineups.json'), accepted)
+  await atomic(path.join(dir, 'ranking-source.json'), ranking ?? { available: false })
+  const report = {
+    at: stamp(now), rejected, datatft, ranking: ranking?.evidence.sha256 ?? null,
+    groups: accepted.map(({ source, kind, patch, revision, entries }) => ({ source, kind, patch, revision, count: entries.length })),
+    snapshot: 'blocked',
+  }
+  try {
+    const result = await runScrape(options)
+    report.snapshot = result.status
+    report.version = result.version
+  } catch (error) {
+    report.snapshotError = error.code ?? error.name
+    report.snapshotIssue = error.issues?.[0]?.code ?? (error.path?.endsWith('/lookup-evidence.json') ? 'LOOKUP_EVIDENCE_MISSING' : 'SNAPSHOT_FAILED')
+  }
+  await atomic(path.join(dir, 'source-status.json'), report)
+  return report
+}
+
 async function main() {
-  const result = await runScrape()
-  return result
+  if (process.argv[2] !== '--refresh-sources') return runScrape()
+  const report = await refreshSources()
+  console.log(JSON.stringify(report))
+  if (report.snapshot !== 'eligible') process.exitCode = report.groups.length ? 2 : 1
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main().catch(e => {

@@ -914,6 +914,20 @@ test('t65 c 不能把伪 verified lookup 或未知规则声明升级', () => {
 })
 
 // t55：真实旧 unknown 样本保持拒绝；先用冻结旧核实跑本用例 red。
+test('t55 policy/rule：DataTFT四个族均登记但仍需正式证明', () => {
+  assert.deepEqual(['datatft-list', 'datatft-guide', 'datatft-positions', 'datatft-tips'].map(family => SOURCE_RULES[family]), [
+    'datatft-list-unproven-v1', 'datatft-guide-unproven-v1', 'datatft-positions-unproven-v1', 'datatft-tips-unproven-v1',
+  ])
+  const evidence = {
+    id: 'datatft-tips-1', sha256: 'a'.repeat(64), bytes: 2, capturedAt: '2026-12-04T00:00:00Z', httpStatus: 200,
+    request: { method: 'GET', url: 'https://api.datatft.com/team/findTips', identity: {} },
+    observed: { '/season': 19 },
+  }
+  const tips = assessSourceEligibility({ family: 'datatft-tips', captures: [evidence], converterFacts: byId['t26-015'].input.converterFacts })
+  assert.equal(tips.state, 'unknown')
+  assert.ok(tips.issues.some(i => i.code === 'SOURCE_UNKNOWN' && i.path === '/formal-release-proof'))
+})
+
 test('t55 policy/rule：lookup只认cross-check规则而不洗白旧包', () => {
   assert.equal(SOURCE_RULES.lookup, 'lookup-crosscheck-v1')
   const old = assessment('t26-001')

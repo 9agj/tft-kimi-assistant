@@ -81,3 +81,33 @@ test('retry re-reads unavailable manifest; historical PBE bytes remain ineligibl
   assert.ok(requests.includes('api/meta.json'), 'retry reaches actual historical CORE8 bytes')
   assert.ok(requests.every(path => !/^api\/comps\//.test(path)), 'bootstrap does not read detail paths')
 })
+
+test('外层正式且摘要相符也必须拒绝内层 PBE、19.1 和错误子补丁', async () => {
+  const client = createApiClient('http://127.0.0.1:1/api')
+  setApiClient(client)
+  for (const [metadata, code] of [
+    [{ patch: 'pbe' }, 'SOURCE_PBE'],
+    [{ release: 'rls-19.2.0.Set19.Shipping.pbe' }, 'SOURCE_PBE'],
+    [{ queue: 'PBE' }, 'SOURCE_PBE'],
+    [{ patch: '19.1c' }, 'PATCH_CONFLICT'],
+    [{ patchInfo: { base: '19.1', sub: 'c' } }, 'PATCH_CONFLICT'],
+    [{ patch: '19.2a' }, 'PATCH_CONFLICT'],
+  ]) {
+    const manifest = {
+      set: 'TFTSet19', queue: 'RANKED_TFT', patch: '19.2b', version: 'negative-only',
+      runtime: { available: false, display: 'degraded', reason: 'NO_ELIGIBLE_SNAPSHOT' },
+      files: [],
+    }
+    const docs = new Map()
+    for (const path of SNAPSHOT_BOOTSTRAP_PATHS) {
+      const body = Buffer.from(JSON.stringify({ success: true, data: path === 'api/lookups.json' ? { _metadata: metadata } : [] }))
+      docs.set(path, body)
+      manifest.files.push({ path, size: body.length, sha256: createHash('sha256').update(body).digest('hex') })
+    }
+    client.defaults.adapter = async config => {
+      const body = config.url.endsWith('manifest.json') ? Buffer.from(JSON.stringify(manifest)) : docs.get(`api/${config.url.replace(/^\//, '')}`)
+      return { status: 200, statusText: 'OK', config, headers: {}, data: arrayBuffer(body) }
+    }
+    await assert.rejects(getQualifiedSnapshot().catch(getLooseSnapshot), { code })
+  }
+})

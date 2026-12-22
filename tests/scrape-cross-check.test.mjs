@@ -68,7 +68,7 @@ test('scrape rejects the whole manifest before opening the first body or issuing
   }
 })
 
-test('scrape verifies the seal before network, then uses only sealed response bytes and preserves current on failure', async () => {
+test('scrape verifies the seal before network, then uses only sealed response bytes and preserves current on failure', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'tft-lookup-cross-check-'))
   const { data, markerHash } = await makeExistingSnapshot(root)
   const priorFetch = globalThis.fetch
@@ -87,9 +87,10 @@ test('scrape verifies the seal before network, then uses only sealed response by
     await unchanged(data, markerHash)
 
     const sealed = await loadLookupEvidence(fixtureRoot)
+    // 19.1c 是冻结封存 DataTFT 四表的真实版本（用户口径）；scrape 必须继续执行下游仅用封存字节的断言。
     const byUrl = new Map(sealed.captures.map(capture => [capture.record.url, capture]))
     const byId = new Map(sealed.captures.map(c => [c.record.id, c.record.url]))
-    const recommended = 'https://op.gg/zh-cn/tft/tier-list'
+    const recommended = 'https://op.gg/zh-cn/tft/challenger-picks'
     const stats = 'https://tft-api.op.gg/api/v4/decks?region=global&window=72'
     const missingDetail = 'https://api-hc.metatft.com/tft-comps-api/comp_details?queue=1100&cluster_id=430&comp=430015'
     const approved = ['001', '002', '003', '004', '006'].map(id => byId.get(`metatft-${id}`))

@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import crypto from 'node:crypto'
 import os from 'node:os'
 import path from 'node:path'
 import { collectOpgg, permittedUrl, OPGG_STATS_API } from '../server/opgg.mjs'
@@ -195,11 +196,20 @@ const makeDatatftRoot = () => {
   fs.writeFileSync(path.join(root, 'data/datatft/strategy/1.json'), JSON.stringify({ data: { core: 'x', tips: [] } }))
   return root
 }
-const capture = (url, observed) => ({
-  id: `c${Math.random().toString(36).slice(2)}`, sha256: 'a'.repeat(64), bytes: 2,
-  capturedAt: '2026-12-04T00:00:00Z', httpStatus: 200,
-  request: { method: 'POST', url, identity: {} }, observed,
-})
+const capture = (root, url, observed) => {
+  const id = `c${Math.random().toString(36).slice(2)}`
+  const body = Buffer.from('{}')
+  const digest = crypto.createHash('sha256').update(body).digest('hex')
+  const bodyPath = `evidence/${id}.json`
+  fs.mkdirSync(path.join(root, 'data/datatft/evidence'), { recursive: true })
+  fs.writeFileSync(path.join(root, 'data/datatft', bodyPath), body)
+  return {
+    id, sha256: digest, bytes: body.length,
+    capturedAt: '2026-12-04T00:00:00Z', httpStatus: 200,
+    request: { method: 'POST', url, identity: {} },
+    response: { status: 200, bodyPath, bodySha256: digest, bodyBytes: body.length }, observed,
+  }
+}
 const writeEvidence = (root, captures) => fs.writeFileSync(path.join(root, 'data/datatft/source-evidence.json'), JSON.stringify({ schemaVersion: 1, captures }))
 
 test('dataTFT without independent HTTP evidence is blocked before any comps/details mutation, with visible reasons', () => {
@@ -217,31 +227,34 @@ test('dataTFT without independent HTTP evidence is blocked before any comps/deta
   assert.deepEqual(Object.keys(r.bindings).sort(), ['datatft-guide', 'datatft-list', 'datatft-positions', 'datatft-tips'])
   assert.deepEqual(Object.keys(r.patchRefs).sort(), ['datatft-guide', 'datatft-list', 'datatft-positions', 'datatft-tips'])
   assert.ok(r.doc.rejected['datatft-list'].issues.some(i => i.code === 'SOURCE_UNKNOWN' && i.path === '/evidence'))
-  assert.ok(r.doc.rejected['datatft-tips'].issues.some(i => i.code === 'SOURCE_UNKNOWN' && i.path === '/family'))
+  assert.equal(r.doc.eligibility['datatft-tips'].state, 'unknown')
+  assert.ok(r.doc.rejected['datatft-tips'].issues.some(i => i.code === 'SOURCE_UNKNOWN' && i.path === '/evidence'))
 })
 
 test('dataTFT unknown/polluted families are rejected whole and never partially merged', () => {
   const root = makeDatatftRoot()
   writeEvidence(root, [
-    capture('https://api.datatft.com/team/list', { '/season': 19 }),
-    capture('https://api.datatft.com/team/findTips', { '/season': 19 }),
-    capture('https://api.datatft.com/team/strategy', { '/id': '1' }),
-    capture('https://api.datatft.com/data/explore', { '/version': '19.1' }),
+    capture(root, 'https://api.datatft.com/team/list', { '/season': 19 }),
+    capture(root, 'https://api.datatft.com/team/findTips', { '/season': 19 }),
+    capture(root, 'https://api.datatft.com/team/strategy', { '/id': '1' }),
+    capture(root, 'https://api.datatft.com/data/explore', { '/version': '19.1' }),
   ])
   const comps = [], details = new Map()
   const r = applyDatatft({ comps, details, lk: {}, root })
   assert.equal(r.blocked, true)
+  assert.equal(r.added, 0)
   assert.equal(comps.length, 0)
   assert.equal(details.size, 0)
   for (const family of ['datatft-list', 'datatft-guide', 'datatft-positions']) {
     assert.equal(r.doc.eligibility[family].state, 'unknown')
     assert.ok(r.doc.eligibility[family].issues.some(i => i.code === 'SOURCE_UNKNOWN' && i.path === '/formal-release-proof'))
   }
+  assert.equal(r.doc.rejected['datatft-tips'].reason, 'DATATFT_SOURCE_NOT_VERIFIED')
   assert.equal(r.doc.eligibility['datatft-tips'].state, 'unknown')
-  assert.ok(r.doc.eligibility['datatft-tips'].issues.some(i => i.path === '/family'))
+  assert.ok(r.doc.eligibility['datatft-tips'].issues.some(i => i.code === 'SOURCE_UNKNOWN' && i.path === '/formal-release-proof'))
 
   const pollutedRoot = makeDatatftRoot()
-  writeEvidence(pollutedRoot, [capture('https://api.datatft.com/team/list', { '/season': 19, '/patch': 'pbe' })])
+  writeEvidence(pollutedRoot, [capture(pollutedRoot, 'https://api.datatft.com/team/list', { '/season': 19, '/patch': 'pbe' })])
   const comps2 = [], details2 = new Map()
   const polluted = applyDatatft({ comps: comps2, details: details2, lk: {}, root: pollutedRoot })
   assert.equal(polluted.blocked, true)

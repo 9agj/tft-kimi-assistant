@@ -16,6 +16,7 @@ export const SOURCE_RULES = Object.freeze({
   'datatft-list': 'datatft-list-unproven-v1',
   'datatft-guide': 'datatft-guide-unproven-v1',
   'datatft-positions': 'datatft-positions-unproven-v1',
+  'datatft-tips': 'datatft-tips-unproven-v1',
 })
 const POLICY = 's19-live-crosscheck-v2'
 const HEX = /^[a-f0-9]{64}$/
@@ -928,7 +929,7 @@ function sourceStatusDocument(data, p, sources, issues) {
 function recomputeSources(declared, issues) {
   const sources = Object.create(null)
   if (!object(declared)) { issue(issues, 'ELIGIBILITY_MISSING', 'api/meta.json/eligibility/sources'); return sources }
-  const order = ['lookup', 'metatft-pool', 'metatft-stats', 'metatft-catalog', 'metatft-units', 'metatft-items', 'metatft-ranking', 'opgg-stats', 'opgg-detail', 'opgg-build-up', 'metatft-detail', 'opgg-recommended', 'datatft-list', 'datatft-guide', 'datatft-positions']
+  const order = ['lookup', 'metatft-pool', 'metatft-stats', 'metatft-catalog', 'metatft-units', 'metatft-items', 'metatft-ranking', 'opgg-stats', 'opgg-detail', 'opgg-build-up', 'metatft-detail', 'opgg-recommended', 'datatft-list', 'datatft-guide', 'datatft-positions', 'datatft-tips']
   const entries = Object.entries(declared).sort((a, b) => (order.indexOf(a[1]?.family) + 1 || 99) - (order.indexOf(b[1]?.family) + 1 || 99))
   const converterHashes = new Map(), evidenceHashes = new Map()
   for (const [id, raw] of entries) {
