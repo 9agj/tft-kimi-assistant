@@ -45,13 +45,14 @@ final class SnapshotEligibility {
         rules.put("datatft-list", "datatft-list-unproven-v1");
         rules.put("datatft-guide", "datatft-guide-unproven-v1");
         rules.put("datatft-positions", "datatft-positions-unproven-v1");
+        rules.put("datatft-tips", "datatft-tips-unproven-v1");
         SOURCE_RULES = Collections.unmodifiableMap(rules);
     }
 
     private static final List<String> FAMILY_ORDER = Arrays.asList(
             "lookup", "metatft-pool", "metatft-stats", "metatft-catalog", "metatft-units",
             "metatft-items", "metatft-ranking", "opgg-stats", "opgg-detail", "opgg-build-up",
-            "metatft-detail", "opgg-recommended", "datatft-list", "datatft-guide", "datatft-positions");
+            "metatft-detail", "opgg-recommended", "datatft-list", "datatft-guide", "datatft-positions", "datatft-tips");
 
     private static final List<String> CORE = Arrays.asList(
             "api/seasons.json", "api/lookups.json", "api/comps.json", "api/units.json",

@@ -7,7 +7,124 @@ import net from 'node:net'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { dataTftGuides, dataTftRankings, publicLineups, metaRows } from './public-lineups.mjs'
+import { dataTftGuides, dataTftRankings, publicLineups, metaRows, readDataTft } from './public-lineups.mjs'
+
+const fakeController = (nodes, current, selected = []) => async (url, init = {}) => {
+  if (!url.startsWith('http://127.0.0.1:9099/')) throw new Error('unexpected controller origin')
+  if ((init.method || 'GET') === 'PUT') {
+    selected.push(JSON.parse(init.body).name)
+    return Response.json({})
+  }
+  return Response.json({ all: nodes, now: current })
+}
+const fakeChromium = (responses, launchOptions = []) => ({
+  async launch(options) {
+    launchOptions.push(options)
+    const result = responses.shift()
+    return {
+      async newPage() {
+        const response = {
+          url: () => 'https://api.datatft.com/team/list',
+          request: () => ({ method: () => 'POST' }),
+          ok: () => true,
+          status: () => 200,
+          headers: () => result.headers || {},
+          json: async () => result.body,
+        }
+        return {
+          waitForResponse: async () => response,
+          goto: async () => ({ ok: () => true, status: () => 200, headers: () => ({}) }),
+          url: () => 'https://www.datatft.com/comps?season=19',
+          locator(selector) {
+            if (selector === '.comp-view') return { evaluate: async () => result.view }
+            return { or() { return this }, first() { return this }, waitFor: async () => {} }
+          },
+          getByText: () => ({ isVisible: async () => false }),
+        }
+      },
+      close: async () => {},
+    }
+  },
+})
+const validRankingView = {
+  heading: '热门阵容\nS19\n版本: 19.2b\n最近五天\n钻石及以上',
+  cards: [{ title: '护卫 贾克斯', tier: 'S', units: [{ name: '贾克斯' }], metrics: { 平均排名: '4.16', 登顶率: '18.8%', 前四率: '55.7%' } }],
+}
+
+test('DataTFT 代理轮换从当前节点下一位开始，42000 后仅切到另一节点', async () => {
+  const selected = [], launches = []
+  const result = { success: true, code: 1, patch: '19.2b', tft_set: 'TFTSet19', queue_id: 1100, data: [{ id: 1, title: '护卫 贾克斯', tier: 'S', heros: [{ id: '9191001', key: 'TFT19_Jax' }] }] }
+  const chromium = fakeChromium([
+    { body: { success: false, code: 42000, message: '2分钟后重试' } },
+    { body: result, view: validRankingView },
+  ], launches)
+  const group = await readDataTft({
+    proxy: { enabled: '1', url: 'http://127.0.0.1:1084', rotateGroup: 'TEST_ROTATE_A', controller: 'http://127.0.0.1:9099' },
+    chromium, controllerFetch: fakeController(['A', 'B', 'C'], 'A', selected), now: () => 1000,
+  })
+  assert.equal(group.entries.length, 1)
+  assert.deepEqual(selected, ['B', 'C'])
+  assert.equal(launches.length, 2)
+  assert.deepEqual(launches.map(x => x.proxy.server), ['http://127.0.0.1:1084', 'http://127.0.0.1:1084'])
+})
+
+test('DataTFT 全节点被 42000 拒绝时抛出 code 与 retryAfter，节点不重复', async () => {
+  const selected = []
+  const chromium = fakeChromium(Array.from({ length: 5 }, () => ({ body: { success: false, code: 42000, message: '2分钟后重试' } })))
+  await assert.rejects(readDataTft({
+    proxy: { enabled: 'yes', url: 'http://127.0.0.1:1084', rotateGroup: 'TEST_ROTATE_B', controller: 'http://127.0.0.1:9099' },
+    chromium, controllerFetch: fakeController(['A', 'B', 'C', 'D', 'E', 'F', 'G'], 'A', selected), now: () => 1000,
+  }), error => {
+    assert.equal(error.code, 42000)
+    assert.equal(error.retryAfter, new Date(121000).toISOString())
+    return true
+  })
+  assert.deepEqual(selected, ['B', 'C', 'D', 'E', 'F'], 'bounded to five unique nodes')
+  await assert.rejects(readDataTft({
+    proxy: { enabled: 'yes', url: 'http://127.0.0.1:1084', rotateGroup: 'TEST_ROTATE_B', controller: 'http://127.0.0.1:9099' },
+    chromium: fakeChromium([]), controllerFetch: fakeController(['A', 'B', 'C', 'D', 'E', 'F', 'G'], 'A', selected), now: () => 1000,
+  }), error => error.code === 42000 && error.retryAfter === new Date(121000).toISOString())
+  assert.deepEqual(selected, ['B', 'C', 'D', 'E', 'F'], 'cooldown skips previously rejected nodes')
+})
+
+test('DataTFT 代理开关关闭时直连，不查询控制器、不轮换节点', async () => {
+  const launches = []
+  const result = { success: true, code: 1, patch: '19.2b', tft_set: 'TFTSet19', queue_id: 1100, data: [{ id: 1, title: '护卫 贾克斯', tier: 'S', heros: [{ id: '9191001', key: 'TFT19_Jax' }] }] }
+  const group = await readDataTft({
+    proxy: { enabled: '0', url: 'http://127.0.0.1:1084', rotateGroup: 'TEST_ROTATE_OFF', controller: 'http://127.0.0.1:9099' },
+    chromium: fakeChromium([{ body: result, view: validRankingView }], launches),
+    controllerFetch: async () => { throw new Error('controller must not be called') },
+  })
+  assert.equal(group.entries.length, 1)
+  assert.equal(launches.length, 1)
+  assert.equal(Object.hasOwn(launches[0], 'proxy'), false)
+})
+
+test('systemd credential directory is authoritative; missing file disables env-only proxy', async () => {
+  const keys = ['CREDENTIALS_DIRECTORY', 'KIMI_DATATFT_PROXY_ENABLED', 'KIMI_DATATFT_PROXY_URL', 'KIMI_DATATFT_PROXY_ROTATE_GROUP', 'KIMI_DATATFT_PROXY_CONTROLLER']
+  const previous = Object.fromEntries(keys.map(key => [key, process.env[key]]))
+  try {
+    process.env.CREDENTIALS_DIRECTORY = path.join(tmpdir(), `missing-datatft-credential-${process.pid}`)
+    process.env.KIMI_DATATFT_PROXY_ENABLED = '1'
+    process.env.KIMI_DATATFT_PROXY_URL = 'http://127.0.0.1:1084'
+    process.env.KIMI_DATATFT_PROXY_ROTATE_GROUP = 'ENV_ONLY'
+    process.env.KIMI_DATATFT_PROXY_CONTROLLER = 'http://127.0.0.1:9099'
+    const launches = []
+    const result = { success: true, code: 1, patch: '19.2b', tft_set: 'TFTSet19', queue_id: 1100, data: [{ id: 1, title: '护卫 贾克斯', tier: 'S', heros: [{ id: '9191001', key: 'TFT19_Jax' }] }] }
+    const group = await readDataTft({
+      chromium: fakeChromium([{ body: result, view: validRankingView }], launches),
+      controllerFetch: async () => { throw new Error('credential failure must not call controller') },
+    })
+    assert.equal(group.entries.length, 1)
+    assert.equal(launches.length, 1)
+    assert.equal(Object.hasOwn(launches[0], 'proxy'), false)
+  } finally {
+    for (const key of keys) {
+      if (previous[key] === undefined) delete process.env[key]
+      else process.env[key] = previous[key]
+    }
+  }
+})
 
 test('DataTFT 榜单按页面标注读取百分比，不把出场率误当选取率', () => {
   const card = { title:'护卫 贾克斯', tier:'S', units:[{name:'贾克斯'}], metrics:{出场率:'0.41',前四率:'55.7%',登顶率:'18.8%',平均排名:'4.16'} }

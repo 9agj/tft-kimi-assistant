@@ -24,7 +24,7 @@ const DETAIL_URL = (clusterId, compId) => `${BASE}/tft-comps-api/comp_details?qu
 const POLICY = 's19-live-crosscheck-v2'
 const DETAIL_FACETS = ['counters', 'final_level', 'item', 'trends', 'positioning', 'positioningCandidates',
   'options', 'early_options', 'builds', 'opggGuide', 'guides', 'boardObjects']
-const DATATFT_FAMILIES = ['datatft-list', 'datatft-guide', 'datatft-positions']
+const DATATFT_FAMILIES = ['datatft-list', 'datatft-guide', 'datatft-positions', 'datatft-tips']
 const OPGG_FAMILIES = ['opgg-stats', 'opgg-detail', 'opgg-build-up', 'opgg-recommended']
 
 const hash = b => crypto.createHash('sha256').update(b).digest('hex')

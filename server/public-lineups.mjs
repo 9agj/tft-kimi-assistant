@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { liveSource, seasonPatch } from '../shared/feed-policy.mjs'
 import { transformComps } from './model.mjs'
 import { extractLookupMetadata, extractPage, OPGG_STATS_API } from './opgg.mjs'
@@ -66,6 +68,30 @@ export function metaRows(pool, stats, lookup) {
 }
 
 const DATATFT = 'https://www.datatft.com/comps?season=19'
+function dataTftProxyConfig() {
+  const credentialDir = process.env.CREDENTIALS_DIRECTORY
+  if (!credentialDir) return {
+    enabled: process.env.KIMI_DATATFT_PROXY_ENABLED || '',
+    url: process.env.KIMI_DATATFT_PROXY_URL || '',
+    rotateGroup: process.env.KIMI_DATATFT_PROXY_ROTATE_GROUP || '',
+    controller: process.env.KIMI_DATATFT_PROXY_CONTROLLER || '',
+  }
+  const config = { enabled: '', url: '', rotateGroup: '', controller: '' }
+  try {
+    const content = fs.readFileSync(path.join(credentialDir, 'datatft-proxy.env'), 'utf8')
+    const keys = {
+      KIMI_DATATFT_PROXY_ENABLED: 'enabled',
+      KIMI_DATATFT_PROXY_URL: 'url',
+      KIMI_DATATFT_PROXY_ROTATE_GROUP: 'rotateGroup',
+      KIMI_DATATFT_PROXY_CONTROLLER: 'controller',
+    }
+    for (const line of content.split(/\r?\n/)) {
+      const match = line.match(/^\s*(KIMI_DATATFT_PROXY_ENABLED|KIMI_DATATFT_PROXY_URL|KIMI_DATATFT_PROXY_ROTATE_GROUP|KIMI_DATATFT_PROXY_CONTROLLER)\s*=\s*([^#\s]+)\s*$/)
+      if (match) config[keys[match[1]]] = match[2]
+    }
+  } catch { /* A systemd credential boundary is authoritative; unreadable means disabled. */ }
+  return config
+}
 
 export function dataTftRankings({ heading, cards }) {
   const patch = heading.match(/版本[：:]\s*(19\.\d+[a-z]?)\s/)?.[1]
@@ -108,49 +134,138 @@ export function verifyDataTftList(result, group) {
 }
 
 // 只读取公开页面呈现的字段，不访问受限接口。没有浏览器时独立保留攻略目录。
-export async function readDataTft() {
-  const { createRequire } = await import('node:module')
-  const { chromium } = createRequire(new URL('../tools/package.json', import.meta.url))('playwright')
-  const browser = await chromium.launch({ channel: 'chrome', chromiumSandbox: true, timeout: 3000 })
-  try {
-    const page = await browser.newPage({ locale: 'zh-CN', acceptDownloads: false })
-    const list = page.waitForResponse(r => {
-      const url = new URL(r.url())
-      return url.origin === 'https://api.datatft.com' && url.pathname === '/team/list' && r.request().method() !== 'OPTIONS'
-    }, { timeout: 16000 }).catch(() => null)
-    const check = response => {
-      if (!response?.ok()) throw Object.assign(new Error('DataTFT 公开榜单加载失败'), {
-        code: response?.status(), retryAfter: response?.headers()['retry-after'],
-      })
-    }
-    check(await page.goto(DATATFT, { waitUntil: 'domcontentloaded', timeout: 8000 }))
-    if (new URL(page.url()).origin !== new URL(DATATFT).origin) throw new Error('DataTFT 来源已更改')
-    const response = await list
-    check(response)
-    const result = await response.json()
-    if (result?.success !== true || Number(result.code) === 42000) {
-      throw Object.assign(new Error('DataTFT 公开榜单加载失败'), {
-        code: Number(result?.code), retryAfter: response.headers()['retry-after'],
-      })
-    }
-    await page.locator('.comp-wrapper .hero-name').first().waitFor({ timeout: 10000 })
-    if (new URL(page.url()).origin !== new URL(DATATFT).origin) throw new Error('DataTFT 来源已更改')
-    const group = dataTftRankings(await page.locator('.comp-view').evaluate(view => ({
-      heading: view.innerText.slice(0, 90),
-      cards: Array.from(view.querySelectorAll('.comp-wrapper'), card => ({
-        title: card.querySelector('.comp-title')?.textContent.trim(), tier: card.querySelector('.comp-tier-badge')?.textContent.trim(),
-        units: Array.from(card.querySelectorAll('.hero-item-wrapper .hero-name'), node => ({
-          name: node.textContent.trim(), image: node.closest('.hero-item-wrapper').querySelector('img.hero-img')?.src,
-        })),
-        metrics: Object.fromEntries(Array.from(card.querySelectorAll('.statictics-item'), item => [
-          item.querySelector('.statictics-item-label')?.textContent.trim(), item.querySelector('.statictics-item-num')?.textContent.trim(),
-        ])),
-      })),
-    })))
-    return verifyDataTftList(result, group)
-  } finally { await browser.close() }
+const datatftNodeCooldowns = new Map()
+const proxyEnabled = proxy => ['1', 'true', 'yes', 'on'].includes(String(proxy.enabled).trim().toLowerCase()) && String(proxy.url || '').trim()
+function controllerBase(value) {
+  let parsed
+  try { parsed = new URL(value || 'http://127.0.0.1:9099') } catch {
+    throw Object.assign(new Error('DataTFT proxy controller URL invalid'), { code: 'DATATFT_PROXY_CONTROLLER_FAILED' })
+  }
+  if (parsed.protocol !== 'http:' || parsed.hostname !== '127.0.0.1' || parsed.username || parsed.password) {
+    throw Object.assign(new Error('DataTFT proxy controller must be local 127.0.0.1 HTTP'), { code: 'DATATFT_PROXY_CONTROLLER_FAILED' })
+  }
+  return parsed.href.replace(/\/+$/, '')
 }
 
+async function controllerRequest(fetchImpl, url, init = {}) {
+  let response
+  try {
+    response = await fetchImpl(url, { redirect: 'error', signal: AbortSignal.timeout(2500), ...init })
+  } catch (cause) {
+    throw Object.assign(new Error(`DataTFT proxy controller unavailable: ${cause.message}`), { code: 'DATATFT_PROXY_CONTROLLER_FAILED' })
+  }
+  if (!response.ok) throw Object.assign(new Error(`DataTFT proxy controller HTTP ${response.status}`), { code: 'DATATFT_PROXY_CONTROLLER_FAILED' })
+  return response.json()
+}
+
+function retryAfterValue(header, message, now) {
+  const value = String(header || '').trim()
+  if (/^\d+$/.test(value)) return value
+  const date = Date.parse(value)
+  if (Number.isFinite(date) && date > now) return new Date(date).toISOString()
+  const text = String(message || '')
+  const minutes = text.match(/(\d+)\s*分钟后/)
+  const seconds = text.match(/(\d+)\s*秒后/)
+  const delay = minutes ? Number(minutes[1]) * 60000 : seconds ? Number(seconds[1]) * 1000 : 0
+  return delay > 0 ? new Date(now + delay).toISOString() : null
+}
+
+function retryAt(retryAfter, now) {
+  if (/^\d+$/.test(String(retryAfter || ''))) return now + Number(retryAfter) * 1000
+  const date = Date.parse(retryAfter)
+  return Number.isFinite(date) ? date : 0
+}
+
+function failure(message, code, retryAfter = null) {
+  return Object.assign(new Error(message), { code: code ?? 'DATATFT_FETCH_FAILED', retryAfter })
+}
+
+// Use controlled node rotation only for this DataTFT browser; other source loaders remain direct.
+export async function readDataTft({ proxy = dataTftProxyConfig(), chromium: chromiumOverride, controllerFetch = fetch, now = Date.now } = {}) {
+  let chromium = chromiumOverride
+  if (!chromium) {
+    const { createRequire } = await import('node:module')
+    ;({ chromium } = createRequire(new URL('../tools/package.json', import.meta.url))('playwright'))
+  }
+
+  const useProxy = proxyEnabled(proxy)
+  const group = useProxy ? String(proxy.rotateGroup || '').trim() : ''
+  const nodes = []
+  if (group) {
+    const base = controllerBase(proxy.controller)
+    const info = await controllerRequest(controllerFetch, `${base}/proxies/${encodeURIComponent(group)}`)
+    const available = Array.isArray(info?.all) ? info.all.filter(node => typeof node === 'string' && node) : []
+    if (!available.length) throw failure('DataTFT proxy group has no selectable nodes', 'DATATFT_PROXY_NODES_UNAVAILABLE')
+    const current = available.indexOf(info.now)
+    const start = current < 0 ? 0 : (current + 1) % available.length
+    nodes.push(...available.slice(start), ...available.slice(0, start))
+  }
+
+  const attempts = group ? Math.min(nodes.length, 5) : 1
+  let lastError = null
+  for (let index = 0; index < attempts; index++) {
+    const node = group ? nodes[index] : null
+    const cooldownKey = node ? `${group}:${node}` : ''
+    const coolingUntil = cooldownKey ? datatftNodeCooldowns.get(cooldownKey) : 0
+    if (coolingUntil > now()) {
+      lastError = failure(`DataTFT proxy node cooling down: ${node}`, 42000, new Date(coolingUntil).toISOString())
+      continue
+    }
+    try {
+      if (node) {
+        await controllerRequest(controllerFetch, `${controllerBase(proxy.controller)}/proxies/${encodeURIComponent(group)}`, {
+          method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: node }),
+        })
+      }
+      const launchOptions = { channel: 'chrome', chromiumSandbox: true, timeout: 3000 }
+      if (useProxy) launchOptions.proxy = { server: proxy.url.trim() }
+      const browser = await chromium.launch(launchOptions)
+      try {
+        const page = await browser.newPage({ locale: 'zh-CN', acceptDownloads: false })
+        const list = page.waitForResponse(r => {
+          const url = new URL(r.url())
+          return url.origin === 'https://api.datatft.com' && url.pathname === '/team/list' && r.request().method() !== 'OPTIONS'
+        }, { timeout: 12000 }).catch(() => null)
+        const check = response => {
+          if (!response?.ok()) throw failure('DataTFT 公开榜单加载失败', response?.status(), retryAfterValue(response?.headers?.()['retry-after'], '', now()))
+        }
+        check(await page.goto(DATATFT, { waitUntil: 'domcontentloaded', timeout: 6000 }))
+        if (new URL(page.url()).origin !== new URL(DATATFT).origin) throw failure('DataTFT 来源已更改', 'DATATFT_SOURCE_CHANGED')
+        const response = await list
+        check(response)
+        if (!response) throw failure('DataTFT list response missing', 'DATATFT_RESPONSE_MISSING')
+        const result = await response.json()
+        if (result?.success !== true || Number(result.code) === 42000) {
+          throw failure('DataTFT 公开榜单加载失败', Number(result?.code) || 0,
+            retryAfterValue(response.headers?.()['retry-after'], result?.message, now()))
+        }
+        await page.locator('.comp-wrapper .hero-name').first().waitFor({ timeout: 10000 })
+        if (new URL(page.url()).origin !== new URL(DATATFT).origin) throw failure('DataTFT 来源已更改', 'DATATFT_SOURCE_CHANGED')
+        const groupData = dataTftRankings(await page.locator('.comp-view').evaluate(view => ({
+          heading: view.innerText.slice(0, 90),
+          cards: Array.from(view.querySelectorAll('.comp-wrapper'), card => ({
+            title: card.querySelector('.comp-title')?.textContent.trim(), tier: card.querySelector('.comp-tier-badge')?.textContent.trim(),
+            units: Array.from(card.querySelectorAll('.hero-item-wrapper .hero-name'), node => ({
+              name: node.textContent.trim(), image: node.closest('.hero-item-wrapper').querySelector('img.hero-img')?.src,
+            })),
+            metrics: Object.fromEntries(Array.from(card.querySelectorAll('.statictics-item'), item => [
+              item.querySelector('.statictics-item-label')?.textContent.trim(), item.querySelector('.statictics-item-num')?.textContent.trim(),
+            ])),
+          })),
+        })))
+        return verifyDataTftList(result, groupData)
+      } finally { await browser.close() }
+    } catch (error) {
+      lastError = failure(String(error?.message || 'DataTFT request failed'), error?.code, error?.retryAfter ?? null)
+      if (node && ([403, 429, 42000].includes(Number(lastError.code)) || lastError.retryAfter)) {
+        const until = retryAt(lastError.retryAfter, now()) || now() + 4 * 3600000
+        datatftNodeCooldowns.set(cooldownKey, until)
+        lastError.retryAfter = lastError.retryAfter || new Date(until).toISOString()
+      }
+    }
+  }
+  throw lastError || failure('DataTFT has no attemptable proxy nodes', 'DATATFT_PROXY_NODES_UNAVAILABLE')
+}
 function groupLoaders(fetchImpl, rankings) {
   async function read(url) {
     const response = await fetchImpl(url, { redirect: 'error', signal: AbortSignal.timeout(9000) })
