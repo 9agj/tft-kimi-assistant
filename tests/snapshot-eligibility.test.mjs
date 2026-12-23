@@ -99,6 +99,12 @@ test('1100 wire 比较只接受已证数值和字符串，不接受标签或pars
     x.captures[0].request.identity.queue = 'RANKED_TFT'
   }).state, 'verified')
 })
+test('父证据复算不得跨调用缓存同一对象，后续 PBE 污染须拒绝', () => {
+  const input = copy(inputFor(byId['t26-016']))
+  assert.equal(assessSourceEligibility(input).state, 'verified')
+  input.relatedSources['t26-015'].evidence[0].observed['/queue_id'] = 'pbe'
+  assert.notEqual(assessSourceEligibility(input).state, 'verified')
+})
 test('pool/stats逐条身份和关联核查，不能丢污染条目或借假verified父源', () => {
   assert.notEqual(assessment('t26-016', x => { x.relatedSources = {} }).state, 'verified')
   const mismatched = assessment('t26-016', x => { x.captures[0].observed['/results/2/cluster'] = '999999' })
