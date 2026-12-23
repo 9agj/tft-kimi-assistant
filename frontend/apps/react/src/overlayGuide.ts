@@ -2,24 +2,32 @@ import type { AugmentClass, Build, Comp, Item, LookupsUnit } from 'types'
 
 export function newGame() {
   return {
-    locked: '', pinned: '', excluded: new Set<string>(),
-    bought: new Map<string, number>(), parts: new Map<string, number>(),
-    equipped: new Set<string>(), augments: ['', '', ''], choices: ['', '', ''],
+    locked: '',
+    pinned: '',
+    excluded: new Set<string>(),
+    bought: new Map<string, number>(),
+    parts: new Map<string, number>(),
+    equipped: new Set<string>(),
+    augments: ['', '', ''],
+    choices: ['', '', ''],
     emblems: new Map<string, number>(),
   }
 }
 
 export function openingHints(count: number) {
-  if (count >= 9) return '可合三星'
-  if (count >= 3) return '可合二星'
+  if (count >= 9)
+    return '可合三星'
+  if (count >= 3)
+    return '可合二星'
   return count === 2 ? '对子' : ''
 }
 
 export function progress(roster: string[], bought: Map<string, number>) {
   const remaining = new Map(bought)
-  const missing = roster.filter(id => {
+  const missing = roster.filter((id) => {
     const count = remaining.get(id) ?? 0
-    if (!count) return true
+    if (!count)
+      return true
     remaining.set(id, count - 1)
     return false
   })
@@ -31,7 +39,7 @@ export function matchesTrait(row: Comp, augment: Pick<AugmentClass, 'associatedT
 }
 
 export function recommendations<T extends Comp & { compId: string }>(pool: T[], game: ReturnType<typeof newGame>, owned: AugmentClass[], items: Record<string, Item> = {}) {
-  return pool.filter(row => !game.excluded.has(row.compId)).map(row => {
+  return pool.filter(row => !game.excluded.has(row.compId)).map((row) => {
     const matches = owned.filter(augment => matchesTrait(row, augment)).length
     const emblems = Array.from(game.emblems).filter(([id, n]) => n > 0 && matchesTrait(row, items[id] ?? {})).length
     const { ready, missing } = progress(row.units ?? [], game.bought)
@@ -46,7 +54,8 @@ export function recommendations<T extends Comp & { compId: string }>(pool: T[], 
 export function loadouts(builds: Build[]) {
   const groups = new Map<string, Build[]>()
   for (const build of builds) {
-    if (!build.unit || !build.buildName?.length) continue
+    if (!build.unit || !build.buildName?.length)
+      continue
     const key = `${build.unit}:${build.unitOrdinal ?? ''}`
     const group = groups.get(key) ?? []
     group.push(build)
@@ -66,24 +75,29 @@ export function gearPlan(compId: string, builds: Build[], items: Record<string, 
       const cost = new Map<string, number>()
       for (const part of recipe) {
         cost.set(part, (cost.get(part) ?? 0) + 1)
-        if (!owned) needs.set(part, (needs.get(part) ?? 0) + 1)
+        if (!owned)
+          needs.set(part, (needs.get(part) ?? 0) + 1)
       }
       const craftable = !owned && recipe.length > 0 && Array.from(cost).every(([part, n]) => (game.parts.get(part) ?? 0) >= n)
       return { id, key, owned, recipe, craftable }
     }) }
   })
   const missing = Array.from(needs, ([id, n]) => ({ id, count: n - (game.parts.get(id) ?? 0) }))
-    .filter(row => row.count > 0).sort((a, b) => b.count - a.count)
+    .filter(row => row.count > 0)
+    .sort((a, b) => b.count - a.count)
   return { slots, missing, parts: [...new Set(slots.flatMap(slot => slot.pieces.flatMap(piece => piece.recipe)))] }
 }
 
 export function lineupCode(roster: string[], units: Record<string, LookupsUnit>) {
   const codes: string[] = []
   for (const id of new Set(roster)) {
-    if (id === 'DA_AnnieTibbers19') continue
+    if (id === 'DA_AnnieTibbers19')
+      continue
     const unit = units[id]
-    if (!unit?.code && unit?.cost === 0) continue
-    if (!unit?.code || !/^[0-9a-f]{3}$/i.test(unit.code)) return ''
+    if (!unit?.code && unit?.cost === 0)
+      continue
+    if (!unit?.code || !/^[0-9a-f]{3}$/i.test(unit.code))
+      return ''
     codes.push(unit.code)
   }
   return codes.length && codes.length <= 10 ? `02${codes.join('').padEnd(30, '0')}TFTSet19` : ''
