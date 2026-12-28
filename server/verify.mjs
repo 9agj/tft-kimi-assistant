@@ -9,11 +9,13 @@ export const MiB = 1024 ** 2
 export const hash = data => createHash('sha256').update(data).digest('hex')
 export const decode = data => JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(data))
 
-// Only non-interlaced PNGs. Bound decompression and check every chunk and scanline.
+// Adam7 各轮的起点和采样步长；空轮没有滤波字节。
+const adam7 = [[0,0,8,8],[4,0,8,8],[0,4,4,8],[2,0,4,4],[0,2,2,4],[1,0,2,2],[0,1,1,2]]
 export function png(data) {
   check(data.length <= MiB && data.subarray(0, 8).toString('hex') === '89504e470d0a1a0a', 'PNG')
   const blocks = []
-  let stride, height, end = false, palette = false, indexed = false
+  const filters = []
+  let expected = 0, height, end = false, palette = false, indexed = false
   for (let i = 8; i < data.length;) {
     const size = data.readUInt32BE(i), start = i + 8, next = start + size
     const kind = data.toString('latin1', i + 4, start)
@@ -25,8 +27,15 @@ export function png(data) {
       indexed = type === 3
       const channels = [1, 0, 3, 1, 2, 0, 4][type]
       check(width && height && width <= 1024 && height <= 1024 && channels &&
-        (type === 0 ? [1,2,4,8,16] : indexed ? [1,2,4,8] : [8,16]).includes(depth) && data.readUIntBE(start+10, 3) === 0, 'PNG_DIMENSIONS')
-      stride = 1 + Math.ceil(width * depth * channels / 8)
+        (type === 0 ? [1,2,4,8,16] : indexed ? [1,2,4,8] : [8,16]).includes(depth) && data.readUInt16BE(start+10) === 0 && data[start+12] <= 1, 'PNG_DIMENSIONS')
+      for (const [x,y,dx,dy] of data[start+12] ? adam7 : [[0,0,1,1]]) {
+        if (x >= width) continue
+        const stride = 1 + Math.ceil(Math.ceil((width-x)/dx) * depth * channels / 8)
+        for (let row = y; row < height; row += dy) {
+          filters.push(expected)
+          expected += stride
+        }
+      }
     } else if (kind === 'IDAT') blocks.push(data.subarray(start, next))
     else if (kind === 'IEND') end = size === 0
     else if (kind === 'PLTE') palette = size > 0 && size <= 768 && size % 3 === 0
@@ -34,9 +43,9 @@ export function png(data) {
     i = next + 4
   }
   check(end && blocks.length && (!indexed || palette), 'PNG_INCOMPLETE')
-  const raw = inflateSync(Buffer.concat(blocks), { maxOutputLength: stride * height })
-  check(raw.length === stride * height, 'PNG_SIZE')
-  for (let i = 0; i < raw.length; i += stride) check(raw[i] <= 4, 'PNG_FILTER')
+  const raw = inflateSync(Buffer.concat(blocks), { maxOutputLength: expected })
+  check(raw.length === expected, 'PNG_SIZE')
+  for (const offset of filters) check(raw[offset] <= 4, 'PNG_FILTER')
 }
 
 async function read(file, limit) {

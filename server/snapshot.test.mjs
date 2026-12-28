@@ -11,6 +11,29 @@ import { scrape, writeBundle } from './scrape.mjs'
 import { stat, readdir } from 'node:fs/promises'
 import { hash, png, verify } from './verify.mjs'
 import { reader } from './http.mjs'
+import { crc32, deflateSync } from 'node:zlib'
+
+test('Adam7 隔行图标逐轮核验，拒绝非法滤波、缺行及未知编码', () => {
+  function chunk(type, body) {
+    const bytes = Buffer.alloc(body.length + 12)
+    bytes.writeUInt32BE(body.length)
+    bytes.write(type, 4)
+    body.copy(bytes, 8)
+    bytes.writeUInt32BE(crc32(bytes.subarray(4, -4)), bytes.length - 4)
+    return bytes
+  }
+  function rgba(width, height, rows, mode = 1) {
+    const header = Buffer.from([0,0,0,width,0,0,0,height,8,6,0,0,mode])
+    return Buffer.concat([image.subarray(0,8), chunk('IHDR',header), chunk('IDAT',deflateSync(rows)), chunk('IEND',Buffer.alloc(0))])
+  }
+  png(rgba(1,1,Buffer.alloc(5)))
+  const rows = Buffer.alloc(8*8*4 + 15)
+  png(rgba(8,8,rows))
+  assert.throws(() => png(rgba(8,8,rows.subarray(1))), /PNG_SIZE/)
+  assert.throws(() => png(rgba(8,8,rows,2)), /PNG_DIMENSIONS/)
+  rows[rows.length-33] = 5
+  assert.throws(() => png(rgba(8,8,rows)), /PNG_FILTER/)
+})
 
 // Synthetic isolated schema specimens only. No production fixture, file or URL input.
 const image = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64')
