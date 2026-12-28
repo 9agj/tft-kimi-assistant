@@ -1,12 +1,27 @@
 [Unit]
-Description=TFT Kimi Set 19 snapshot refresh
+Description=Stage and verify MetaTFT live data before publication
 After=network-online.target
 Wants=network-online.target
 
 [Service]
-Environment=KIMI_ROOT=/opt/tft-kimi
 Type=oneshot
+User=tft-kimi
+Group=tft-kimi
 WorkingDirectory=/opt/tft-kimi
-ExecStart=/usr/bin/flock -n /opt/tft-kimi/data/scrape.lock /usr/bin/node /opt/tft-kimi/server/scrape.mjs --refresh-sources
+Environment=KIMI_DATA_DIR=/var/lib/tft-kimi
+StateDirectory=tft-kimi
+StateDirectoryMode=0750
+ExecStart=/usr/bin/bash server/ops/publish.sh refresh
 TimeoutStartSec=30min
+UMask=0027
 Nice=10
+MemoryAccounting=yes
+CPUAccounting=yes
+IOAccounting=yes
+MemoryHigh=1G
+MemoryMax=1536M
+TasksMax=128
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+PrivateTmp=true

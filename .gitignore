@@ -1,43 +1,15 @@
-# 依赖
 node_modules/
-.pnpm-store/
-
-# 构建产物（可重建）
-out/
-frontend/apps/*/dist/
-frontend/packages/*/dist/
-tools/node_modules/
-
-# 大体积归档与历史快照（不入库）
-backup/
-archive/
-releases/v1.2.0/
-releases/v1.2.1/
-
-# 本机与临时
-*.log
-*.tmp
-.DS_Store
-local.properties
-
-# 签名库口令（只存在服务器与本机 secrets）
-signing.env
+frontend/dist/
+__pycache__/
+*.apk
+*.aab
+*.idsig
 *.jks
+*.keystore
+*.pem
 *.p12
-
-# 内部交接与运维材料（不随仓库公开）
-项目交接文档_*.md
-项目交接文档_*.md.sha256
-docs/交接文档_*
-docs/交接辅助/
-docs/基线对齐_*
-docs/交接接收人回填表_*
-signing.env
-*.jks
-*.p12
-android/assets/www/
-
-# 本机回收站残留与会话证据（不进入公开仓库）
-**/.trashed-*
-data-pull-*/
-tft基米助手全面接手-*/
+*.key
+*.env
+.env*
+*.evidence.json
+signing/

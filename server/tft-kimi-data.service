@@ -1,18 +1,23 @@
 [Unit]
-Description=TFT Kimi S19 read-only data service
+Description=Read-only MetaTFT snapshots
 After=network.target
 
 [Service]
-Environment=KIMI_ROOT=/opt/tft-kimi
-Type=simple
+User=tft-kimi-reader
+Group=tft-kimi
 WorkingDirectory=/opt/tft-kimi
-ExecStart=/usr/bin/node /opt/tft-kimi/server/http.mjs
+Environment=KIMI_DATA_DIR=/var/lib/tft-kimi
+Environment=HOST=127.0.0.1 PORT=8798
+ExecStart=/usr/bin/env node server/http.mjs
 Restart=on-failure
-RestartSec=5
+RestartSec=5s
 NoNewPrivileges=true
 ProtectSystem=strict
+ProtectHome=true
 PrivateTmp=true
-ReadOnlyPaths=/opt/tft-kimi
+ReadOnlyPaths=/var/lib/tft-kimi
+MemoryMax=512M
+TasksMax=64
 
 [Install]
 WantedBy=multi-user.target
