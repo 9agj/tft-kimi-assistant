@@ -75,7 +75,8 @@ test('manual game state, duplicate materials and exclusions', () => {
   assert.equal(rows[0].have, 1)
   assert.equal(rows[0].craft, false)
   game.parts.set('part', 2)
-  assert.equal(recommend(data, game)[0].craft, true)
+  // 无正式配方，不能根据散件数量推断可合成。
+  assert.equal(recommend(data, game)[0].craft, false)
 })
 test('local solver respects size, requirements and emblem counts', () => {
   const { data } = specimen(),

@@ -5,9 +5,9 @@ After=network.target
 [Service]
 User=tft-kimi-reader
 Group=tft-kimi
-WorkingDirectory=/opt/tft-kimi
-Environment=KIMI_DATA_DIR=/var/lib/tft-kimi
-Environment=HOST=127.0.0.1 PORT=8798
+WorkingDirectory=/opt/tft-kimi-independent
+Environment=KIMI_DATA_DIR=/var/lib/tft-kimi-independent
+Environment=HOST=127.0.0.1 PORT=18798
 ExecStart=/usr/bin/env node server/http.mjs
 Restart=on-failure
 RestartSec=5s
@@ -15,7 +15,7 @@ NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
 PrivateTmp=true
-ReadOnlyPaths=/var/lib/tft-kimi
+ReadOnlyPaths=/var/lib/tft-kimi-independent
 MemoryMax=512M
 TasksMax=64
 

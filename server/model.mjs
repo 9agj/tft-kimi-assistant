@@ -1,4 +1,4 @@
-import { check, header, policy, validateSnapshot } from './schema.mjs'
+import { check, header, policy } from './schema.mjs'
 
 export function current(cluster) {
   const info = cluster.cluster_info
@@ -18,21 +18,10 @@ function ranked(doc, target, clustered = false) {
   if (doc.resolved_patch !== undefined) check(patchOf(doc.resolved_patch) === target.patch, 'MIXED_PATCH')
   if (doc.patch !== undefined) check(doc.patch === target.patch, 'MIXED_PATCH')
 }
-export function qualify(cluster, stats, lookups) {
+export function qualify(cluster, stats) {
   const target = { ...current(cluster), patch: patchOf(stats.resolved_patch) }
   ranked(stats, target, true)
-  const meta = lookups._metadata
-  check(!/pbe/i.test(JSON.stringify(meta)), 'PBE_LOOKUP')
-  check(meta.set === target.season && meta.patch === target.patch, 'LOOKUP_VERSION')
-  // Admission policy, not a claim about an observed production release format.
-  // The website's _latest alias itself is not evidence of a live build.
-  check(typeof meta.release === 'string' && /\blive\b/i.test(meta.release) &&
-    !/\b(?:preview|beta|test|staging|dev|experimental|non-live|not live)\b/i.test(meta.release) &&
-    (meta.channel === undefined || meta.channel === 'live'), 'RELEASE')
-  const versions = Array.from(meta.release.matchAll(/\b(\d+\.\d+)([a-z]?)(?:\.\d+)*\b/gi))
-  const sets = Array.from(meta.release.matchAll(/set(\d+)/gi))
-  check(versions.length === 1 && versions[0][1] === stats.resolved_patch.patch &&
-    (!versions[0][2] || versions[0][0] === target.patch) && sets.every(m => `TFTSet${m[1]}` === target.season), 'RELEASE_VERSION')
+  check(stats.results.length > 2 && target.members.length > 0, 'EMPTY_RANKED')
   const fields = { ...policy, set: Number(target.season.slice(6)), patch: target.patch, generatedAt: new Date().toISOString() }
   header(fields, [])
   return { ...target, fields }
@@ -45,14 +34,13 @@ function rates(row, total) {
   check(count > 0 && (p.length === 8 || p[8] === count) && (row.count === undefined || row.count === count) && Number.isSafeInteger(total) && total >= count, 'COUNT')
   return { count, avg: sum(p.slice(0, 8).map((n, i) => (i+1)*n)) / count, top4: sum(p.slice(0, 4)) / count, win: p[0] / count, pick: count / total }
 }
-function catalog(doc, key, target, rows) {
+function catalog(doc, key, target) {
   ranked(doc, target)
   check(patchOf(doc.resolved_patch) === target.patch && doc.games.length === 1 && patchOf(doc.games[0]) === target.patch && doc.results.length, 'GAMES')
-  const byId = new Map(rows.map(r => [r.apiName, r]))
   const stats = new Map()
   for (const row of doc.results) {
     const id = row[key]
-    check(byId.has(id) && !stats.has(id), 'CATALOG_REF')
+    check(typeof id === 'string' && /^[a-zA-Z0-9_-]+$/.test(id) && !/pbe/i.test(id) && !stats.has(id), 'CATALOG_REF')
     stats.set(id, rates(row, doc.games[0].count))
   }
   return stats
@@ -61,43 +49,41 @@ const split = s => s.split(',').map(part => part.trim())
 function positions(units, data) {
   // Greedy assignment of distinct cells from observed frequencies, not a recorded board.
   const ranked = units.map(unit => {
-    const candidates = data.units[unit].positions.map(({ cell, count }) => {
+    const candidates = (data.units[unit]?.positions ?? []).map(({ cell, count }) => {
       check(/^cell_([1-9]|1\d|2[0-8])$/.test(cell) && Number.isSafeInteger(count) && count > 0, 'POSITION')
       return { cell: Number(cell.slice(5)), count }
     }).sort((a, b) => b.count - a.count)
-    check(candidates.length > 0, 'MISSING_CELL')
+
     return { unit, candidates }
-  }).sort((a, b) => b.candidates[0].count - a.candidates[0].count)
+  }).filter(row=>row.candidates.length).sort((a, b) => b.candidates[0].count - a.candidates[0].count)
   const used = new Set()
   return ranked.map(({ unit, candidates }) => {
     const hit = candidates.find(p => !used.has(p.cell))
-    check(hit, 'MISSING_CELL')
+    if (!hit) return null
     used.add(hit.cell)
     return { unit, cell: hit.cell }
-  })
+  }).filter(Boolean)
 }
 function options(data, key) {
   return Object.entries(data).flatMap(([level, rows]) => rows.map(r => ({ level: Number(level), units: r[key].split('&'), count: r.count, avg: r.avg })))
 }
-export function convert({ cluster, stats, lookups, pool, units, items, details }, icon) {
-  const target = qualify(cluster, stats, lookups)
-  ranked(pool, target, true)
-  const data = pool.results.data
-  check(data.cluster_id === target.clusterId && data.tft_set === target.season, 'POOL')
-  const unitStats = catalog(units, 'unit', target, lookups.units)
-  const itemStats = catalog(items, 'itemName', target, lookups.items)
-  function entity(key, row, index) {
-    return { id: row.apiName, name: row.name, icon: icon(key, row), ...(index?.has(row.apiName) ? { stats: index.get(row.apiName) } : {}) }
-  }
-  const doc = {
-    ...target.fields,
-    champions: lookups.units.map(r => ({ ...entity('champions', r, unitStats), cost: r.cost, traits: r.traitApiNames,
-      ...(r.shopUnit != null && { shopUnit: r.shopUnit }), ...(r.code != null && { code: r.code }),
-      ...(r.ability?.name && { ability: [r.ability.name, r.ability.desc].filter(Boolean).join('：') }) })),
-    items: lookups.items.map(r => ({ ...entity('items', r, itemStats), description: r.desc, components: r.composition })),
-    traits: lookups.traits.map(r => ({ ...entity('traits', r), description: r.desc, thresholds: r.effects.map(e => e.minUnits) })),
-    augments: lookups.augments.map(r => ({ ...entity('augments', r), description: r.desc, rarity: r.rarity })),
-  }
+export function convert({cluster,stats,pool,units,items,details}) {
+  const target = qualify(cluster,stats)
+  ranked(pool,target,true)
+  const data=pool.results.data
+  check(data.cluster_id===target.clusterId && data.tft_set===target.season,'POOL')
+  const {unit_lookup,trait_lookup}=cluster.cluster_info.cluster_details
+  const unitStats=catalog(units,'unit',target), itemStats=catalog(items,'itemName',target)
+  const doc={...target.fields,augments:[], champions:[...unitStats].map(([id,stats])=>{
+    const r=unit_lookup[id]
+    check(r && (r.apiName===id || r.assetName===id),'UNIT_REF')
+    return {id,name:r.name,cost:r.unit_cost,traits:[...new Set(r.trait_bonus.map(t=>t.apiName))],stats}
+  }),traits:Object.entries(trait_lookup).map(([id,r])=>{
+    check(id===r.apiName,'TRAIT_ID')
+    return {id,name:r.name,thresholds:[...new Set(r.levels.map(l=>l.num).filter(n=>n>0))].sort((a,b)=>a-b)}
+  }),items:[...itemStats].map(([id,stats])=>({id,name:id.replace(/^DA_/,'').replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2'),stats}))}
+  const known=a=>a.every(id=>unitStats.has(id)) && new Set(a).size===a.length
+  const usable=o=>known(o.units) && o.units.length && o.count>0 && Number.isFinite(o.avg)
   const summaries = stats.results.filter(r => r.cluster === '')
   check(summaries.length === 1 && summaries[0].places.length === 1, 'TOTAL')
   const byId = new Map(stats.results.map(r => [String(r.cluster), r]))
@@ -119,13 +105,13 @@ export function convert({ cluster, stats, lookups, pool, units, items, details }
     }).join(' · ')
     return { id, name, icon: doc.champions.find(c => c.id === units[0])?.icon, units,
       traits: split(row.traits_string).map(t => t.replace(/_\d+$/, '')), stars: row.stars,
-      stats: rates(byId.get(id), summaries[0].places[0]), positions: positions(units, r.positioning),
-      builds: r.builds.map(b => {
+      stats: rates(byId.get(id), summaries[0].places[0]), positions: positions([...new Set(units)], r.positioning),
+      builds: r.builds.filter(b=>unitStats.has(b.unit) && b.buildName.length && b.buildName.every(i=>itemStats.has(i)) && b.count>0).map(b => {
         check(b.cluster === id, 'BUILD_CLUSTER')
         return { unit: b.unit, items: b.buildName, count: b.count, avg: b.avg }
-      }), early: options(r.early_options, 'unit_list'), late: options(r.options, 'units_list'),
-      counters: r.counters.map(c => ({ id: String(c.against), delta: c.place_change })),
-      trends: r.trends.map(t => ({ day: t.day, count: t.count, avg: t.avg })) }
+      }), early: options(r.early_options, 'unit_list').filter(usable), late: options(r.options, 'units_list').filter(usable),
+      counters: r.counters.filter(c=>ids.includes(String(c.against)) && String(c.against)!==id).map(c => ({ id: String(c.against), delta: c.place_change })),
+      trends: r.trends.filter(t=>t.count>0).map(t => ({ day: t.day, count: t.count, avg: t.avg })) }
   })
-  return validateSnapshot(doc)
+  return doc
 }

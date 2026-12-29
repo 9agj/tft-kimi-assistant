@@ -53,20 +53,32 @@ function specimen() {
     counters: [{ against: 31001, place_change: -0.25 }], trends: [{ ...summary, day: '2026-01-01T00:00:00.000Z' }],
   }
   return {
-    cluster: { cluster_info: { state: 'published', is_default: true, is_failed: false, is_deleted: false, tft_set, cluster_id, cluster_details: { tft_set, clusters: [comp] } } },
-    lookups: { _metadata: { set: tft_set, patch: '97.4b', release: 'synthetic Set97 97.4b live' },
-      units: [{ apiName: 'U', name: '测试英雄', cost: 2, traitApiNames: ['T'], code: '001', shopUnit: true }],
-      items: [{ apiName: 'I', name: '测试材料', desc: '材料', composition: [] }],
-      traits: [{ apiName: 'T', name: '测试羁绊', desc: '羁绊', effects: [{ minUnits: 1 }] }],
-      augments: [{ apiName: 'A', name: '测试强化', desc: '强化', rarity: 'Gold' }] },
-    stats: { ...ranked, cluster_id, resolved_patch, results: [{ cluster: '', places: [16] }, { cluster: '31001', places: [...places, 8] }] },
+    cluster: { cluster_info: { state: 'published', is_default: true, is_failed: false, is_deleted: false, tft_set, cluster_id, cluster_details: { tft_set, clusters: [comp],
+      unit_lookup: {U:{apiName:'U',name:'测试英雄',unit_cost:2,trait_bonus:[{apiName:'T'}]}},
+      trait_lookup:{T:{apiName:'T',name:'测试羁绊',levels:[{num:1}]}} } } },
+    stats: { ...ranked, cluster_id, resolved_patch, results: [{ cluster: '', places: [16] },{cluster:'-1', places:[8]}, { cluster: '31001', places: [...places, 8] }] },
     pool: { ...ranked, cluster_id, results: { data: { tft_set, cluster_id, cluster_details: { 31001: comp } } } },
     units: { ...ranked, resolved_patch, games, results: [{ unit: 'U', places }] },
     items: { ...ranked, resolved_patch, games, results: [{ itemName: 'I', places }] },
     details: new Map([['31001', { ...ranked, cluster_id, results }]]),
   }
 }
-const snapshot = () => convert(specimen(), () => icon)
+function snapshot(input=specimen()) {
+  const d=convert(input)
+  for(const key of ['champions','traits','items','comps']) for(const row of d[key]) row.icon=icon
+  return validateSnapshot(d)
+}
+test('重复棋子保留；未知出装和缺失位置不伪造',()=>{
+  const x=specimen()
+  x.pool.results.data.cluster_details[31001].units_string='U, U'
+  const detail=x.details.get('31001').results
+  detail.builds[0].buildName.push('unknown')
+  delete detail.positioning.units.U
+  const c=snapshot(x).comps[0]
+  assert.deepEqual(c.units,['U','U'])
+  assert.deepEqual(c.positions,[])
+  assert.deepEqual(c.builds,[])
+})
 test('dynamic set and b patch, eight placements, references and position', () => {
   const doc = snapshot()
   assert.equal(doc.set, 97)
@@ -75,12 +87,11 @@ test('dynamic set and b patch, eight placements, references and position', () =>
   assert.deepEqual(doc.comps[0].positions, [{ unit: 'U', cell: 2 }])
 })
 for (const [name, mutate] of Object.entries({
-  pbe: d => d.lookups._metadata.patch = 'pbe',
-  shippingPBE: d => d.lookups._metadata.release = 'rls-97.4.0.123.Set97.Shipping.pbe',
-  unknownRelease: d => d.lookups._metadata.release = '97.4b',
-  conflictingRelease: d => d.lookups._metadata.release = 'live Set97 97.4c',
-  conflictingSeason: d => d.lookups._metadata.release = 'live Set96 97.4b',
-  otherChannel: d => d.lookups._metadata.channel = 'beta',
+  pbe: d=>d.stats.channel='pbe',
+  unknownPatch: d=>d.stats.resolved_patch.patch='latest',
+  mixedSeason: d=>d.stats.tft_set='TFTSet96',
+  wrongQueue: d=>d.stats.queue_id=0,
+  otherChannel: d=>d.items.channel='beta',
   wrongSet: d => d.units.tft_set = 'TFTSet96',
   queue: d => d.pool.queue_id = 1090,
   mixed: d => d.items.resolved_patch = { patch: '97.4', b_patch_version: 'c' },
@@ -89,21 +100,20 @@ for (const [name, mutate] of Object.entries({
   cluster: d => d.details.get('31001').cluster_id++,
   failed: d => d.cluster.cluster_info.is_failed = true,
   missing: d => d.details.clear(),
-  placements: d => d.stats.results[1].places.pop() && d.stats.results[1].places.pop(),
-  missingItem: d => d.details.get('31001').results.builds[0].buildName.push('missing'),
-  badTrait: d => d.lookups.units[0].traitApiNames.push('missing'),
-  badReference: d => d.lookups.items[0].composition.push('missing'),
-  noPosition: d => d.details.get('31001').results.positioning.units.U.positions = [],
+  placements: d => d.stats.results[2].places.pop() && d.stats.results[2].places.pop(),
+  badTrait: d=>d.cluster.cluster_info.cluster_details.unit_lookup.U.trait_bonus.push({apiName:'missing'}),
+  unknownUnit: d=>d.pool.results.data.cluster_details[31001].units_string='unknown',
+  badPosition: d=>d.details.get('31001').results.positioning.units.U.positions[0].cell='cell_30',
 })) test('reject upstream ' + name, () => {
   const source = specimen()
   mutate(source)
-  assert.throws(() => convert(source, () => icon))
+  assert.throws(() => snapshot(source))
 })
 
 test('offline validation rejects foreign fields, invalid rates and references', () => {
-  for (const mutate of [d => d.secret = 'unknown', d => d.patch = '96.4', d => d.channel = 'pbe', d => d.augments = [],
+  for (const mutate of [d => d.secret = 'unknown', d => d.patch = '96.4', d => d.channel = 'pbe', d => d.augments = [{}],
     d => d.comps[0].stats.win = 2, d => d.comps[0].positions[0].cell = 29, d => d.comps[0].late[0].units.push('X'),
-    d => d.comps[0].counters[0].id = 'X', d => d.items.push(d.items[0]), d => d.items[0].icon = '../x.png']) {
+    d => d.comps[0].counters.push({id:'X',delta:1}), d => d.items.push(d.items[0]), d => d.items[0].icon = '../x.png']) {
     const doc = snapshot()
     mutate(doc)
     assert.throws(() => validateSnapshot(doc))
@@ -117,8 +127,7 @@ test('capture binds exact response bodies and verified manifest privately; rejec
   const dir = await mkdtemp(fileURLToPath(new URL('../../.server-test-', import.meta.url)))
   t.after(() => rm(dir, { recursive: true, force: true }))
   const src = specimen()
-  src.lookups.units[0].characterName = 'U'
-  const payloads = { latest_cluster_info: src.cluster, comps_stats: src.stats, 'TFTSet97_latest_zh_cn.json': src.lookups,
+  const payloads = { latest_cluster_info: src.cluster, comps_stats: src.stats,
     comps_data: src.pool, units: src.units, items: src.items, comp_details: src.details.get('31001') }
   const observed = []
   t.mock.method(globalThis, 'fetch', async (url, options) => {
@@ -131,17 +140,17 @@ test('capture binds exact response bodies and verified manifest privately; rejec
     return { status: 200, url, body: [body] }
   })
   const root = join(dir, 'bundle')
-  src.lookups._metadata.patch = 'pbe'
-  await assert.rejects(scrape(root), /PBE_LOOKUP/)
+  src.stats.channel = 'pbe'
+  await assert.rejects(scrape(root), /CHANNEL/)
   assert.deepEqual(await readdir(dir), [])
-  src.lookups._metadata.patch = '97.4b'
+  src.stats.channel = 'live'
   observed.length = 0
   await scrape(root + '/')
   const evidence = `${root}.evidence.json`
   assert.equal((await stat(evidence)).mode & 0o777, 0o600)
   const audit = JSON.parse(await readFile(evidence))
   assert.equal(audit.manifestSha256, hash(await readFile(join(root, 'manifest.json'))))
-  assert.equal(audit.lookupRelease, src.lookups._metadata.release)
+  assert.ok(audit.inputs.every(i=>!i.url.includes('/lookups/')))
   assert.deepEqual([audit.channel, audit.set, audit.queue, audit.cluster, audit.patch], ['live', 97, 1100, 31, '97.4b'])
   assert.deepEqual(audit.inputs.map(({ fetchedAt, ...item }) => {
     assert.ok(Number.isFinite(Date.parse(fetchedAt)))

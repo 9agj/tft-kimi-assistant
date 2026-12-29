@@ -40,8 +40,8 @@ final class Updates {
                 byte[] response = Library.fetch("https://api.github.com/repos/"+REPO+"/releases/latest",2*BundleIndex.MB);
                 JSONObject release = new JSONObject(new String(response,StandardCharsets.UTF_8));
                 String tag = release.getString("tag_name");
-                if (release.getBoolean("prerelease") || release.getBoolean("draft") || !tag.matches("v[0-9]{1,8}\\.[0-9]{1,8}\\.[0-9]{1,8}")) throw new IllegalArgumentException();
-                deliver(owner.get(),manual,tag.substring(1));
+                if (release.getBoolean("prerelease") || release.getBoolean("draft") || !tag.matches("standalone-v[0-9]{1,8}\\.[0-9]{1,8}\\.[0-9]{1,8}")) throw new IllegalArgumentException();
+                deliver(owner.get(),manual,tag.substring("standalone-v".length()));
             } catch (Exception unavailable) { deliver(owner.get(),manual,null); }
             finally { running.set(false); }
         },"release-check").start();
@@ -51,15 +51,15 @@ final class Updates {
         a.runOnUiThread(() -> {
             if (a.isFinishing() || a.isDestroyed()) return;
             if (version == null || !newer(version,installed(a))) {
-                if (manual) Toast.makeText(a,version == null ? "暂时无法检查更新" : "当前已是最新正式版",Toast.LENGTH_SHORT).show();
+                if (manual) Toast.makeText(a,version == null ? "暂时无法检查更新" : "当前已是最新独立版",Toast.LENGTH_SHORT).show();
                 return;
             }
             SharedPreferences prefs = a.getSharedPreferences("kimi-update",Context.MODE_PRIVATE);
             if (!manual && version.equals(prefs.getString("ignoredVersion",""))) return;
-            new AlertDialog.Builder(a).setTitle("发现正式版 " + version)
+            new AlertDialog.Builder(a).setTitle("发现独立版 " + version)
                 .setMessage("前往 GitHub 发布页查看更新内容并下载？")
                 .setPositiveButton("查看更新",(dialog,id) -> {
-                    try { a.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/"+REPO+"/releases/tag/v"+version))); }
+                    try { a.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/"+REPO+"/releases/tag/standalone-v"+version))); }
                     catch (RuntimeException missing) { Toast.makeText(a,"无法打开浏览器",Toast.LENGTH_SHORT).show(); }
                 }).setNegativeButton("稍后",null)
                 .setNeutralButton("忽略此版",(dialog,id) -> prefs.edit().putString("ignoredVersion",version).apply()).show();

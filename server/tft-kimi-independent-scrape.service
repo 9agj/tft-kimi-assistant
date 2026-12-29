@@ -7,9 +7,9 @@ Wants=network-online.target
 Type=oneshot
 User=tft-kimi
 Group=tft-kimi
-WorkingDirectory=/opt/tft-kimi
-Environment=KIMI_DATA_DIR=/var/lib/tft-kimi
-StateDirectory=tft-kimi
+WorkingDirectory=/opt/tft-kimi-independent
+Environment=KIMI_DATA_DIR=/var/lib/tft-kimi-independent
+StateDirectory=tft-kimi-independent
 StateDirectoryMode=0750
 ExecStart=/usr/bin/bash server/ops/publish.sh refresh
 TimeoutStartSec=30min

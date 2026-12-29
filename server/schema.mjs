@@ -1,5 +1,5 @@
 // Shared by the offline reader and the publisher. No Node dependencies.
-export const policy = Object.freeze({ schema: 2, source: 'MetaTFT', channel: 'live' })
+export const policy = Object.freeze({ schema: 3, source: 'MetaTFT', channel: 'live' })
 export const tables = ['champions', 'traits', 'items', 'augments', 'comps']
 export const iconPath = /^icons\/[a-f0-9]{64}\.png$/
 export function check(condition, code) {
@@ -33,7 +33,7 @@ export function validateSnapshot(doc) {
   header(doc, tables)
   const ids = {}
   for (const key of tables) {
-    check(array(doc[key], 1), 'EMPTY_' + key)
+    check(key === 'augments' ? array(doc[key]) && doc[key].length === 0 : array(doc[key], 1), 'EMPTY_' + key)
     ids[key] = new Set()
     for (const row of doc[key]) {
       check(text(row.id) && /^[a-zA-Z0-9_-]{1,160}$/.test(row.id) && !ids[key].has(row.id), 'ID_' + key)
@@ -51,26 +51,20 @@ export function validateSnapshot(doc) {
     if ('stats' in c) stats(c.stats)
   }
   for (const item of doc.items) {
-    shape(item, [...basic, 'description', 'components'], ['stats'])
-    refs('items', item.components)
-    check(text(item.description) && !item.components.includes(item.id), 'ITEM')
-    if ('stats' in item) stats(item.stats)
+    shape(item, [...basic, 'stats'])
+    stats(item.stats)
   }
   for (const t of doc.traits) {
-    shape(t, [...basic, 'description', 'thresholds'])
-    check(text(t.description) && array(t.thresholds, 1) && t.thresholds.every((v, i) => integer(v, 1, 99) && (!i || v > t.thresholds[i-1])), 'TRAIT')
-  }
-  for (const a of doc.augments) {
-    shape(a, [...basic, 'description', 'rarity'])
-    check(text(a.description) && ['Silver', 'Gold', 'Prismatic'].includes(a.rarity), 'AUGMENT')
+    shape(t, [...basic, 'thresholds'])
+    check(array(t.thresholds) && t.thresholds.every((v, i) => integer(v, 1, 99) && (!i || v > t.thresholds[i-1])), 'TRAIT')
   }
   for (const c of doc.comps) {
     shape(c, [...basic, 'units', 'traits', 'stats', 'positions', 'builds', 'early', 'late', 'counters', 'trends', 'stars'])
     stats(c.stats)
-    refs('champions', c.units, 1)
+    refs('champions', [...new Set(c.units)], 1)
     refs('traits', c.traits)
     refs('champions', c.stars)
-    check(array(c.positions) && c.positions.length === c.units.length && distinct(c.positions.map(p => p.unit)) && distinct(c.positions.map(p => p.cell)), 'POSITIONS')
+    check(array(c.positions) && c.positions.length <= c.units.length && distinct(c.positions.map(p => p.unit)) && distinct(c.positions.map(p => p.cell)), 'POSITIONS')
     for (const p of c.positions) {
       shape(p, ['unit', 'cell'])
       check(c.units.includes(p.unit) && integer(p.cell, 1, 28), 'CELL')

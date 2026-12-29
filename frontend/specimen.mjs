@@ -8,7 +8,7 @@ export function specimen(label = '测试阵容', generatedAt = '2025-06-01T00:00
   )
   const icon = `icons/${hash(png)}.png`
   const header = {
-    schema: 2,
+    schema: 3,
     channel: 'live',
     source: 'MetaTFT',
     set: 97,
@@ -48,12 +48,9 @@ export function specimen(label = '测试阵容', generatedAt = '2025-06-01T00:00
       comp,
       { ...comp, name: '测试变阵', id: 'other', stats: { ...stats, avg: 4.6, pick: 0.006 } },
     ],
-    traits: [{ id: 't', name: '测试羁绊', icon, thresholds: [2, 4], description: '测试阈值' }],
-    items: [
-      { id: 'part', icon, name: '测试散件', description: '材料', components: [] },
-      { id: 'sword', icon, name: '测试装备', description: '合成', components: ['part', 'part'] },
-    ],
-    augments: [{ id: 'a', icon, name: '测试强化', description: '测试文本', rarity: 'Gold' }],
+    traits: [{ id: 't', name: '测试羁绊', icon, thresholds: [2, 4] }],
+    items: [{ id: 'sword', icon, name: '测试装备', stats }],
+    augments: [],
   }
   const files = new Map([
     [icon, png],

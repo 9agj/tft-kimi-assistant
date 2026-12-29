@@ -75,10 +75,7 @@ export function recommend(data, game) {
     .filter((c) => !game.avoid.has(c.id))
     .map((c) => {
       const have = c.units.filter((id) => game.bought.get(id)).length
-      const recipes = c.builds
-        .flatMap((b) => b.items.map((id) => items.get(id).components))
-        .filter((r) => r.length)
-      const craft = recipes.some((r) => !missing(game.parts, r).length)
+      const craft = false
       const emblem = c.traits.filter((id) => game.emblems.get(id)).length
       return { c, have, craft, emblem, weight: have + Number(craft) + emblem }
     })
@@ -103,7 +100,7 @@ export function solve(data, required, targets, emblems, size) {
     const value =
       progress * 1000 +
       active.length * 10 +
-      data.traits.reduce((s, t) => s + Math.min(1, (counts.get(t.id) || 0) / t.thresholds[0]), 0)
+      data.traits.filter(t=>t.thresholds.length).reduce((s, t) => s + Math.min(1, (counts.get(t.id) || 0) / t.thresholds[0]), 0)
     return { team, counts, active, value }
   }
   let beam = [evaluate(pool.filter((c) => required.has(c.id)))]

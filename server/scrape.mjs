@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { convert, current, qualify } from './model.mjs'
-import { check, tables, validateSnapshot } from './schema.mjs'
+import { check, validateSnapshot } from './schema.mjs'
 import { decode, hash, MiB, png, verify } from './verify.mjs'
 
 const base = 'https://api-hc.metatft.com/'
@@ -28,10 +28,10 @@ async function download(url, image, inputs) {
   }
   return decode(bytes)
 }
-function asset(key, row) {
-  const id = key === 'champions' ? row.characterName : row.apiName
-  check(typeof id === 'string' && /^[A-Za-z0-9_-]+$/.test(id) && !/pbe/i.test(id), 'ICON_ID')
-  return `https://cdn.metatft.com/file/metatft/${key}/${id.toLowerCase()}.png`
+async function each(entries, fn) {
+  const queue=entries.values()
+  async function worker(){ for(const entry of queue) await fn(entry) }
+  await Promise.all([worker(),worker(),worker()])
 }
 export async function collect() {
   const inputs = []
@@ -39,43 +39,32 @@ export async function collect() {
   const cluster = await get(clusterUrl)
   const { season, clusterId, members } = current(cluster)
   const stats = await get(statsUrl)
-  const lookupUrl = `https://data.metatft.com/lookups/${season}_latest_zh_cn.json`
-  const lookups = await get(lookupUrl)
-  const target = qualify(cluster, stats, lookups)
+  const target = qualify(cluster,stats)
   const pool = await get(comps + 'comps_data?queue=1100')
   const units = await get(base + 'tft-stat-api/units' + query)
   const items = await get(base + 'tft-stat-api/items' + query)
   check(members.length > 0 && members.length <= 256 && members.every(n => Number.isSafeInteger(n) && n > 0), 'CLUSTER_SIZE')
   const details = new Map()
-  for (const id of members) {
-    const detail = await get(`${comps}comp_details?queue=1100&cluster_id=${clusterId}&comp=${id}`)
-    details.set(String(id), detail)
+  await each(members,async id=>{
+    const detail=await get(`${comps}comp_details?queue=1100&cluster_id=${clusterId}&comp=${id}`)
+    details.set(String(id),detail)
+  })
+  const snapshot=convert({cluster,stats,pool,units,items,details})
+  const assets=new Map()
+  for(const key of ['champions','items','traits']) {
+    await each(snapshot[key],async row=>{
+      check(/^[A-Za-z0-9_-]+$/.test(row.id) && !/pbe/i.test(row.id),'ICON_ID')
+      const data=await get(`https://cdn.metatft.com/file/metatft/${key}/${row.id.toLowerCase()}.png`,true)
+      row.icon=`icons/${hash(data)}.png`
+      assets.set(row.icon,data)
+    })
   }
-  const assets = new Map(), paths = new Map()
-  let bytes = 0
-  for (const key of tables.slice(0, 4)) {
-    const rows = lookups[key === 'champions' ? 'units' : key]
-    check(Array.isArray(rows) && rows.length && paths.size + rows.length < 4096, 'ICON_LIMIT')
-    for (const row of rows) {
-      const url = asset(key, row)
-      const data = await get(url, true)
-      const path = `icons/${hash(data)}.png`
-      bytes += data.length
-      check(bytes <= 256 * MiB, 'PACKAGE_SIZE')
-      assets.set(path, data)
-      paths.set(url, path)
-    }
-  }
-  // A moving current pointer must not splice two releases into one package.
-  const lastLookup = await get(lookupUrl)
-  const last = qualify(await get(clusterUrl), await get(statsUrl), lastLookup)
-  check(last.clusterId === clusterId && last.season === season && last.patch === target.patch &&
-    JSON.stringify(lookups) === JSON.stringify(lastLookup), 'ROLLOVER')
-  const snapshot = convert({ cluster, stats, lookups, pool, units, items, details }, (key, row) => paths.get(asset(key, row)))
-  const { channel, set, patch, generatedAt } = snapshot
-  const lookupRelease = lookups._metadata.release
-  check(/^[A-Za-z0-9 ._-]{1,150}$/.test(lookupRelease), 'RELEASE_LABEL')
-  const evidence = { generatedAt, channel, set, patch, queue: stats.queue_id, cluster: clusterId, lookupRelease, inputs }
+  for(const c of snapshot.comps)c.icon=snapshot.champions.find(u=>u.id===c.units[0])?.icon
+  const last=qualify(await get(clusterUrl),await get(statsUrl))
+  check(last.clusterId===clusterId && last.season===season && last.patch===target.patch && JSON.stringify(last.members)===JSON.stringify(members),'ROLLOVER')
+  validateSnapshot(snapshot)
+  const {channel,set,patch,generatedAt}=snapshot
+  const evidence={generatedAt,channel,set,patch,queue:stats.queue_id,cluster:clusterId,inputs}
   return { snapshot, assets, evidence }
 }
 export async function writeBundle(root, { snapshot, assets }) {

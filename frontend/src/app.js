@@ -259,6 +259,7 @@ function showSettings() {
   settings.replaceChildren(
     row(
       heading('设置与数据更新'),
+      note('正式排位统计版 · 英雄及羁绊使用原站名称，装备按统计 ID 显示。暂不提供强化、配方及技能说明。'),
       button('关闭', () => settings.close()),
     ),
     note(data ? `MetaTFT 正式服 ${data.patch}，${data.comps.length} 套阵容` : '暂无合格数据包'),
@@ -267,7 +268,7 @@ function showSettings() {
     syncButton(),
     heading('边玩边看'),
     note('在阵容详情点「悬浮查看」。首次使用需允许显示在其他应用上层。开局记录只保留在当前窗口。'),
-    row(`基米助手 ${version}`, bridge ? update : note('网页模式')),
+    row(`独立版 ${version}`, bridge ? update : note('网页模式')),
   )
   if (!settings.open) settings.showModal()
 }
@@ -280,12 +281,12 @@ settings.onclick = (e) => {
     settings.close()
 }
 function category(item) {
-  if (item.name.includes('纹章')) return '转职'
+  if (/emblem/i.test(item.id)) return '转职'
   if (/radiant/i.test(item.id) || item.name.includes('光明')) return '光明'
   if (/artifact|ornn/i.test(item.id) || item.name.includes('神器')) return '神器'
-  return item.components.length ? '核心' : parts.has(item.id) ? '散件' : '其他'
+  return '其他'
 }
-let parts = new Set()
+
 function catalogEntry(key, e) {
   const body = el('section', '')
   let suffix = ''
@@ -299,19 +300,16 @@ function catalogEntry(key, e) {
     if (gear.length)
       body.append(heading('常见出装'), ...gear.slice(0, 3).map((b) => roster(b.items, 'items')))
   } else {
-    body.append(note(e.description))
+    if (key === 'items') body.append(note('统计标识：' + e.id + ' · 暂无同版本合成配方'))
     if (key === 'items') {
       suffix = category(e)
       body.append(stats(e.stats))
-      const recipes = data.items.filter((i) => i.components.includes(e.id))
-      if (e.components.length) body.append(heading('合成材料'), roster(e.components, 'items'))
-      if (recipes.length) body.append(heading('可合成'), wrap(...recipes.map(named)))
       const users = new Set(
         data.comps.flatMap((c) => c.builds.filter((b) => b.items.includes(e.id)).map((b) => b.unit)),
       )
       if (users.size) body.append(heading('常用英雄'), roster([...users]))
     } else if (key === 'traits') {
-      suffix = e.thresholds.join(' / ')
+      suffix = e.thresholds.join(' / ') || '阈值未公布'
       body.append(wrap(...data.champions.filter((c) => c.traits.includes(e.id)).map(named)))
     } else suffix = rarity[e.rarity]
   }
@@ -333,6 +331,7 @@ function catalog() {
   const key = keys[page],
     f = filters[page],
     comps = key === 'comps'
+  if (key === 'augments') { main.append(heading('强化符文'),note('当前排位版本没有可核验的强化说明与评级。')); return }
   const search = el('input', 'grow')
   search.type = 'search'
   search.value = f.query
@@ -347,7 +346,7 @@ function catalog() {
   )
   const choices = {
     comps: ['S', 'A', 'B', 'C'],
-    items: ['核心', '散件', '光明', '神器', '转职', '其他'],
+    items: ['光明', '神器', '转职', '其他'],
     champions: ['1费', '2费', '3费', '4费', '5费以上'],
     augments: Object.values(rarity),
   }
@@ -442,7 +441,8 @@ function board(c) {
     'section',
     '',
     grid,
-    note('按对局分布推算站位，上方为前排'),
+    note(c.positions.length === c.units.length ? '按对局分布推算站位，上方为前排' : '仅展示有可靠位置的棋子，完整阵容如下'),
+    c.positions.length < c.units.length && roster(c.units),
     roster(c.traits, 'traits'),
     stats(c.stats),
   )
@@ -464,7 +464,7 @@ function countMap(map, entity, after = () => {}) {
   return row(named(entity), minus, el('b', '', n), plus)
 }
 function picks() {
-  main.append(heading('开局记录'), note('按已有英雄、纹章和可合成装备匹配，不代表胜率。'))
+  main.append(heading('开局记录'), note('按已有英雄和纹章匹配，不代表胜率。'))
   for (const { c, have, craft, emblem } of recommend(data, game).slice(0, 5)) {
     main.append(
       button(
@@ -475,14 +475,6 @@ function picks() {
     )
   }
   main.append(
-    fold(
-      '开局散件',
-      el(
-        'section',
-        '',
-        ...data.items.filter((i) => parts.has(i.id)).map((i) => countMap(game.parts, i)),
-      ),
-    ),
     fold('转职纹章', el('section', '', ...data.traits.map((i) => countMap(game.emblems, i)))),
   )
   for (const cost of [...new Set(data.champions.map((c) => c.cost))].sort((a, b) => a - b)) {
@@ -542,56 +534,9 @@ function guide(c) {
     if (n >= 2)
       main.append(note(n >= 9 ? '可升三星' : n >= 3 ? `距三星还差 ${9 - n} 张` : '距二星还差 1 张'))
   }
-  main.append(heading('装备与选秀'))
-  const seen = new Set()
-  for (const b of c.builds)
-    for (const id of b.items) {
-      const item = index.items.get(id)
-      if (!item.components.length || seen.has(id)) continue
-      seen.add(id)
-      const need = missing(game.parts, item.components)
-      main.append(row(named(item), need.length ? '还差 ' + names(need, 'items').join('、') : '可合成'))
-    }
-  if (!seen.size) main.append(note('暂无合成建议'))
+  main.append(note('装备页提供实际出装统计，暂无合成配方。'))
 }
-function augments() {
-  main.append(heading('本局强化'), note('各选最多 3 个。暂无阶段与评级数据。'))
-  for (const [key, title] of [
-    ['chosen', '已选'],
-    ['choices', '候选'],
-  ]) {
-    main.append(
-      heading(title),
-      wrap(
-        ...[...game[key]].map((id) =>
-          button(index.augments.get(id).name + ' ×', () => {
-            game[key].delete(id)
-            render(true)
-          }),
-        ),
-      ),
-    )
-  }
-  for (const a of data.augments) {
-    const choose = button('选用', () => {
-      game.chosen.add(a.id)
-      game.choices.clear()
-      render(true)
-    })
-    const candidate = button(
-      '候选',
-      () => {
-        toggle(game.choices, a.id)
-        render(true)
-      },
-      '',
-      game.choices.has(a.id),
-    )
-    choose.disabled = game.chosen.has(a.id) || game.chosen.size >= 3
-    candidate.disabled = game.chosen.has(a.id) || (!game.choices.has(a.id) && game.choices.size >= 3)
-    main.append(row(named(a), candidate, choose), note(a.description))
-  }
-}
+function augments() { main.append(note('当前版本暂无可核验的强化数据。')) }
 function solver() {
   const run = button(
     '求解',
@@ -639,7 +584,7 @@ function solver() {
   }
   for (const [title, items, values] of [
     ['固定英雄', data.champions.filter((c) => c.shopUnit !== false && c.cost > 0), plan.units],
-    ['目标羁绊', data.traits, plan.traits],
+    ['目标羁绊', data.traits.filter(t=>t.thresholds.length), plan.traits],
   ]) {
     const choices = items.map((e) =>
       button(
@@ -797,7 +742,7 @@ function render(keep = false) {
     else
       header.append(
         svg(icons.Cat),
-        el('h1', 'grow', '基米助手'),
+        el('h1', 'grow', '基米助手·独立版'),
         (data && el('small', '', `MetaTFT ${data.patch}`)) || '',
       )
     header.append(iconButton('设置与数据更新', 'Settings2', showSettings))
@@ -859,7 +804,7 @@ const refresh = reader(
       index = Object.fromEntries(
         keys.filter((k) => k !== 'solver').map((k) => [k, new Map(data[k].map((e) => [e.id, e]))]),
       )
-      parts = new Set(data.items.flatMap((i) => i.components))
+
       rating = grades(data.comps)
       if (overlay && current === null) current = data.comps[0].id
       if (!overlay && !index.comps.has(current)) current = null

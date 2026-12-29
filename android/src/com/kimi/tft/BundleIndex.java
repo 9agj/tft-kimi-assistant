@@ -24,7 +24,7 @@ final class BundleIndex {
         return (String)value;
     }
     private static String header(JSONObject o) throws Exception {
-        require(Integer.valueOf(2).equals(o.get("schema")) && "MetaTFT".equals(o.get("source"))
+        require(Integer.valueOf(3).equals(o.get("schema")) && "MetaTFT".equals(o.get("source"))
                 && "live".equals(o.get("channel")) && o.get("set") instanceof Integer && o.getInt("set") > 0
                 && text(o,"patch").matches(o.getInt("set") + "\\.[1-9][0-9]*[a-z]?"));
         return text(o, "generatedAt");
@@ -77,7 +77,7 @@ final class BundleIndex {
         Set<String> used = new HashSet<>();
         for (String table : new String[]{"comps", "champions", "items", "traits", "augments"}) {
             JSONArray rows = o.getJSONArray(table);
-            require(rows.length() > 0);
+            require(table.equals("augments") ? rows.length() == 0 : rows.length() > 0);
             Set<String> ids = new HashSet<>();
             for (int i = 0; i < rows.length(); i++) {
                 JSONObject row = rows.getJSONObject(i);
