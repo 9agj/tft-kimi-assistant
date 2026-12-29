@@ -215,6 +215,8 @@ class Audit:
             self.errors.append('apk-hash')
         self.archive('apk', data)
         print('classes.dex SHA256', self.apk_files.get('classes.dex'))
+        if self.reviewed_dex_sha256 and self.apk_files.get('classes.dex') != self.reviewed_dex_sha256:
+            self.errors.append('reviewed-dex-mismatch')
         if not {'classes.dex', 'AndroidManifest.xml', 'resources.arsc', 'assets/www/index.html', 'assets/www/overlay.html', 'assets/data/manifest.json', 'assets/data/snapshot.json'} <= self.apk_files.keys():
             self.errors.append('missing-required-entries')
         if not re.fullmatch(r'https://[A-Za-z0-9.-]+(?::[0-9]+)?/(?:[A-Za-z0-9_-]+/)*', args.endpoint):

@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 umask 077
-[[ $# == 2 ]] || { printf '用法：bash release/build.sh HTTPS数据目录 新构建目录\n' >&2; exit 2; }
+[[ $# == 3 && $3 =~ ^[a-f0-9]{40}$ ]] || { printf '用法：bash release/build.sh HTTPS数据目录 源码外尚不存在的构建目录 已核对的提交SHA\n' >&2; exit 2; }
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 endpoint=$1
-state=/var/lib/tft-kimi
+state=${KIMI_DATA_DIR:-/var/lib/tft-kimi}
+[[ $state == /* && $state != / && -d $state && ! -L $state ]]
+parent=$(cd "$(dirname -- "$2")" && pwd -P)
+[[ $parent/ != "$root/"* && $parent/ != "$state/"* ]] || { printf '构建目录必须在源码及快照目录之外\n' >&2; exit 2; }
 export ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:?请指定 Android SDK}
 export SDK=$ANDROID_SDK_ROOT
 bt=$SDK/build-tools/35.0.0
@@ -21,7 +24,8 @@ cd "$root"
   [[ -f $evidence && ! -L $evidence && ! -L $state/$target ]]
   cp -a -- "$state/$target" "$work/data"
   node server/verify.mjs "$work/data"
-  node --input-type=module - "$work/data/manifest.json" "$evidence" <<'JS'
+  install -m 0600 -- "$evidence" "$work/bundle.evidence.json"
+  node --input-type=module - "$work/data/manifest.json" "$work/bundle.evidence.json" <<'JS'
 import { readFileSync } from 'node:fs';
 import { hash } from './server/verify.mjs';
 import assert from 'node:assert/strict';
@@ -48,3 +52,13 @@ bash android/build.sh frontend/dist "$work/data" "$endpoint" "$work/aligned.apk"
   --ks-pass "file:$KIMI_STORE_PASS_FILE" --key-pass "file:$KIMI_KEY_PASS_FILE" \
   --v2-signing-enabled true --v3-signing-enabled true --out "$work/signed.apk" "$work/aligned.apk"
 node release/identity.mjs "$work/signed.apk"
+node --input-type=module - "$work" "$3" <<'JS'
+import {readFileSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {hash} from './server/verify.mjs';
+const [work,commit]=process.argv.slice(2);
+const digest=name=>hash(readFileSync(join(work,name)));
+const record={commit,sha256:digest('signed.apk'),manifestSha256:digest('data/manifest.json'),evidenceSha256:digest('bundle.evidence.json')};
+writeFileSync(join(work,'build-record.json'),JSON.stringify(record)+'\n',{flag:'wx',mode:0o600});
+JS
+sha256sum "$work/build-record.json"
