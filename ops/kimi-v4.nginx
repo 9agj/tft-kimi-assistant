@@ -1,0 +1,14 @@
+# Include inside the HTTPS server, alongside (not inside) the existing Chinese location.
+location ^~ /tft-kimi/v4/ {
+    if ($uri !~ "^/tft-kimi/v4/(manifest\.json|[0-9a-f]{64}/(snapshot\.json|icons/[0-9a-f]{64}\.png))$") { return 404; }
+    limit_except GET { deny all; }
+    alias /var/lib/kimi-v4/public/;
+    autoindex off;
+    disable_symlinks on;
+    open_file_cache off;
+    etag off;
+    if_modified_since off;
+    gzip off;
+    add_header Cache-Control "no-store" always;
+    add_header X-Content-Type-Options nosniff always;
+}

@@ -1,21 +1,23 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.kimi.tft.standalone" android:versionCode="64" android:versionName="3.0.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.kimi.tft.standalone" android:versionName="4.0.0" android:versionCode="65">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
-    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-    <application android:label="基米助手" android:name=".KimiApp" android:icon="@drawable/mark"
-        android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false" android:allowBackup="false">
-        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
-            android:windowSoftInputMode="adjustResize" android:configChanges="screenSize|smallestScreenSize|orientation|keyboardHidden">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application android:name=".Studio" android:label="基米助手" android:icon="@drawable/kimi"
+        android:enableOnBackInvokedCallback="true" android:usesCleartextTraffic="false" android:allowBackup="false"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity android:name=".MainActivity" android:launchMode="singleTask" android:exported="true"
+            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <service android:name=".GuideService" android:exported="false" android:foregroundServiceType="specialUse">
-            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="用户主动开启的可交互阵容攻略悬浮窗，可随时从通知或窗口关闭" />
+        <service android:name=".GuideService" android:foregroundServiceType="specialUse" android:exported="false">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="用户在对局中主动打开并随时可关闭的浮动战术参考面板" />
         </service>
     </application>
 </manifest>

@@ -1,0 +1,33 @@
+[Unit]
+Description=Collect, verify and publish Kimi schema 5
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=tft-kimi
+WorkingDirectory=/opt/kimi-v4
+StateDirectory=kimi-v4
+StateDirectoryMode=0755
+UMask=0077
+Environment=PATH=/usr/bin:/bin
+ExecStart=/usr/bin/python3 -B ops/refresh.py refresh
+TimeoutStartSec=25min
+TimeoutStopSec=15s
+KillMode=control-group
+MemoryMax=1G
+CPUQuota=100%
+TasksMax=96
+LimitNOFILE=1024
+LimitFSIZE=64M
+Nice=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
